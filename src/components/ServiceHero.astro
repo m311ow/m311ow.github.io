@@ -1,31 +1,35 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { Image } from 'astro:assets'
+import type { ServiceHero as ServiceHeroData } from '../lib/content'
+import RenderMd from './RenderMd.astro'
+
+type Md = MarkdownInstance<Record<string, unknown>>['Content']
+type HeroImage = ServiceHeroData['image']
 
 interface Props {
   title: string
-  descriptions: string[]
+  body?: Md
   flavorText: string
-  image: {
-    src: ImageMetadata
-    alt: string
-    square?: boolean
-  }
+  image: HeroImage
 }
 
-const {
-  title,
-  descriptions,
-  flavorText,
-  image: { src, alt = 'Title image for the service', square = true }
-} = Astro.props
+const { title, body, flavorText, image } = Astro.props as Props
+const { src, alt = 'Title image for the service', square = true } = image
 ---
 
 <div class='row justify-content-md-between'>
   <h1 class='text-primary fw-bold'>{title}</h1>
-  <div class='col-md-5 d-flex flex-column'>
-    {descriptions.map((text) => <p class='' set:html={text} />)}
-  </div>
-  <div class='col-md-6 ps-md-0'>
+
+  {
+    body && (
+      <div class='col-md-5 d-flex flex-column'>
+        <RenderMd comp={body} warnKey={`serviceHero:${title}`} />
+      </div>
+    )
+  }
+
+  <div class={`col-md-6 ${body ? 'ps-md-0' : ''}`}>
     {
       square ? (
         <div class='ratio ratio-1x1'>

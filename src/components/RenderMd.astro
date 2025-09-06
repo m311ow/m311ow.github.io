@@ -1,0 +1,23 @@
+---
+import type { MarkdownInstance } from 'astro'
+import { devWarn, isMd } from '../lib/content-utils'
+
+type Md = MarkdownInstance<Record<string, unknown>>['Content']
+
+interface Props {
+  comp?: Md
+  warnKey?: string
+}
+const { comp, warnKey } = Astro.props as Props
+---
+
+{
+  isMd(comp)
+    ? (() => {
+        const C = comp!
+        return <C />
+      })()
+    : warnKey
+      ? devWarn(`[RenderMd] missing body: ${warnKey}`)
+      : null
+}

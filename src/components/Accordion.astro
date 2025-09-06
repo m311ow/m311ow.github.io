@@ -1,19 +1,15 @@
 ---
 import type { MarkdownInstance } from 'astro'
+import type { AccordionSection } from '../lib/content'
+import RenderMd from './RenderMd.astro'
 
-// Compiled Markdown component type (from entry.render().Content)
 type MarkdownContent = MarkdownInstance<Record<string, unknown>>['Content']
-
-interface AccordionItem {
-  title: string
-  content: MarkdownContent // compiled MD component
-}
 
 interface Props {
   title: string
   titleClass?: string
-  intro?: MarkdownContent // compiled MD from intro.md
-  items: AccordionItem[] // [{ title, content }]
+  intro?: AccordionSection['intro']
+  items: AccordionSection['items']
   accordionId?: string
   emphasis?: boolean
 }
@@ -26,32 +22,25 @@ const {
   emphasis = true,
   accordionId = `accordion-${Math.random().toString(36).slice(2, 11)}`
 } = Astro.props as Props
-
-const hasLeftCol = !!intro
-const hasAny = hasLeftCol || items.length > 0
 ---
 
 {
-  hasAny && (
+  (intro || items.length > 0) && (
     <div class='row justify-content-md-between py-3 py-md-5'>
       <h2 class={titleClass}>{title}</h2>
 
-      {hasLeftCol && (
+      {intro && (
         <div class='col-md-5'>
-          {(() => {
-            const Intro = intro!
-            return <Intro />
-          })()}
+          <RenderMd comp={intro} warnKey={`accordion:intro:${title}`} />
         </div>
       )}
 
-      <div class={`col-md-6 ${hasLeftCol ? 'ps-md-0' : ''}`}>
+      <div class={`col-md-6 ${intro ? 'ps-md-0' : ''}`}>
         <div class='accordion accordion-flush mt-n1' id={accordionId}>
           {items.map((item, index) => {
             const id = `${accordionId}-collapse-${index}`
             const headingId = `${accordionId}-heading-${index}`
             const isFirst = index === 0
-            const Body = item.content // component
 
             return (
               <div class='accordion-item'>
@@ -74,7 +63,7 @@ const hasAny = hasLeftCol || items.length > 0
                   data-bs-parent={`#${accordionId}`}
                 >
                   <div class='accordion-body pb-1'>
-                    <Body />
+                    <RenderMd comp={item.content} warnKey={`accordion:${title}:${item.title}`} />
                   </div>
                 </div>
               </div>

@@ -1,46 +1,47 @@
 ---
 import type { MarkdownInstance } from 'astro'
+import type { BenefitsList } from '../lib/content'
+import RenderMd from './RenderMd.astro'
 
 type Md = MarkdownInstance<Record<string, unknown>>['Content']
 
 interface Props {
   title: string
   titleClass?: string
-  intro?: Md
-  items: Md[]
+  intro?: BenefitsList['intro']
+  items: BenefitsList['items']
 }
 
 const { title = 'Výhody', titleClass, intro, items = [] } = Astro.props as Props
-
-const hasLeftCol = Boolean(intro)
 ---
 
-<div class='row justify-content-md-between py-3 py-md-5'>
-  <h2 class={titleClass}>{title}</h2>
+{
+  (intro || items.length > 0) && (
+    <div class='row justify-content-md-between py-3 py-md-5'>
+      <h2 class={titleClass}>{title}</h2>
 
-  {
-    hasLeftCol && (
-      <div class='col-md-5'>
-        {(() => {
-          const Intro = intro!
-          return <Intro />
-        })()}
+      {intro && (
+        <div class='col-md-5'>
+          <RenderMd comp={intro} warnKey={`benefits:intro:${title}`} />
+        </div>
+      )}
+
+      <div class={`col-md-6 ${intro ? 'ps-md-0' : ''}`}>
+        <ul class='list-group list-group-flush' data-aos='fade-up' data-aos-duration='1500'>
+          {items.map((Item, i) => (
+            <li
+              class='list-group-item py-1 text-primary'
+              data-aos='fade-up'
+              data-aos-duration='1500'
+            >
+              <RenderMd comp={Item} warnKey={`benefits:item#${i}:${title}`} />
+            </li>
+          ))}
+        </ul>
       </div>
-    )
-  }
-
-  <div class={`col-md-6 ${hasLeftCol ? 'ps-md-0' : ''}`}>
-    <ul class='list-group list-group-flush' data-aos='fade-up' data-aos-duration='1500'>
-      {
-        items.map((Item, i) => (
-          <li class='list-group-item py-1 text-primary' data-aos='fade-up' data-aos-duration='1500'>
-            <Item />
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</div>
+    </div>
+  )
+}
 
 <style>
   .list-group .list-group-item:first-child {

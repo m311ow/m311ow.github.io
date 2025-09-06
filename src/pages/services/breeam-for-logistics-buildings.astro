@@ -5,7 +5,6 @@ import Contact from '../../components/Contact.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
 import Testimonials from '../../components/Testimonials.astro'
-import coverImg from '../../images/breeam_logistics_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
@@ -13,6 +12,7 @@ import {
   loadBenefitsList,
   loadFaqAccordion,
   loadOfferAccordion,
+  loadServiceHero,
   loadTestimonials
 } from '../../lib/content'
 
@@ -30,6 +30,7 @@ const highlightProjects = allProjects
 const service = 'breeam-for-logistics-buildings'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
@@ -37,20 +38,17 @@ const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, loc
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='BREEAM pre logistické haly'
-    descriptions={[
-      'SALVIS s.r.o. sa špecializuje na certifikáciu BREEAM pre logistické haly, s bohatými skúsenosťami z projektov s klientmi ako VGP, Panattoni a Contera.',
-      'Zameriavame sa na dosiahnutie vysokých hodnotení, ako Excellent, s minimálnymi dodatočnými nákladmi vďaka pokročilým simuláciám, štúdiám a výpočtom, ktoré prinášajú extra body. Naša služba zahŕňa pravidelné online reporty, osobné stretnutia a návštevy na stavbe pre zber dát a zabezpečenie súladu s normami.',
-      'Spolupracujeme s ekológmi na manažmente lokality a poskytujeme transparentný prístup k dokumentácii počas celého procesu. BREEAM pre logistické haly pomáha splniť požiadavky EU Taxonómie pre bankové financovanie a zvyšuje prestíž a udržateľnosť budov.',
-      'Tento prístup zabezpečuje environmentálnu zodpovednosť, ekonomické úspory a zdravšie pracovné prostredie.'
-    ]}
-    flavorText='Sme hrdí na výnimočné služby, ktoré poskytujeme našim klientom. Našim cieľom je vždy dosiahnuť čo najvyššie BREEAM hodnotenie, s čo najnižšími nákladmi.'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok budovy'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
   <!-- Benefits section -->
   {
     (!!benefitsIntro || benefitsItems.length > 0) && (

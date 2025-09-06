@@ -4,38 +4,39 @@ import Benefits from '../../components/Benefits.astro'
 import Contact from '../../components/Contact.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
-import coverImg from '../../images/dekarbonizacia_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadServiceHero
+} from '../../lib/content'
 const allProjects = await getCollection('projects')
 
 // I can derive these from params/i18n later:
 const service = 'decarbonization-of-existing-buildings'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='Dekarbonizácia existujúcich budov'
-    descriptions={[
-      'Svet nehnuteľností sa mení — budovy, ktoré dnes neplánujú svoju uhlíkovú neutralitu, sa môžu už zajtra stať uivaznutými aktívami — stranded assets.',
-      'Budovy sú zodpovedné za významnú časť globálnych emisií CO₂, a preto sa čoraz viac dostávajú do centra klimatickej legislatívy aj investičných rozhodnutí.',
-      'Pomôžeme vám nastaviť jasnú a overiteľnú cestu k dekarbonizácii v súlade s Taxonómiou EÚ, ESG požiadavkami, SBTi a najlepšími svetovými štandardmi.',
-      'Využívame nástroje CRREM, digitálne dvojčatá budov, aj rámce BREEAM In-Use a LEED O+M — od presného zberu dát a kalibrácie modelov až po návrh opatrení, ktoré znižujú emisie a zvyšujú hodnotu vašej nehnuteľnosti',
-      'Výsledkom je nielen zníženie uhlíkovej stopy, ale aj zvýšenie trhovej hodnoty a konkurencieschopnosti budovy v čase, keď dekarbonizácia prestáva byť voľbou a stáva sa povinnosťou.'
-    ]}
-    flavorText='Vaša budova môže byť pripravená na budúcnosť — bez zbytočných emisií a bez straty hodnoty.'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok budovy'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 
   <!-- Benefits section -->
   {

@@ -5,9 +5,13 @@ import Benefits from '../../components/Benefits.astro'
 import Contact from '../../components/Contact.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
-import coverImg from '../../images/leed_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadServiceHero
+} from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = ['ab-obchodna', 'einpark', 'vilharia', 'panorama-business-iii']
@@ -19,26 +23,24 @@ const highlightProjects = allProjects
 const service = 'leed-building-design-construction'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='LEED BD+C'
-    descriptions={[
-      'LEED je prehľadný a užívateľsky priateľský certifikačný systém udržateľnosti, ktorý oceňujú najmä investori z USA a mimoeurópskych fondov. Poskytuje jasný manuál pre zelené budovy, s nízkou administratívnou záťažou a možnosťou získať predcertifikát už vo fáze štúdie, čo uľahčuje financovanie a rokovania s nájomníkmi.',
-      'SALVIS ako akreditovaný konzultant zabezpečuje celý proces certifikácie, vrátane simulácií a analýz, pre rôzne typy budov — od kancelárskych po rezidenčné.',
-      'Systém hodnotí osem kľúčových oblastí, ako energia, voda, materiály a kvalita vnútorného prostredia, a udeľuje certifikáty v úrovniach Certified až Platinum.',
-      '<a href="/breeam-vs-leed">V porovnaní s BREEAM </a> je LEED viac orientovaný na globálny trh, s rýchlejším procesom a lepšou zákazníckou podporou. LEED tak pomáha budovám dosiahnuť trvalú udržateľnosť, chrániť životné prostredie a zvyšovať ich trhovú hodnotu.'
-    ]}
-    flavorText='LEED - globálna značka kvality a udržateľnosti'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok budovy'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 
   <!-- Benefits section -->
   {

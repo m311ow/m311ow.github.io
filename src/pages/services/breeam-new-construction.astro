@@ -5,7 +5,6 @@ import Contact from '../../components/Contact.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
 import Testimonials from '../../components/Testimonials.astro'
-import coverImg from '../../images/breeam_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
@@ -13,6 +12,7 @@ import {
   loadBenefitsList,
   loadFaqAccordion,
   loadOfferAccordion,
+  loadServiceHero,
   loadTestimonials
 } from '../../lib/content'
 
@@ -31,6 +31,7 @@ const highlightProjects = allProjects
 const service = 'breeam-new-construction'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
@@ -38,19 +39,17 @@ const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, loc
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='BREEAM NC'
-    descriptions={[
-      'BREEAM je najstarší a najrozšírenejší certifikačný systém na svete, ktorý poskytuje prístup k pokročilému know-how v oblasti udržateľnosti budov. Registráciou vašej budovy v systéme BREEAM získate návod, ako postaviť udržateľnú, zdravú a efektívnu stavbu, ktorá prináša dlhodobú hodnotu.',
-      'S podporou skúseného konzultanta, ako je SALVIS, dosiahnete prestíž a splníte požiadavky na zelené budovy v súlade s environmentálnymi, ekonomickými a sociálnymi aspektmi. Tento systém sa osvedčil v rôznych typoch budov, od kancelárskych až po priemyselné, a pomáha chrániť biodiverzitu, šetriť vodné zdroje a bojovať proti klimatickým zmenám.',
-      '<a href="/breeam-vs-leed">V porovnaní s LEED</a>, ponúka BREEAM rozsiahlejšie pokyny pre európsky kontext. BREEAM tak garantuje, že vaša budova bude skutočne "zelená" a overená podľa medzinárodných štandardov.'
-    ]}
-    flavorText='Certifikát ktorý chráni planétu a zvyšuje hodnotu vašej budovy na trhu. So SALVIS dosiahnete vysoké hodnotenie bez zbytočných nákladov — premeňte environmentálne princípy na jasné výhody pre váš biznis.'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok budovy'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 
   <!-- Benefits section -->
   {

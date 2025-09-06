@@ -4,42 +4,39 @@ import Benefits from '../../components/Benefits.astro'
 import Contact from '../../components/Contact.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
-import coverImg from '../../images/simulacie_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadServiceHero
+} from '../../lib/content'
 const allProjects = await getCollection('projects')
 
 // I can derive these from params/i18n later:
 const service = 'building-performance-simulation'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='Simulácie budov'
-    descriptions={[
-      'V čase, keď sa na budovy kladú stále vyššie požiadavky na energetickú efektívnosť, komfort a udržateľnosť, presné simulačné modely zohrávajú kľúčovú úlohu pri ich návrhu aj prevádzke.',
-      'Naša práca spája najmodernejšie výpočtové metódy, medzinárodné štandardy a praktické skúsenosti s cieľom priniesť investorom, projektantom a prevádzkovateľom objektov spoľahlivé dáta pre správne rozhodnutia.',
-      `Pomocou špičkových softvérov a metodík dokážeme:
-      <ul>
-        <li>Predvídať správanie budovy v rôznych klimatických a prevádzkových scenároch</li>
-        <li>Optimalizovať návrh technických systémov</li>
-        <li>Znížiť prevádzkové náklady a environmentálnu stopu</li>
-        <li>Zvýšiť komfort užívateľov</li>
-      </ul>`
-    ]}
-    flavorText='Pokročilé simulačné riešenia pre udržateľné a efektívne budovy.'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok budovy'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 
   <!-- Benefits section -->
   {

@@ -6,12 +6,12 @@ import Contact from '../../components/Contact.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
 import Testimonials from '../../components/Testimonials.astro'
-import coverImg from '../../images/cover_eu-taxonomy-samobor.jpeg'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 import {
   loadBenefitsList,
   loadFaqAccordion,
   loadOfferAccordion,
+  loadServiceHero,
   loadTestimonials
 } from '../../lib/content'
 
@@ -30,6 +30,7 @@ const highlightProjects = allProjects
 const service = 'eu-taxonomy'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
@@ -37,19 +38,17 @@ const { intro: testimonialIntro, items: testimonialItems } = await loadTestimoni
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='Taxonómia EÚ'
-    descriptions={[
-      'Taxonómia EÚ zavádza jednotný rámec pre určenie toho, čo je skutočne „udržateľná“ ekonomická aktivita. Pre investorov, banky a veľkých nájomcov je čoraz dôležitejšie vedieť preukázať, že budova spĺňa požiadavky tejto regulácie.',
-      'V SALVIS pomáhame klientom presne s týmto — preložíme komplexné technické požiadavky do konkrétnych krokov a vypracujeme kompletnú dokumentáciu, ktorú môžete použiť pri komunikácii s bankami, investormi alebo pri due diligence. Bez tejto dokumentácie môže byť už čoskoro problém projekt vôbec financovať.',
-      'Služby EÚ taxonómie poskytujeme ako samostatnú službu alebo ako doplnok k certifikáciám BREEAM či LEED.'
-    ]}
-    flavorText='Vlastné tvrdenia o udržateľnosti nestačia. Preukážte to — a získajte dôveru bánk, investorov a nájomcov.'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok budovy'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 
   <!-- Benefits section -->
   {

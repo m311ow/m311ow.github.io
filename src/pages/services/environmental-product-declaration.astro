@@ -5,7 +5,6 @@ import Contact from '../../components/Contact.astro'
 import EpdList from '../../components/EpdList.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
 import Testimonials from '../../components/Testimonials.astro'
-import coverImg from '../../images/epd_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
@@ -13,6 +12,7 @@ import {
   loadBenefitsList,
   loadFaqAccordion,
   loadOfferAccordion,
+  loadServiceHero,
   loadTestimonials
 } from '../../lib/content'
 const allProjects = await getCollection('projects')
@@ -22,6 +22,7 @@ const allEpds = await getCollection('epds')
 const service = 'environmental-product-declaration'
 const locale = 'sk'
 
+const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
@@ -29,21 +30,17 @@ const { intro: testimonialIntro, items: testimonialItems } = await loadTestimoni
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='EPD'
-    descriptions={[
-      'EPD (Environmental Product Declaration) je vyhlásenie, ktoré predstavuje jednotnú metodiku na hodnotenie a zverejňovanie environmentálnych dopadov stavebných produktov, pokrývajúce celý životný cyklus od ťažby surovín po likvidáciu.',
-      'SALVIS je jediná firma na Slovensku, ktorá ponúka spracovanie EPD typu III v súlade s normami STN EN 15804+A2:2019 a STN EN ISO 14025, vrátane overenia treťou stranou pre maximálnu hodnotu.',
-      'Táto deklarácia spĺňa požiadavky systémov ako LEED v4 a BREEAM International NC v6 / v7, čo umožňuje získať body v týchto certifikáciách.',
-      'Služba zahŕňa LCA analýzu (Life Cycle Assessment) a optimalizáciu produktov pre udržateľnosť. EPD poskytuje výrobcom prehľad o environmentálnom vplyve ich produktov a zvyšuje ich konkurencieschopnosť na trhu.',
-      'Vďaka zaradeniu do medzinárodných databáz, ako International EPD System (ENVIRONDEC), EPD Square alebo EPD Norge získavajú produkty globálnu viditeľnosť.'
-    ]}
-    flavorText='EPD je výsledkom zjednocujúcej metodiky vyhodnocovania a zverejňovania environmentálnych dopadov spojených s výrobou stavebného produktu. Zahŕňa všetky fázy životného cyklu výrobku od ťažby surovín až po likvidáciu.'
-    image={{
-      src: coverImg,
-      alt: 'Ilustračný obrázok —stromy v lese'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <ServiceHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 
   <!-- Benefits section -->
   {
