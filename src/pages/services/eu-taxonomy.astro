@@ -30,9 +30,9 @@ const highlightProjects = allProjects
 const service = 'eu-taxonomy'
 const locale = 'sk'
 
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
-const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
 ---
 
