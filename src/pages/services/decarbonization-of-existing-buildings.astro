@@ -2,8 +2,8 @@
 import Accordion from '../../components/Accordion.astro'
 import Benefits from '../../components/Benefits.astro'
 import Contact from '../../components/Contact.astro'
+import PageHero from '../../components/PageHero.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
-import ServiceHero from '../../components/ServiceHero.astro'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
@@ -29,7 +29,7 @@ const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, loc
   <!-- Hero section -->
   {
     hero && (
-      <ServiceHero
+      <PageHero
         title={hero.title}
         body={hero.body}
         flavorText={hero.flavorText}

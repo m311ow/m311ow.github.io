@@ -160,3 +160,34 @@ export async function loadServiceHero(
   const heroEntry = all.find((e) => baseName(e.id) === 'hero')
   return heroEntry ? await buildServiceHero(heroEntry) : null
 }
+
+/* ===================
+   Page Hero (single)
+   =================== */
+type PageHeroEntry = CollectionEntry<'pageHeroes'>
+type PageHeroImage = PageHeroEntry['data']['image']
+
+export type PageHero = {
+  title: string
+  flavorText: string
+  image: PageHeroImage
+  body?: MdComponent
+}
+
+async function buildPageHero(entry: PageHeroEntry): Promise<PageHero> {
+  const r = await render(entry)
+  return {
+    title: entry.data.title,
+    flavorText: entry.data.flavorText,
+    image: entry.data.image,
+    body: r.Content
+  }
+}
+
+export async function loadPageHero(page: string, locale: string): Promise<PageHero | null> {
+  const all = await getCollection('pageHeroes', (e: PageHeroEntry) =>
+    e.id.startsWith(`${page}/${locale}/`)
+  )
+  const heroEntry = all.find((e) => baseName(e.id) === 'hero')
+  return heroEntry ? await buildPageHero(heroEntry) : null
+}

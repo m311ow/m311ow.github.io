@@ -1,22 +1,24 @@
 ---
-import ServiceHero from '../components/ServiceHero.astro'
-import coverImg from '../images/office_staticmap.png'
+import PageHero from '../components/PageHero.astro'
 import SidebarLayout from '../layouts/SidebarLayout.astro'
+import { loadPageHero } from '../lib/content'
+
+const page = 'contact'
+const locale = 'sk'
+
+const hero = await loadPageHero(page, locale)
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='Kontakt'
-    descriptions={[
-      'Karadžičova 16, 821 08 Bratislava',
-      '+421 911 969 333',
-      'sura@salvis.sk',
-      '<strong>Pre kontakt s naším tímom môžete použiť aj formulár v pätičke stránky.</strong>'
-    ]}
-    flavorText='Naše sídlo sa nachádza v blízkosti centra Bratislavy, v kancelárskej budove CBC–V.'
-    image={{
-      src: coverImg,
-      alt: 'Mapa zobrazujúca polohu kancelárie SALVIS v Bratislave'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <PageHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
 </SidebarLayout>

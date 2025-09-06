@@ -119,7 +119,31 @@ const serviceHeroes = defineCollection({
     })
 })
 
-export const collections = { projects, epds, faqs, offers, benefits, testimonials, serviceHeroes }
+/** ---------------- Page Heroes ------------------ */
+const pageHeroes = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/page-heroes' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      flavorText: z.string(),
+      image: z.object({
+        src: image(),
+        alt: z.string().default('Title image for the service'),
+        square: z.boolean().default(true)
+      })
+    })
+})
+
+export const collections = {
+  projects,
+  epds,
+  faqs,
+  offers,
+  benefits,
+  testimonials,
+  serviceHeroes,
+  pageHeroes
+}
 
 /* Helper used above */
 function slugify(input: string) {
