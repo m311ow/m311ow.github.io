@@ -1,6 +1,13 @@
 import { file, glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
 
+// Helper: allow item OR intro (intro has no required fields)
+const withIntro = <T extends z.ZodTypeAny>(item: T) =>
+  z.union([
+    item, // normal item
+    z.object({}).strict() // intro.md (no fields required)
+  ])
+
 /** ---------------- Projects Categories ---------------- */
 const Categories = z.enum(['breeam', 'leed', 'leed o+m', 'taxonomy-eu'])
 
@@ -50,40 +57,43 @@ const epds = defineCollection({
 })
 
 /** ---------------- FAQ -------------------- */
-const faqs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/faqs' }),
-  schema: () =>
+export const faqs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/faqs' }),
+  schema: withIntro(
     z.object({
       title: z.string(),
       order: z.number().default(0),
       teaser: z.string().optional(),
       category: z.string().optional()
     })
+  )
 })
 
 /** ---------------- Offer ------------------ */
-const offers = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/offers' }),
-  schema: () =>
+export const offers = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/offer' }),
+  schema: withIntro(
     z.object({
       title: z.string(),
       order: z.number().default(0)
     })
+  )
 })
 
 /** ---------------- Benefits ------------------ */
-const benefits = defineCollection({
+export const benefits = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/benefits' }),
-  schema: () =>
+  schema: withIntro(
     z.object({
       order: z.number().default(0)
     })
+  )
 })
 
 /** ---------------- Testimonials ------------------ */
-const testimonials = defineCollection({
+export const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/testimonials' }),
-  schema: ({ image }) =>
+  schema: withIntro(
     z.object({
       order: z.number().default(0),
       author: z.string(),
@@ -91,6 +101,7 @@ const testimonials = defineCollection({
       company: z.string(),
       company_url: z.string().url().optional()
     })
+  )
 })
 
 export const collections = { projects, epds, faqs, offers, benefits, testimonials }
