@@ -71,7 +71,7 @@ export const faqs = defineCollection({
 
 /** ---------------- Offer ------------------ */
 export const offers = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/offer' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/offers' }),
   schema: withIntro(
     z.object({
       title: z.string(),
