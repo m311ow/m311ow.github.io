@@ -80,7 +80,20 @@ const benefits = defineCollection({
     })
 })
 
-export const collections = { projects, epds, faq, offer, benefits }
+/** ---------------- Testimonials ------------------ */
+const testimonials = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/testimonials' }),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number().default(0),
+      author: z.string(),
+      role: z.string().optional(),
+      company: z.string(),
+      company_url: z.string().url().optional()
+    })
+})
+
+export const collections = { projects, epds, faq, offer, benefits, testimonials }
 
 /* Helper used above */
 function slugify(input: string) {
