@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
-import Hero from '../components/Hero.astro'
+import HomeHero from '../components/HomeHero.astro'
 import ProjectGrid from '../components/ProjectGrid.astro'
 import ServicesBigCards from '../components/ServicesBigCards.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -86,7 +86,7 @@ const services = [
 ---
 
 <BaseLayout>
-  <Hero
+  <HomeHero
     titleHtml={titleHtml}
     subtitleHtml={subtitleHtml}
     heroLinks={heroLinks}
