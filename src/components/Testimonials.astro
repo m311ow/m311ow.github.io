@@ -39,8 +39,8 @@ const hasAny = hasLeftCol || items.length > 0
       )}
 
       <div class={`col-lg-6 ${hasLeftCol ? 'ps-lg-0' : ''} d-flex flex-column gap-1`}>
-        {items.map((it) => {
-          const Body = it.content
+        {items.map((item) => {
+          const Body = item.content
           return (
             <div
               class='card rounded-0 p-2 bg-light border-0 text-primary'
@@ -48,15 +48,53 @@ const hasAny = hasLeftCol || items.length > 0
               data-aos-duration='1500'
             >
               <div class='card-body'>
-                <h5 class='card-title'>{it.author}</h5>
+                <h5 class='card-title'>{item.author}</h5>
                 <h6 class='card-subtitle mb-2 fw-lighter'>
-                  {it.role && <span>{it.role}, </span>}
-                  {it.company_url ? (
-                    <a href={it.company_url} target='_blank' rel='noopener'>
-                      {it.company}
+                  {item.role && <span>{item.role}, </span>}
+                  {item.company_url ? (
+                    <a
+                      href={item.company_url}
+                      target='_blank'
+                      rel='noopener'
+                      class='ext-link'
+                      aria-label={`${item.company} — will open in a new tab`}
+                    >
+                      {item.company}
+                      <svg
+                        class='ext-icon'
+                        xmlns='http://www.w3.org/2000/svg'
+                        viewBox='0 0 24 24'
+                        width='0.73em'
+                        height='0.73em'
+                        aria-hidden='true'
+                        focusable='false'
+                      >
+                        <path
+                          d='M14 3h7v7'
+                          fill='none'
+                          stroke='currentColor'
+                          stroke-width='2'
+                          stroke-linecap='round'
+                        />
+                        <path
+                          d='M10 14L21 3'
+                          fill='none'
+                          stroke='currentColor'
+                          stroke-width='2'
+                          stroke-linecap='round'
+                        />
+                        <path
+                          d='M21 14v6a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1h6'
+                          fill='none'
+                          stroke='currentColor'
+                          stroke-width='2'
+                          stroke-linecap='round'
+                        />
+                      </svg>
+                      <span class='visually-hidden'>(otvorí sa na novej karte)</span>
                     </a>
                   ) : (
-                    it.company
+                    item.company
                   )}
                 </h6>
                 <hr />
@@ -71,3 +109,19 @@ const hasAny = hasLeftCol || items.length > 0
     </div>
   )
 }
+
+<style>
+  .ext-link {
+    white-space: nowrap;
+  }
+  .ext-icon {
+    margin-left: 0.25rem;
+    vertical-align: -0.125em;
+    display: inline-block;
+    opacity: 0.85;
+    vertical-align: -0.05em;
+  }
+  .ext-link:hover .ext-icon {
+    opacity: 1;
+  }
+</style>
