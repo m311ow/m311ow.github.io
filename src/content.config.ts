@@ -1,16 +1,10 @@
 import { file, glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
 
-const slugify = (str: string) =>
-  str
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)+/g, '')
-
+/** ---------------- Projects Categories ---------------- */
 const Categories = z.enum(['breeam', 'leed', 'leed o+m', 'taxonomy-eu'])
-type Category = z.infer<typeof Categories> // "breeam" | "leed" | "leed-om" | "taxonomy-eu"
 
-// TODO: EVENTUALLY REMOVE OPTIONAL() AND LEAVE IT ONLY WHERE IT MAKES SENSE
+/** ---------------- Projects ---------------- */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -32,6 +26,7 @@ const projects = defineCollection({
     })
 })
 
+/** ---------------- EPDs ----------------- */
 const epds = defineCollection({
   loader: file('src/content/epds/epds.json', {
     parser: (text) => {
@@ -54,4 +49,45 @@ const epds = defineCollection({
     })
 })
 
-export const collections = { projects, epds }
+/** ---------------- FAQ -------------------- */
+const faq = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/faq' }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      order: z.number().default(0),
+      teaser: z.string().optional(),
+      category: z.string().optional()
+    })
+})
+
+/** ---------------- Offer ------------------ */
+const offer = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/offer' }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      order: z.number().default(0)
+    })
+})
+
+/** ---------------- Benefits ------------------ */
+const benefits = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/benefits' }),
+  schema: () =>
+    z.object({
+      order: z.number().default(0)
+    })
+})
+
+export const collections = { projects, epds, faq, offer, benefits }
+
+/* Helper used above */
+function slugify(input: string) {
+  return input
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '')
+}
