@@ -50,7 +50,7 @@ const epds = defineCollection({
 })
 
 /** ---------------- FAQ -------------------- */
-const faq = defineCollection({
+const faqs = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/faqs' }),
   schema: () =>
     z.object({
@@ -62,7 +62,7 @@ const faq = defineCollection({
 })
 
 /** ---------------- Offer ------------------ */
-const offer = defineCollection({
+const offers = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/offers' }),
   schema: () =>
     z.object({
