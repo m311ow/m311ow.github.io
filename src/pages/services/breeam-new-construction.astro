@@ -9,7 +9,12 @@ import coverImg from '../../images/breeam_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadTestimonials
+} from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = [
@@ -26,9 +31,10 @@ const highlightProjects = allProjects
 const service = 'breeam-new-construction'
 const locale = 'sk'
 
-const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
-const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 ---
 
 <SidebarLayout>
@@ -72,34 +78,17 @@ const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(se
 
   <ProjectGrid projects={highlightProjects} variant='highlights' />
 
-  <Testimonials
-    descriptions={[
-      'Na vzťahoch s našimi klientmi si mimoriadne zakladáme. Každý projekt je pre nás partnerstvom postaveným na dôvere, spolupráci a spoločnej vízii.'
-    ]}
-    items={[
-      {
-        name: 'Ondřej Doupal',
-        position: 'Sustainability Manager — Eastern Europe, VGP',
-        content: `
-            „SALVIS jsme jako BREEAM asesora vybrali na základě dosavadní, krátké a pozitivní zkušenosti pro spoustu našich nadcházejících projektů. Původně dodavatel certifikace malého konstrukčního projektu na Slovensku se tak stal našim hlavním partnerem pro BREEAM nejen na Slovensku, ale i v České republice.<br><br>
-
-            Salvis bere klientský přístup velice vážně a je flexibilní klientským potřebám. Toto nám umožňuje aktualizovat certifikační postupy na základě potřeb z předchozích zkušeností a promítnout je zpět do standardů výstavby.<br><br>
-
-            Na základě dosavadní zkušenosti ze třinácti certifikovaných projektů mohu Salvis jen doporučit.“
-        `
-      },
-      {
-        name: 'Ondrej Barát',
-        position: 'Project manager, VGP',
-        content: `„SALVIS mi vždy rýchlo a presne odpovedá na otázky súvisiace s BREEAM. Vždy nájdu s projekčným tímom cestu ako splniť požiadavky a získať úroveň Excellent. Páči sa mi, že pravidelne navštevujú stavbu, poskytujú nám správu o stave certifikácie a majú celý proces pod kontrolou.“`
-      },
-      {
-        name: 'Tomáš Gürtler',
-        position: 'Project manager, Contera',
-        content: `„SALVIS nám dodáva službu BREEAM takým spôsobom akým si to predstavujeme. Odpovedajú rýchlo, komunikujú s projekčným tímom, chodia na stavbu. Vedia ako dosiahnuť úroveň Very Good s nízkymi nákladmi a plynule. So SALVIS sme 100% spokojní.“`
-      }
-    ]}
-  />
+  <!-- Testimonials section -->
+  {
+    (!!testimonialIntro || testimonialItems.length > 0) && (
+      <Testimonials
+        title='Referencie'
+        titleClass='fw-bold'
+        intro={testimonialIntro}
+        items={testimonialItems}
+      />
+    )
+  }
 
   <!-- FAQ section -->
   {

@@ -8,7 +8,12 @@ import ServiceHero from '../../components/ServiceHero.astro'
 import Testimonials from '../../components/Testimonials.astro'
 import coverImg from '../../images/cover_eu-taxonomy-samobor.jpeg'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadTestimonials
+} from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = [
@@ -28,6 +33,7 @@ const locale = 'sk'
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
+const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
 ---
 
 <SidebarLayout>
@@ -71,25 +77,17 @@ const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(se
 
   <ProjectGrid projects={highlightProjects} variant='highlights' />
 
-  <Testimonials
-    descriptions={[
-      'Na vzťahoch s našimi klientmi si mimoriadne zakladáme. Každý projekt je pre nás partnerstvom postaveným na dôvere, spolupráci a spoločnej vízii.'
-    ]}
-    items={[
-      {
-        name: 'Mirosław Gromek',
-        position: 'Senior ESG Manager, Accolade',
-        content: `
-            „Spoločnosť SALVIS splnila naše prísne požiadavky a bezproblémovo zosúladila Taxonómiu EÚ s BREEAM, čím sa vyhla zbytočnému zdvojovaniu. Komunikácia bola bezchybná a konečná dokumentácia nevyžadovala žiadne úpravy. Bol som rád, že som mohol spolupracovať s jednou z najlepších spoločností v regióne strednej a východnej Európy.“
-        `
-      },
-      {
-        name: 'Ondřej Doupal',
-        position: 'Sustainability Manager — Eastern Europe , VGP',
-        content: `„SALVIS jsme jako BREEAM assessora vybrali na základě dosavadní, krátké a pozitivní zkušenosti pro spoustu našich nadcházejících projektů. Původně dodavatel certifikace malého konstrukčního projektu na Slovensku se tak stal našim hlavním partnerem pro BREEAM a Taxonomii EÚ nejen na Slovensku, ale i v České republice.“`
-      }
-    ]}
-  />
+  <!-- Testimonials section -->
+  {
+    (!!testimonialIntro || testimonialItems.length > 0) && (
+      <Testimonials
+        title='Referencie'
+        titleClass='fw-bold'
+        intro={testimonialIntro}
+        items={testimonialItems}
+      />
+    )
+  }
 
   <!-- FAQ section -->
   {

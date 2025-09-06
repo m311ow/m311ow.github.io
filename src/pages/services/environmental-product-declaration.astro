@@ -9,7 +9,12 @@ import coverImg from '../../images/epd_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadTestimonials
+} from '../../lib/content'
 const allProjects = await getCollection('projects')
 const allEpds = await getCollection('epds')
 
@@ -20,6 +25,7 @@ const locale = 'sk'
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
+const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
 ---
 
 <SidebarLayout>
@@ -63,30 +69,18 @@ const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(se
     )
   }
 
-  <Testimonials
-    descriptions={[
-      'Na vzťahoch s našimi klientmi si mimoriadne zakladáme. Každý projekt je pre nás partnerstvom postaveným na dôvere, spolupráci a spoločnej vízii.'
-    ]}
-    items={[
-      {
-        name: 'Ing. Vladimir Balent',
-        position: 'Saint-Gobain Construction Products',
-        content: `
-            „S profesionálnym prístupom, komunikáciou a rýchlosťou spracovania zo strany som bol veľmi spokojný. Na základe vlastných skúseností s EPD som spoločnosť SALVIS odporučil aj iným divíziám spoločnosti Saint-Gobain.“
-        `
-      },
-      {
-        name: 'Ing. Gabriel Szollosi',
-        position: 'Wienerbrger',
-        content: `„Spolupráca so spoločnosťou SALVIS bola veľmi dobrá a bezproblémová v každom ohľade.“`
-      },
-      {
-        name: 'Jan Kovacik',
-        position: 'GreenCon International',
-        content: `„Vysoko si cením profesionálnu spoluprácu s pani profesorkou Vilčekovou. Spoločnosť SALVIS odporúčame ako spoľahlivého partnera pri riešení problémov spojených s EPD.“`
-      }
-    ]}
-  />
+  <!-- Testimonials section -->
+  {
+    (!!testimonialIntro || testimonialItems.length > 0) && (
+      <Testimonials
+        title='Referencie'
+        titleClass='fw-bold'
+        intro={testimonialIntro}
+        items={testimonialItems}
+      />
+    )
+  }
+
   <!-- FAQ section -->
   {
     faqItems.length > 0 && (

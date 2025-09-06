@@ -9,7 +9,12 @@ import coverImg from '../../images/breeam-in-use_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
-import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
+import {
+  loadBenefitsList,
+  loadFaqAccordion,
+  loadOfferAccordion,
+  loadTestimonials
+} from '../../lib/content'
 const allProjects = await getCollection('projects')
 
 // I can derive these from params/i18n later:
@@ -19,6 +24,7 @@ const locale = 'sk'
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
+const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
 ---
 
 <SidebarLayout>
@@ -60,23 +66,17 @@ const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(se
     )
   }
 
-  <Testimonials
-    descriptions={[
-      'Na vzťahoch s našimi klientmi si mimoriadne zakladáme. Každý projekt je pre nás partnerstvom postaveným na dôvere, spolupráci a spoločnej vízii.'
-    ]}
-    items={[
-      {
-        name: 'Ondřej Doupal',
-        position: 'Sustainability Manager, VGP',
-        content: `„SALVIS je náš hlavný partner pre BREEAM na Slovensku a v Česku, s flexibilitou a úsporami nákladov na 13 projektoch.“ `
-      },
-      {
-        name: 'Tomáš Gürtler',
-        position: 'Project manager, Contera',
-        content: `„100 % spokojnosť so SALVIS — dosiahli Very Good s nízkymi nákladmi a hladkou komunikáciou.“`
-      }
-    ]}
-  />
+  <!-- Testimonials section -->
+  {
+    (!!testimonialIntro || testimonialItems.length > 0) && (
+      <Testimonials
+        title='Referencie'
+        titleClass='fw-bold'
+        intro={testimonialIntro}
+        items={testimonialItems}
+      />
+    )
+  }
 
   <!-- FAQ section -->
   {
