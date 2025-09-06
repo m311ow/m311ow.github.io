@@ -9,6 +9,7 @@ import coverImg from '../../images/breeam_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
+import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = [
@@ -20,6 +21,14 @@ const highlightIds = [
 const highlightProjects = allProjects
   .filter((p) => highlightIds.includes(p.id))
   .sort((a, b) => highlightIds.indexOf(a.id) - highlightIds.indexOf(b.id))
+
+// I can derive these from params/i18n later:
+const service = 'breeam-new-construction'
+const locale = 'sk'
+
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 ---
 
 <SidebarLayout>
@@ -37,61 +46,31 @@ const highlightProjects = allProjects
     }}
   />
 
-  <Benefits
-    title='Výhody'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'BREEAM certifikácia predstavuje súhrn najlepšieho know-how v oblasti udržateľnosti budov, ktorý prináša významné environmentálne, ekonomické a sociálne prínosy pre majiteľov, nájomníkov a investorov. Podľa štúdií dosahujú certifikované budovy nižšie náklady, vyššiu produktivitu a lepšiu trhovú pozíciu, čo zabezpečuje dlhodobú hodnotu a prestíž.'
-    ]}
-    items={[
-      'Nižšie prevádzkové náklady vrátane 13 % úspor na údržbe, 24–50 % nižšej spotreby energie, 33–39 % redukcie emisií CO₂, 40 % menej spotreby vody a 70 % menej stavebného odpadu',
-      'Zvýšenie trhovej hodnoty budovy o 16 %, vyššie nájmy (o 6 %), 3,5 % vyššia obsadenosť a nižšie náklady na neobsadenosť, čo uľahčuje financovanie a predaj',
-      'Zlepšenie zdravia a produktivity užívateľov s 27 % vyššou spokojnosťou nájomníkov a nárastom produktivity o 25–30 %, čo znižuje fluktuáciu zamestnancov a prináša pozitívny obraz spoločnosti',
-      'Podpora environmentálnej udržateľnosti prostredníctvom ochrany biodiverzity, zníženia odpadu a optimalizácie zdrojov, v súlade s globálnymi trendmi zelených budov',
-      'Dlhodobá ekonomická výhoda vďaka kvalitnejšiemu vnútornému prostrediu, ktoré znižuje chorobnosť a zvyšuje lojalitu nájomníkov, vrátane podpory PR a marketingu'
-    ]}
-  />
-  <Accordion
-    title='Ponúkame'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Ponúkame komplexné poradenstvo a certifikačné služby BREEAM, ktoré zahŕňajú celý proces od registrácie až po finálne hodnotenie, prispôsobené vašim potrebám. Naši experti zabezpečia, aby vaša budova dosiahla vysoké skóre bez navyšovania nákladov, vrátane pokročilých simulácií a administratívnej podpory.'
-    ]}
-    items={[
-      {
-        title: 'Registrácia a hodnotenie',
-        content: `Zahrňuje registráciu budovy v systéme BREEAM, prípravu dokumentácie a finálne hodnotenie pre získanie certifikátu.
-        `
-      },
-      {
-        title: 'Poradenstvo v návrhu',
-        content: `Optimalizácia projektu s dôrazom na udržateľné materiály, energie a vodu, vrátane simulácií pre dosiahnutie úrovne Excellent alebo Outstanding.`
-      },
-      {
-        title: 'Doplnkové simulácie',
-        content: `Energetické modelovanie, analýza denného svetla a termálne simulácie, ktoré pomáhajú splniť kritériá bez dodatočných investícií.`
-      },
-      {
-        title: 'Administratívna podpora',
-        content: `Správa dokumentov, komunikácia s certifikačným orgánom a zabezpečenie súladu s európskymi štandardmi.
-      `
-      },
-      {
-        title: 'Školenia a optimalizácia',
-        content: `Školenia pre váš tím a plány na dlhodobú udržateľnosť budovy po certifikácii.`
-      }
-    ]}
-  />
+  <!-- Benefits section -->
+  {
+    (!!benefitsIntro || benefitsItems.length > 0) && (
+      <Benefits
+        title='Výhody'
+        titleClass='display-1 fw-bold'
+        intro={benefitsIntro}
+        items={benefitsItems}
+      />
+    )
+  }
+
+  <!-- Offer section -->
+  {
+    offerItems.length > 0 && (
+      <Accordion
+        title='Ponúkame'
+        titleClass='display-1 fw-bold'
+        intro={offerIntro}
+        items={offerItems}
+      />
+    )
+  }
 
   <ProjectGrid projects={highlightProjects} variant='highlights' />
-
-  <!-- <ProjectShowcaseById
-    title='Vybrané projekty'
-    descriptions={[
-      'Pozrite si niektoré z našich úspešných projektov, a presvedčte sa o kvalite našich služieb. Kompletný zoznam projektov je k dispozícii v sekcii nižšie.'
-    ]}
-    ids={['kaufland-zahorska-bystrica', 'klingerka', 'vgp-olomouc-4-hala-e', 'westend-gate']}
-  /> -->
 
   <Testimonials
     descriptions={[
@@ -121,60 +100,19 @@ const highlightProjects = allProjects
       }
     ]}
   />
-  <Accordion
-    title='Často kladené otázky'
-    titleClass='fw-bold'
-    descriptions={['Prehľad odpovedí na časté otázky o našej spoločnosti a ponúkaných službách']}
-    emphasis={true}
-    items={[
-      {
-        title: 'Čo je BREEAM?',
-        content: `BREEAM (Building Research Establishment Environmental Assessment Method) je medzinárodne uznávaný certifikačný systém hodnotenia trvalo udržateľných budov. Stanovuje kritériá pre environmentálnu, sociálnu a ekonomickú udržateľnosť budov a umožňuje verifikovať, že projekt je skutočne „zelený“`
-      },
 
-      {
-        title: 'Aké sú hlavné výhody certifikácie BREEAM?',
-        content: `Certifikácia prináša lepšiu energetickú efektívnosť, nižšie prevádzkové náklady, vyššiu kvalitu vnútorného prostredia a environmentálnu zodpovednosť. Zvyšuje prestíž budovy a jej hodnotu na trhu, čo môže byť rozhodujúce pre investorov a užívateľov.
-        `
-      },
-      {
-        title: 'Ako prebieha proces certifikácie BREEAM?',
-        content: `Proces BREEAM začína analýzou dosiahnuteľnosti úrovní certifikácie, vyčíslením nákladov, stanovením cieľov, registráciou projektu a vykonaním simulácií, štúdií a posudkov, vrátane zadávania úloh projektovému tímu a kontroly dokumentácie. Následne sa odosiela žiadosť o predcertifikát, komunikuje s autoritou a počas výstavby sa spracúvajú manuály, monitoruje plnenie požiadaviek a zbiera dokumentácia vrátane prekladov. Nakoniec sa vydáva finálny certifikát, s celkovou koordináciou konzultanta ako SALVIS, pričom tip je začať čo najskôr pre minimalizáciu nákladov a maximalizáciu úrovne.`
-      },
-      {
-        title: 'Aký je rozdiel medzi BREEAM a LEED?',
-        content: `Oba systémy majú svoje výhody, sú zrelé, dobre etablované a uznávané. Ak klient nemá preferenciu a požiada nás, aby sme ho viedli, tak ho v prípade administratívnych budov, ktoré nie sú navrhnuté pre konkrétneho klienta, vedieme smerom k LEED. Pri rezidenčných a priemyselných budovách, ako aj pri budovách, ktoré investor stavia pre vopred známeho užívateľa, skôr k BREEAM. Viac informácií nájdete na našej stránke <a href="/breeam-vs-leed">Rozdiely medzi BREEAM a LEED</a>.`
-      },
-      {
-        title: 'Ako dlho trvá proces certifikácie?',
-        content: `Dĺžka procesu závisí od fázy, v ktorej sa certifikácia začína. Najefektívnejšie je zapojiť nás už v počiatočných štádiách projektu. Celý proces môže trvať niekoľko mesiacov, od analýzy možností cez vypracovanie stratégií až po finálny audit a vydanie certifikátu.`
-      },
-      {
-        title: 'Kedy je vhodné začať s certifikáciou?',
-        content: `Čím skôr začnete s plánovaním certifikácie, tým lepšie. Včasné zapojenie umožňuje zariadiť potrebné opatrenia s minimálnymi dodatočnými nákladmi a dosiahnuť vyššiu úroveň certifikátu.`
-      },
-      {
-        title: 'Koľko stojí certifikácia BREEAM?',
-        content: `Náklady na certifikáciu BREEAM závisia od viacerých faktorov, ako je úroveň certifikácie, čas zapojenia do projektu, skúsenosti konzultanta a tímu, a dostupnosť "zadarmo" bodov z polohy budovy. Pre úroveň Excellent alebo nižšiu predstavujú 0-1 % navýšenie celkových stavebných nákladov, zatiaľ čo pre Outstanding to môže byť 0-10 %, pričom skoré zapojenie skúseného konzultanta minimalizuje náklady na 0-2 %, ale neskoré môže zvýšiť na 0-10 % alebo viesť k nižšej úrovni certifikátu. Celkové náklady sa nedajú úplne zovšeobecniť, pretože závisia od východiskového štandardu každej budovy, a čím angažovanejší tím, tým nižšie výdavky.`
-      },
-      {
-        title: 'Kto zabezpečuje proces certifikácie?',
-        content: `Proces vedie skúsený tím odborníkov s akreditáciami BREEAM International Assessor, BREEAM AP a ďalšími. SALVIS zastrešuje celý priebeh, od plánovania cez realizáciu až po komunikáciu s certifikačnými orgánmi.`
-      },
-      {
-        title: 'Aké úrovne certifikátov existujú?',
-        content: `BREEAM certifikáty majú päť základných úrovní: Pass, Good, Very Good, Excellent a Outstanding. Každá z nich reprezentuje rôznu úroveň splnenia kritérií udržateľnosti.`
-      },
-      {
-        title: 'Pre aké typy budov je BREEAM vhodný?',
-        content: `Pre všetky — kancelárske, rezidenčné, priemyselné aj obchodné`
-      },
-      {
-        title: 'Môžem certifikovať existujúcu budovu?',
-        content: `Áno, BREEAM sa dá aplikovať aj na prevádzkované budovy prostredníctvom BREEAM In-Use.`
-      }
-    ]}
-  />
+  <!-- FAQ section -->
+  {
+    faqItems.length > 0 && (
+      <Accordion
+        title='Často kladené otázky'
+        titleClass='fw-bold'
+        intro={faqIntro}
+        items={faqItems}
+      />
+    )
+  }
+
   <Contact />
   <ProjectGrid projects={allProjects} variant='all' title='Projekty' />
 </SidebarLayout>

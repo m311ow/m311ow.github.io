@@ -8,7 +8,16 @@ import coverImg from '../../images/simulacie_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
+import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
 const allProjects = await getCollection('projects')
+
+// I can derive these from params/i18n later:
+const service = 'building-performance-simulation'
+const locale = 'sk'
+
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 ---
 
 <SidebarLayout>
@@ -32,98 +41,41 @@ const allProjects = await getCollection('projects')
     }}
   />
 
-  <Benefits
-    title='Výhody'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Simulácie budov umožňujú robiť kvalifikované rozhodnutia ešte pred realizáciou, čím šetria náklady, znižujú riziká a zvyšujú hodnotu investície.'
-    ]}
-    items={[
-      'Nižšie prevádzkové náklady vďaka presnej energetickej analýze',
-      'Minimalizácia investičného rizika cez dátami podložené rozhodnutia',
-      'Vyššia hodnota nehnuteľnosti vďaka optimalizovanému výkonu',
-      'Podpora ESG stratégie a certifikácií'
-    ]}
-  />
-  <Accordion
-    title='Ponúkame'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Optimalizujeme výkon budovy ešte pred jej postavením — znižujeme náklady, zvyšujeme komfort a zaručujeme súlad s medzinárodnými normami a certifikačnými systémami (BREEAM, LEED, ASHRAE).'
-    ]}
-    items={[
-      {
-        title: 'Termodynamické simulácie budov',
-        content: `
-        <ul>
-            <li><strong>Dimenzačné TD simulácie</strong> <br> Výpočty pre optimálny návrh zdrojov tepla a chladu a určenie veľkostí odovzdávacích prvkov (vykurovacie telesá, fancoily, chladené stropy a pod.) na základe reálnych klimatických údajov a prevádzkových scenárov. Minimalizujeme riziko predimenzovania alebo poddimenzovania systému.</li>
-            <li><strong>Detailné HVAC TD simulácie podľa ASHRAE 90.1</strong><br>Komplexné energetické modely podľa medzinárodného štandardu ASHRAE 90.1 — ideálne pre certifikácie a legislatívne posúdenia. Zahŕňajú detailný profil prevádzky, zónovú reguláciu a optimalizáciu spotreby energií v reálnych podmienkach.</li>
-            <li><strong>Digitálne dvojča existujúcej budovy</strong><br>Vytvorenie presnej digitálnej kópie objektu s kompletnými technickými a prevádzkovými parametrami. Digitálne dvojča umožňuje priebežné monitorovanie, prediktívnu údržbu a testovanie modernizačných opatrení bez zásahu do reálnej prevádzky.</li>
-        </ul>
-        `
-      },
-      {
-        title: 'Simulácie tepelného komfortu',
-        content: `
-            Posudzujeme globálny tepelný komfort vnútorných priestorov podľa ISO 7730, využitím indexov PPD (Predicted Percentage of Dissatisfied) a PMV (Predicted Mean Vote).
-            Tieto výpočty predstavujú štatistiku spokojnosti užívateľov na základe priemernej tepelnej pohody v priestore počas zvoleného časového obdobia.
-            Hodnotíme kombináciu teploty vzduchu, vlhkosti, rýchlosti prúdenia a teploty okolitého sálania, pričom výsledky pomáhajú optimalizovať návrh a prevádzkové parametre HVAC systémov.
-            Aspekty lokálneho tepelného komfortu — napríklad prievan, asymetria sálania alebo teplota podlahy — sú predmetom CFD simulácií.
-        `
-      },
-      {
-        title: 'Simulácie denného svetla a slnečného žiarenia',
-        content: `
-        <ul>
-            <li><strong>Dynamické simulácie denného svetla (sDA, ASE)</strong><br>Posudzujeme prienik denného svetla do interiéru pomocou metód sDA (Spatial Daylight Autonomy) a ASE (Annual Sunlight Exposure). Simulácie pomáhajú optimalizovať veľkosť a umiestnenie presklených plôch, tienenia a svetelných otvorov, aby sa dosiahla ideálna rovnováha medzi prirodzeným osvetlením, energetickou efektivitou a vizuálnym komfortom.</li>
-            <li><strong>Dynamické simulácie výkonu slnečného žiarenia na plášť budovy</strong><br>Analýzy intenzity dopadajúceho slnečného žiarenia na strechy a fasády v časovom priebehu roka. Výstupy slúžia pre návrh fotovoltických systémov, tieniacich prvkov a hodnotenie rizika prehrievania obvodových konštrukcií.</li>
+  <!-- Benefits section -->
+  {
+    (!!benefitsIntro || benefitsItems.length > 0) && (
+      <Benefits
+        title='Výhody'
+        titleClass='display-1 fw-bold'
+        intro={benefitsIntro}
+        items={benefitsItems}
+      />
+    )
+  }
 
-        </ul>
-        `
-      },
-      {
-        title: 'Simulácie environmentálnych a mikroklimatických podmienok',
-        content: `
-        Modelujeme teploty fasád, teploty povrchov v okolí budovy a hodnotíme vplyv mestského tepelného ostrova. Simulujeme spotrebu vody na závlahu vegetácie, šírenie kontaminantov a optimalizujeme mikroklímu pre verejné priestory s cieľom zvýšiť tepelný komfort užívateľov.
-        Tieto výstupy sú kľúčové pri návrhu námestí, parkov, zelených striech a iných prvkov mestského prostredia.
-        `
-      },
-      {
-        title: 'CFD simulácie (Computational Fluid Dynamics)',
-        content: `
-        CFD simulácie poskytujú detailný obraz o lokálnych podmienkach tepelného komfortu a dynamike prúdenia vzduchu v interiéri aj exteriéri. Na rozdiel od globálnych výpočtov (časť 2), ktoré vyjadrujú celkovú štatistiku spokojnosti, CFD sa zameriava na konkrétne miesta a situácie, kde môže vzniknúť diskomfort.
-        Medzi najčastejšie aplikácie patria:
-        <ul>
-            <li>Vetrová štúdia — posúdenie rýchlosti a smeru vetra okolo budov a v exteriérových priestoroch</li>
-            <li>Simulácie dvojitých transparentných fasád</li>
-            <li>Koncentrácia CO v garážach — optimalizácia vetrania a zabezpečenie splnenia hygienických limitov</li>
-            <li>Šírenie dymu — návrh účinného odvodu tepla a splodín pri požiari</li>
-            <li>Lokálny tepelný komfort — hodnotenie prievanu, asymetrie sálania, rozdielov teploty podlahy a eliminácia nepríjemných teplotných gradientov</li>
-        </ul>
-        `
-      }
-    ]}
-  />
-  <Accordion
-    title='Často kladené otázky'
-    titleClass='fw-bold'
-    descriptions={['Prehľad odpovedí na časté otázky o našej spoločnosti a ponúkaných službách']}
-    emphasis={true}
-    items={[
-      {
-        title: 'Aké sú hlavné výhody simulácií budov?',
-        content: `Simulácie budov umožňujú presne predvídať energetickú spotrebu, tepelný komfort a iné prevádzkové parametre ešte pred realizáciou projektu. Pomáhajú optimalizovať návrh technických systémov, znižovať prevádzkové náklady a zvyšovať komfort užívateľov.`
-      },
-      {
-        title: 'Ponúkate aj vytvorenie digitálneho dvojčaťa budovy?',
-        content: `Áno, vytvárame presné digitálne dvojčatá existujúcich budov, ktoré umožňujú priebežné monitorovanie a optimalizáciu prevádzky. Tieto modely sú kľúčové pre prediktívnu údržbu a testovanie modernizačných opatrení bez zásahu do reálnej prevádzky.`
-      },
-      {
-        title: 'Spĺňajú vaše simulácie medzinárodné normy?',
-        content: `Áno, naše simulácie sú v súlade s medzinárodnými normami ako ASHRAE 90.1, ISO 7730 a ďalšími relevantnými štandardmi. Tým zabezpečujeme vysokú kvalitu a presnosť našich výstupov, ktoré sú akceptované pri certifikáciách ako BREEAM, LEED a ďalších.`
-      }
-    ]}
-  />
+  <!-- Offer section -->
+  {
+    offerItems.length > 0 && (
+      <Accordion
+        title='Ponúkame'
+        titleClass='display-1 fw-bold'
+        intro={offerIntro}
+        items={offerItems}
+      />
+    )
+  }
+
+  <!-- FAQ section -->
+  {
+    faqItems.length > 0 && (
+      <Accordion
+        title='Často kladené otázky'
+        titleClass='fw-bold'
+        intro={faqIntro}
+        items={faqItems}
+      />
+    )
+  }
   <Contact />
   <ProjectGrid projects={allProjects} variant='all' title='Projekty' />
 </SidebarLayout>

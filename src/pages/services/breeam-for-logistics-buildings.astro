@@ -9,6 +9,7 @@ import coverImg from '../../images/breeam_logistics_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
+import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = [
@@ -20,6 +21,13 @@ const highlightIds = [
 const highlightProjects = allProjects
   .filter((p) => highlightIds.includes(p.id))
   .sort((a, b) => highlightIds.indexOf(a.id) - highlightIds.indexOf(b.id))
+
+const service = 'breeam-for-logistics-buildings'
+const locale = 'sk'
+
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 ---
 
 <SidebarLayout>
@@ -37,53 +45,29 @@ const highlightProjects = allProjects
       alt: 'Ilustračný obrázok budovy'
     }}
   />
-  <Benefits
-    title='Výhody'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'BREEAM certifikácia pre logistické haly prináša komplexné výhody v environmentálnej, ekonomickej a sociálnej oblasti, ktoré zvyšujú atraktivitu hál pre investorov a nájomníkov. Systém zabezpečuje dlhodobú udržateľnosť, prestíž a súlad s EU štandardmi, čo minimalizuje náklady a maximalizuje hodnotu.'
-    ]}
-    items={[
-      'Environmentálna zodpovednosť prostredníctvom pokročilého know-how pre udržateľné, zdravé a efektívne haly, vrátane ochrany biodiverzity a znižovania emisií',
-      'Ekonomické úspory bez zvyšovania stavebných nákladov, s možnosťou splnenia EU Taxonómie pre lepšie bankové financovanie',
-      'Zvýšenie prestíže a trhovej hodnoty haly, čo priláka viac nájomníkov a zlepší konkurencieschopnosť',
-      'Zdravšie a efektívnejšie pracovné prostredie pre užívateľov, čo zvyšuje produktivitu a spokojnosť',
-      'Transparentný proces s pravidelnými aktualizáciami, čo minimalizuje riziká a zabezpečuje hladký priebeh projektu'
-    ]}
-  />
-  <Accordion
-    title='Ponúkame'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      `Ponúkame komplexné poradenstvo a certifikačné služby BREEAM špecificky pre logistické haly, zahŕňajúce celý proces od analýzy po finálne hodnotenie, prispôsobené vašim potrebám bez dodatočných nákladov. Naši experti zabezpečia simulácie, reporty a on-site podporu pre dosiahnutie vysokých úrovní ako Excellent.`
-    ]}
-    items={[
-      {
-        title: 'Simulácie a štúdie',
-        content:
-          'Zahrňuje pokročilé simulácie, výpočty a štúdie pre získanie extra bodov bez navyšovania nákladov.'
-      },
-      {
-        title: 'Pravidelné reporty a stretnutia',
-        content:
-          'Online reporty o pokroku a osobné stretnutia pre informovanie klienta o stave projektu.'
-      },
-      {
-        title: 'Návštevy na stavbe',
-        content: 'Zber dát priamo na mieste, vrátane spolupráce s ekológmi pre manažment lokality.'
-      },
-      {
-        title: 'Transparentná dokumentácia',
-        content:
-          'Prístup k všetkým materiálom a dokumentom odoslaným na BRE, s flexibilným prispôsobením podľa spätnej väzby.'
-      },
-      {
-        title: 'Komplexná podpora',
-        content:
-          'Koordinácia s projektovým tímom, aktualizácie na základe predchádzajúcich skúseností a zabezpečenie súladu s EU Taxonómiou.'
-      }
-    ]}
-  />
+  <!-- Benefits section -->
+  {
+    (!!benefitsIntro || benefitsItems.length > 0) && (
+      <Benefits
+        title='Výhody'
+        titleClass='display-1 fw-bold'
+        intro={benefitsIntro}
+        items={benefitsItems}
+      />
+    )
+  }
+
+  <!-- Offer section -->
+  {
+    offerItems.length > 0 && (
+      <Accordion
+        title='Ponúkame'
+        titleClass='display-1 fw-bold'
+        intro={offerIntro}
+        items={offerItems}
+      />
+    )
+  }
 
   <ProjectGrid projects={highlightProjects} variant='highlights' />
   <!-- <ProjectShowcaseById
@@ -123,39 +107,17 @@ const highlightProjects = allProjects
       }
     ]}
   />
-  <Accordion
-    title='Často kladené otázky'
-    titleClass='fw-bold'
-    descriptions={['Prehľad odpovedí na časté otázky o našej spoločnosti a ponúkaných službách']}
-    emphasis={true}
-    items={[
-      {
-        title: 'Čo je BREEAM pre logistické haly?',
-        content: `Certifikačný systém zameraný na udržateľnosť logistických hál, s vysokými hodnoteniami ako Excellent.`
-      },
-
-      {
-        title: 'Koľko stojí certifikácia?',
-        content: `Minimalizujeme náklady na 0–1 % stavebných výdavkov vďaka simuláciám — kontaktujte nás pre ponuku.`
-      },
-      {
-        title: 'Aká je doba trvania?',
-        content: `Závisí od projektu, ale s pravidelnými reportmi a návštevami je proces efektívny.`
-      },
-      {
-        title: 'Prečo Excellent úroveň?',
-        content: `Dosahujeme ju bez dodatočných nákladov, čo splní EU Taxonómiu a zvyšuje hodnotu.`
-      },
-      {
-        title: 'Ako zabezpečíme transparentnosť?',
-        content: `Klienti majú prístup k všetkým dokumentom a materiálom odoslaným na BRE.`
-      },
-      {
-        title: 'Potrebujem ekológa?',
-        content: `Áno, spolupracujeme s nimi na manažmente lokality pre plnenie kritérií.`
-      }
-    ]}
-  />
+  <!-- FAQ section -->
+  {
+    faqItems.length > 0 && (
+      <Accordion
+        title='Často kladené otázky'
+        titleClass='fw-bold'
+        intro={faqIntro}
+        items={faqItems}
+      />
+    )
+  }
   <Contact />
   <ProjectGrid projects={allProjects} variant='all' title='Projekty' />
 </SidebarLayout>

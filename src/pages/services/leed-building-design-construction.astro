@@ -7,12 +7,21 @@ import ProjectGrid from '../../components/ProjectGrid.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
 import coverImg from '../../images/leed_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
+import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = ['ab-obchodna', 'einpark', 'vilharia', 'panorama-business-iii']
 const highlightProjects = allProjects
   .filter((p) => highlightIds.includes(p.id))
   .sort((a, b) => highlightIds.indexOf(a.id) - highlightIds.indexOf(b.id))
+
+// I can derive these from params/i18n later:
+const service = 'leed-building-design-construction'
+const locale = 'sk'
+
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 ---
 
 <SidebarLayout>
@@ -31,96 +40,43 @@ const highlightProjects = allProjects
     }}
   />
 
-  <Benefits
-    title='Výhody'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'LEED certifikácia predstavuje súhrn najlepšieho know-how v oblasti udržateľnosti budov, ktorý prináša významné environmentálne, ekonomické a sociálne prínosy pre majiteľov, nájomníkov a investorov. Podľa štúdií dosahujú certifikované budovy nižšie náklady, vyššiu produktivitu a lepšiu trhovú pozíciu, čo zabezpečuje dlhodobú hodnotu a prestíž.'
-    ]}
-    items={[
-      'Nižšie prevádzkové náklady vrátane 13 % úspor na údržbe, 24–50 % nižšej spotreby energie, 33–39 % redukcie emisií CO₂, 40 % menej spotreby vody a 70 % menej stavebného odpadu',
-      'Zvýšenie trhovej hodnoty budovy o 16 %, vyššie nájmy (o 6 %), 3,5 % vyššia obsadenosť a nižšie náklady na neobsadenosť, čo uľahčuje financovanie a predaj',
-      'Zlepšenie zdravia a produktivity užívateľov s 27 % vyššou spokojnosťou nájomníkov a nárastom produktivity o 25–30 %, čo znižuje fluktuáciu zamestnancov a prináša pozitívny obraz spoločnosti',
-      'Podpora environmentálnej udržateľnosti prostredníctvom ochrany biodiverzity, zníženia odpadu a optimalizácie zdrojov, v súlade s globálnymi trendmi zelených budov',
-      'Dlhodobá ekonomická výhoda vďaka kvalitnejšiemu vnútornému prostrediu, ktoré znižuje chorobnosť a zvyšuje lojalitu nájomníkov, vrátane podpory PR a marketingu'
-    ]}
-  />
-  <Accordion
-    title='Ponúkame'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Ponúkame kompletné poradenstvo a certifikačné služby LEED, vrátane všetkých potrebných simulácií a analýz, bez zapojenia ďalších dodávateľov. Naši akreditovaní experti (LEED AP BD+C a Green Associate) zabezpečia plynulý proces od registrácie po finálny certifikát, prispôsobený vašim cieľom.'
-    ]}
-    items={[
-      {
-        title: 'Registrácia a procesné riadenie',
-        content: `Zahrňuje registráciu projektu u GBCI, vedenie dokumentácie, koordináciu tímu a komunikáciu s certifikačnou autoritou.`
-      },
-      {
-        title: 'Návrhy a simulácie',
-        content: `Optimalizácia v oblastiach ako energia, voda a materiály, vrátane simulácií denného osvetlenia, LCA analýz a výpočtov zrážkovej vody.`
-      },
-      {
-        title: 'Doplnkové štúdie',
-        content: `Prevencia znečistenia svetlom, plány spracovania odpadu, ochrana vnútorného vzduchu a rozšírené uvádzanie do prevádzky.`
-      },
-      {
-        title: 'Rôzne typy certifikácie',
-        content: `Podpora pre LEED BD+C (návrh a výstavba), LEED O+M (prevádzka a údržba), LEED ID+C (interiéry) a LEED ND (mestské štvrte).`
-      },
-      {
-        title: 'Zľavy a podpora',
-        content: `Vďaka členstvu v USGBC poskytujeme zľavy na poplatky a školenia pre váš tím na dlhodobú udržateľnosť.`
-      }
-    ]}
-  />
+  <!-- Benefits section -->
+  {
+    (!!benefitsIntro || benefitsItems.length > 0) && (
+      <Benefits
+        title='Výhody'
+        titleClass='display-1 fw-bold'
+        intro={benefitsIntro}
+        items={benefitsItems}
+      />
+    )
+  }
+
+  <!-- Offer section -->
+  {
+    offerItems.length > 0 && (
+      <Accordion
+        title='Ponúkame'
+        titleClass='display-1 fw-bold'
+        intro={offerIntro}
+        items={offerItems}
+      />
+    )
+  }
 
   <ProjectGrid projects={highlightProjects} variant='highlights' />
 
-  <Accordion
-    title='Často kladené otázky'
-    titleClass='fw-bold'
-    descriptions={['Prehľad odpovedí na časté otázky o našej spoločnosti a ponúkaných službách']}
-    emphasis={true}
-    items={[
-      {
-        title: 'Čo je LEED?',
-        content: `LEED (Leadership in Energy and Environmental Design) je medzinárodne uznávaný certifikačný systém, ktorý hodnotí kvalitu a udržateľnosť budov, najmä komerčných a kancelárskych. LEED poskytuje jasné a prehľadné kritériá na projektovanie, realizáciu a prevádzku ekologicky efektívnych budov.`
-      },
-      {
-        title: 'Aké sú hlavné výhody certifikácie LEED?',
-        content: `LEED prináša zníženie prevádzkových nákladov, zvýšenú energetickú účinnosť, lepšiu kvalitu vnútorného prostredia a podporuje environmentálnu zodpovednosť. Navyše LEED certifikáty sú dobre známe a preferované veľkými investičnými fondmi, najmä v USA.`
-      },
-      {
-        title: 'Ako prebieha proces certifikácie LEED?',
-        content: `Proces LEED začína analýzou dosiahnuteľnosti úrovní certifikácie, vyčíslením nákladov, stanovením cieľovej úrovne a stratégie, registráciou projektu, vykonaním simulácií, odborných štúdií a posudkov, zadávaním úloh architektom, projektantom a iným stranám, ako aj kontrolou zapracovania požiadaviek do dokumentácie. Následne sa odosiela žiadosť o predcertifikát, komunikuje s certifikačnou autoritou, odovzdáva predcertifikát klientovi, počas výstavby sa spracúvajú plány a manuály udržateľnosti, monitoruje plnenie požiadaviek a zbiera dokumentácia vrátane prekladov. Nakoniec sa odosiela žiadosť o finálny certifikát, komunikuje s autoritou a odovzdáva výsledný certifikát klientovi, s koordináciou konzultanta ako SALVIS.`
-      },
-      {
-        title: 'Aký je rozdiel medzi LEED a BREEAM?',
-        content: `Oba systémy majú svoje výhody, sú zrelé, dobre etablované a uznávané. Ak klient nemá preferenciu a požiada nás, aby sme ho viedli, tak ho v prípade administratívnych budov, ktoré nie sú navrhnuté pre konkrétneho klienta, vedieme smerom k LEED. Pri rezidenčných a priemyselných budovách, ako aj pri budovách, ktoré investor stavia pre vopred známeho užívateľa, skôr k BREEAM. Viac informácií nájdete na našej stránke <a href="/breeam-vs-leed">Rozdiely medzi BREEAM a LEED</a>.`
-      },
-      {
-        title: 'Ako dlho trvá proces certifikácie?',
-        content: `Proces certifikácie závisí od stupňa pripravenosti projektu a od fázy začatia certifikácie. Predcertifikát LEED je možné získať už v raných fázach projektovej dokumentácie, čo značne podporuje financovanie a komunikáciu projektu. Celý proces môže trvať od niekoľkých mesiacov až po viac v závislosti od rozsahu projektu.`
-      },
-      {
-        title: 'Koľko stojí certifikácia LEED?',
-        content: `Náklady na certifikáciu LEED závisia od viacerých faktorov, ako je úroveň certifikácie, čas zapojenia do projektu, skúsenosti konzultanta a tímu, a dostupnosť "zadarmo" bodov z polohy budovy. Pre úroveň Gold alebo nižšiu predstavujú 0-1 % navýšenie celkových stavebných nákladov, zatiaľ čo pre Platinum to môže byť 0-7 %, pričom skoré zapojenie skúseného konzultanta minimalizuje náklady na 0-2 %, ale neskoré môže zvýšiť na 0-10 % alebo viesť k nižšej úrovni certifikátu. Celkové náklady sa nedajú úplne zovšeobecniť, pretože závisia od východiskového štandardu každej budovy, a čím angažovanejší tím, tým nižšie výdavky.`
-      },
-      {
-        title: 'Kto zabezpečuje proces certifikácie?',
-        content: `Proces zabezpečuje tím odborníkov SALVIS so skúsenosťami a akreditáciami LEED AP BD+C a LEED Green Associate. Zabezpečujeme koordináciu, spracovanie všetkých potrebných štúdií a komunikáciu s certifikačnými orgánmi.`
-      },
-      {
-        title: 'Aké úrovne certifikácie LEED existujú?',
-        content: `LEED certifikáty sú dostupné v štyroch základných úrovniach: Certified, Silver, Gold a Platinum. Každá úroveň odráža mieru splnenia kritérií udržateľnosti.`
-      },
-      {
-        title: 'Môžem certifikovať existujúcu budovu?',
-        content: `Áno, cez LEED O+M (Operation & Maintance) pre prevádzku a údržbu.`
-      }
-    ]}
-  />
+  <!-- FAQ section -->
+  {
+    faqItems.length > 0 && (
+      <Accordion
+        title='Často kladené otázky'
+        titleClass='fw-bold'
+        intro={faqIntro}
+        items={faqItems}
+      />
+    )
+  }
   <Contact />
   <ProjectGrid projects={allProjects} variant='all' title='Projekty' />
 </SidebarLayout>

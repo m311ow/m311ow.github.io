@@ -9,8 +9,17 @@ import coverImg from '../../images/epd_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
 import { getCollection } from 'astro:content'
+import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
 const allProjects = await getCollection('projects')
 const allEpds = await getCollection('epds')
+
+// I can derive these from params/i18n later:
+const service = 'environmental-product-declaration'
+const locale = 'sk'
+
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 ---
 
 <SidebarLayout>
@@ -30,49 +39,30 @@ const allEpds = await getCollection('epds')
     }}
   />
 
-  <Benefits
-    title='Výhody'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'EPD prináša výhody v oblasti udržateľnosti, marketingu a certifikácie, ktoré zvyšujú atraktivitu produktov pre klientov a investorov. Vyhlásenie zabezpečuje súlad s medzinárodnými štandardmi a poskytuje konkurenčnú výhodu, keďže len malá časť produktov na trhu ho má.'
-    ]}
-    items={[
-      'Pridelenie bodov v certifikačných systémoch LEED a BREEAM, čo uľahčuje získanie prestížnych hodnotení pre budovy',
-      'Konkurenčná výhoda vďaka rarite EPD, čo zvyšuje viditeľnosť a predajnosť produktov',
-      'Prehľad o environmentálnom dopade produktu, umožňujúci optimalizáciu a znižovanie negatívnych vplyvov',
-      'Zaradenie do medzinárodných databáz, čo zvyšuje globálnu dostupnosť a dôveryhodnosť produktov',
-      'Optimalizácia produktov podľa požiadaviek LEED, BREEAM a WELL, vrátane školení pre obchodný tím'
-    ]}
-  />
-  <Accordion
-    title='Ponúkame'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Ponúkame kompletné spracovanie EPD pre výrobcov stavebných materiálov, vrátane LCA analýzy, overenia a publikácie, prispôsobené vašim produktom bez zbytočných nákladov. Naši experti zabezpečia celý proces od určenia pravidiel až po zaradenie do databáz, s dôrazom na súlad s normami a certifikačnými systémami.'
-    ]}
-    items={[
-      {
-        title: 'Určenie PCR a produkčnej schémy',
-        content: `Zahrňuje stanovenie pravidiel kategórie produktu, detailnú schému výroby a identifikáciu jednotkových procesov.`
-      },
-      {
-        title: 'Dátová analýza a LCA',
-        content: `Sledovanie vstupov/výstupov, zber dát, spracovanie Life Cycle Assessment a formátovanie výstupov do EPD.`
-      },
-      {
-        title: 'Overenie a publikácia',
-        content: `Tretia strana overí vyhlásenie, po čom nasleduje publikácia v databázach programových operátorov`
-      },
-      {
-        title: 'Optimalizácia a materiály',
-        content: `Hodnotenie produktov podľa LEED/BREEAM/WELL, príprava prezentácií, katalógov a školení pre predajný tím.`
-      },
-      {
-        title: 'Podpora klientom',
-        content: `Prispôsobenie služby na vybrané produkty, ako izolácie, oceľ, betón či podlahy, s ohľadom na obchodné podmienky.`
-      }
-    ]}
-  />
+  <!-- Benefits section -->
+  {
+    (!!benefitsIntro || benefitsItems.length > 0) && (
+      <Benefits
+        title='Výhody'
+        titleClass='display-1 fw-bold'
+        intro={benefitsIntro}
+        items={benefitsItems}
+      />
+    )
+  }
+
+  <!-- Offer section -->
+  {
+    offerItems.length > 0 && (
+      <Accordion
+        title='Ponúkame'
+        titleClass='display-1 fw-bold'
+        intro={offerIntro}
+        items={offerItems}
+      />
+    )
+  }
+
   <Testimonials
     descriptions={[
       'Na vzťahoch s našimi klientmi si mimoriadne zakladáme. Každý projekt je pre nás partnerstvom postaveným na dôvere, spolupráci a spoločnej vízii.'
@@ -97,46 +87,17 @@ const allEpds = await getCollection('epds')
       }
     ]}
   />
-  <Accordion
-    title='Často kladené otázky'
-    titleClass='fw-bold'
-    descriptions={['Prehľad odpovedí na časté otázky o našej spoločnosti a ponúkaných službách']}
-    emphasis={true}
-    items={[
-      {
-        title: 'Čo je EPD?',
-        content: `Vyhlásenie hodnotiace environmentálne dopady stavebných produktov počas celého životného cyklu, v súlade s normami EN 15804 a ISO 14025.`
-      },
-      {
-        title: 'Koľko stojí spracovnie EPD?',
-        content: `Náklady závisia od produktu a rozsahu — kontaktujte nás pre cenovú ponuku, minimalizujeme ich vďaka expertíze.`
-      },
-      {
-        title: 'Aká je doba trvania procesu?',
-        content: `Od určenia PCR po publikáciu trvá 3-6 mesiacov, v závislosti od dátovej dostupnosti`
-      },
-      {
-        title: 'Pre aké produkty je EPD vhodné?',
-        content: `Pre stavebné materiály ako izolácie, oceľ, betón, tehly, chemikálie, farby a podlahy.`
-      },
-      {
-        title: 'Ako sa EPD líši od LCA?',
-        content: `EPD je formátovaný výstup LCA, overený treťou stranou a publikovaný v databázach.`
-      },
-      {
-        title: 'Potrebujem špeciálne dáta?',
-        content: `Áno, vstupy/výstupy z výroby — pomôžeme so zberom a analýzou.`
-      },
-      {
-        title: 'Môžem EPD použiť v LEED/BREEAM?',
-        content: `Áno, pridáva body v týchto systémoch pre udržateľné materiály.`
-      },
-      {
-        title: 'Aké databázy sú používané na publikáciu EPD? ',
-        content: `International EPD System, EPD Square, EPD Norge alebo ďalší programová operátori vlastnia  databázy kde su EPD po spracovaní a overení uverejnené.`
-      }
-    ]}
-  />
+  <!-- FAQ section -->
+  {
+    faqItems.length > 0 && (
+      <Accordion
+        title='Často kladené otázky'
+        titleClass='fw-bold'
+        intro={faqIntro}
+        items={faqItems}
+      />
+    )
+  }
   <Contact />
   <EpdList title='Projekty' titleClass='display-1 fw-bold' items={allEpds} />
 </SidebarLayout>

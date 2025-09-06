@@ -8,6 +8,7 @@ import Projects from '../../components/Projects.astro'
 import ServiceHero from '../../components/ServiceHero.astro'
 import coverImg from '../../images/leed_om_cover.webp'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
+import { loadBenefitsList, loadFaqAccordion, loadOfferAccordion } from '../../lib/content'
 
 const allProjects = await getCollection('projects')
 const highlightIds = [
@@ -19,6 +20,14 @@ const highlightIds = [
 const highlightProjects = allProjects
   .filter((p) => highlightIds.includes(p.id))
   .sort((a, b) => highlightIds.indexOf(a.id) - highlightIds.indexOf(b.id))
+
+// I can derive these from params/i18n later:
+const service = 'leed-operations-maintenance'
+const locale = 'sk'
+
+const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
+const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 ---
 
 <SidebarLayout>
@@ -36,117 +45,44 @@ const highlightProjects = allProjects
     }}
   />
 
-  <Benefits
-    title='Výhody'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Získajte certifikát LEED O+M a preukážte, že vaša budova spĺňa najvyššie štandardy udržateľnosti a efektivity.'
-    ]}
-    items={[
-      'Globálne uznanie — certifikát LEED je akceptovaný investormi, nájomcami a finančnými inštitúciami na celom svete',
-      'Podpora ESG a EU Taxonomy — LEED O+M poskytuje štruktúrovaný rámec pre zber a správu dát potrebných na ESG reporting a hodnotenie podľa EU Taxonomy',
-      'Zlepšenie trhovej hodnoty — certifikovaná budova je atraktívnejšia pre nájomcov, má nižšie prevádzkové náklady a lepšie sa financuje',
-      'Pripravenosť na <a href="/services/dekarbonizacia-existujucich-budov">dekarbonizáciu</a> — zber a analýza dát v rámci LEED O+M je ideálnym východiskom pre modelovanie uhlíkovej trajektórie (CRREM) a nastavenie SBTi cieľov'
-    ]}
-  />
-  <Accordion
-    title='Ponúkame'
-    titleClass='display-1 fw-bold'
-    descriptions={[
-      'Naše služby v oblasti LEED O+M sú komplexné a prispôsobené potrebám vašej budovy. Pomôžeme vám získať certifikát s minimálnymi nákladmi a maximálnym prínosom.'
-    ]}
-    items={[
-      {
-        title: 'Úvodná analýza a benchmarking',
-        content: `
-        <ul>
-            <li>Zhodnotíme aktuálny stav budovy a porovnáme jej výkon s požiadavkami LEED O+M</li>
-        </ul>
-        `
-      },
-      {
-        title: 'Zber a správa dát, merania',
-        content: `
-        <ul>
-            <li>Zabezpečíme spracovanie nameraných spotrieb energií, vody a sledovanie emisií CO₂</li>
-            <li>Vykonáme energetický audit v zmysle požiadaviek STN EN 16 247-2:2019</li>
-            <li>Vykonáme meranie kvality vnútorného ovzdušia (TVOC, PM2.5, CO2)</li>
-            <liVykonáme meranie vzduchových výkonov VZT jednotiek a identifikujeme technické nedostatky v systéme mechanického vetrania</li>
-        </ul>
-        `
-      },
-      {
-        title: 'Návrh opatrení',
-        content: `
-        <ul>
-            <li>Identifikujeme kroky na zlepšenie energetickej efektívnosti, kvality vnútorného prostredia, hospodárenia s vodou a odpadom</li>
-        </ul>
-        `
-      },
-      {
-        title: 'Príprava dokumentácie',
-        content: `
-        <ul>
-            <li>Pomôžeme s prípravou dokumentácie pre účely certifikácie</li>
-        </ul>
-        `
-      },
-      {
-        title: 'Certifikácia a dlhodobé sledovanie',
-        content: `
-        <ul>
-            <li>Po získaní certifikátu nastavíme procesy pre udržanie alebo zlepšenie hodnotenia v ďalších rokoch</li>
-        </ul>
-        `
-      }
-    ]}
-  />
+  <!-- Benefits section -->
+  {
+    (!!benefitsIntro || benefitsItems.length > 0) && (
+      <Benefits
+        title='Výhody'
+        titleClass='display-1 fw-bold'
+        intro={benefitsIntro}
+        items={benefitsItems}
+      />
+    )
+  }
+
+  <!-- Offer section -->
+  {
+    offerItems.length > 0 && (
+      <Accordion
+        title='Ponúkame'
+        titleClass='display-1 fw-bold'
+        intro={offerIntro}
+        items={offerItems}
+      />
+    )
+  }
+
   <ProjectGrid projects={highlightProjects} variant='highlights' />
 
-  <!-- <ProjectShowcaseById
-    title='Vybrané projekty'
-    descriptions={[
-      'Pozrite si niektoré z našich úspešných projektov, a presvedčte sa o kvalite našich služieb. Kompletný zoznam projektov je k dispozícii v sekcii nižšie.'
-    ]}
-    ids={['ac-diplomat-29-29a', 'digital-park-01', 'lakeside-park-01', 'digital-park-02']}
-  /> -->
+  <!-- FAQ section -->
+  {
+    faqItems.length > 0 && (
+      <Accordion
+        title='Často kladené otázky'
+        titleClass='fw-bold'
+        intro={faqIntro}
+        items={faqItems}
+      />
+    )
+  }
 
-  <Accordion
-    title='Často kladené otázky'
-    descriptions={['Prehľad odpovedí na časté otázky o našej spoločnosti a ponúkaných službách']}
-    emphasis={true}
-    items={[
-      {
-        title: 'Ako sa LEED O+M líši od LEED BD+C?',
-        content: `LEED O+M sa zameriava na existujúce budovy a ich prevádzku, zatiaľ čo LEED BD+C je určený pre nové budovy a ich výstavbu. O+M sa sústreďuje na optimalizáciu prevádzky, údržbu a zlepšenie environmentálneho výkonu už postavených nehnuteľností.`
-      },
-      {
-        title: 'Ako súvisí LEED O+M s ESG?',
-        content: `
-        LEED O+M poskytuje štruktúrovaný rámec pre zber a správu dát potrebných na ESG reporting. Pomáha budovám dosiahnuť ciele v oblasti environmentálnej udržateľnosti, sociálnej zodpovednosti a transparentnosti, čo je kľúčové pre investorov a nájomcov. <br>
-        LEED O+M priamo podporuje reporting ESG tým, že:
-        <ul>
-            <li>poskytuje merateľné a overiteľné ukazovatele environmentálneho výkonu</li>
-            <li>zabezpečuje transparentnosť dát pre investorov a banky</li>
-            <li>umožňuje porovnateľnosť s inými projektmi na medzinárodnej úrovni</li>
-
-        </ul>
-        `
-      },
-      {
-        title: 'Akú podporu poskytujete pri certifikácii LEED O+M?',
-        content: `
-        Naša podpora pri certifikácii LEED O+M zahŕňa:
-        <ul>
-        <li>Kompletné projektové riadenie procesu certifikácie — od úvodnej analýzy až po získanie certifikátu.</li>
-        <li>Energetické modelovanie a simulácie — vrátane digitálneho dvojčaťa budovy pre optimalizáciu prevádzky.</li>
-        <li>Prepojenie s dekarbonizačnými cieľmi — využitie dát z LEED O+M pre CRREM analýzu, SBTi a strategické plánovanie.</li>
-        <li>Trvalá podpora — pomoc pri udržiavaní alebo zlepšovaní úrovne certifikácie v priebehu rokov.</li>
-        </ul>
-        `
-      }
-    ]}
-  />
   <Contact />
   <Projects title='Projekty' />
 </SidebarLayout>
