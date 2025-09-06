@@ -93,7 +93,7 @@ const testimonials = defineCollection({
     })
 })
 
-export const collections = { projects, epds, faq, offer, benefits, testimonials }
+export const collections = { projects, epds, faqs, offers, benefits, testimonials }
 
 /* Helper used above */
 function slugify(input: string) {
