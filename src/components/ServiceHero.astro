@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { title, body, flavorText, image } = Astro.props as Props
-const { src, alt = 'Title image for the service', square = true } = image
+const { src: img, alt = 'Title image for the service', square = true } = image
 ---
 
 <div class='row justify-content-md-between'>
@@ -30,31 +30,75 @@ const { src, alt = 'Title image for the service', square = true } = image
   }
 
   <div class={`col-md-6 ${body ? 'ps-md-0' : ''}`}>
-    {
-      square ? (
-        <div class='ratio ratio-1x1'>
-          <Image
-            src={src}
-            alt={alt}
-            layout='responsive'
-            width={1200}
-            height={1200}
-            class='w-100 h-100 object-fit-cover'
-          />
-        </div>
-      ) : (
-        <img src={src.src} alt={alt} class='img-fluid w-100 object-fit-cover' />
-      )
-    }
+    <figure
+      class='media'
+      role='img'
+      aria-label={alt}
+      style={square ? 'aspect-ratio: 1 / 1' : `aspect-ratio: ${img.width} / ${img.height}`}
+    >
+      <Image
+        src={img}
+        alt=''
+        aria-hidden='true'
+        widths={[600, 900, 1200]}
+        sizes='(max-width: 768px) 100vw, 50vw'
+        width={img.width}
+        height={img.height}
+        loading='eager'
+        decoding='async'
+        fetchpriority='high'
+        class='w-100 d-block'
+      />
+    </figure>
+
     <p class='text-primary fst-italic'>{flavorText}</p>
   </div>
 </div>
 
 <style>
-  .img-fluid {
-    padding-top: 10px;
+  .media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: #fff;
   }
-  .fst-italic {
-    padding-top: 8px;
+  .media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #ffffff 0%, #f2f2f2 50%, #ffffff 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.1s linear infinite;
+    z-index: 0;
+  }
+
+  .media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .media img {
+    position: relative;
+    z-index: 1;
+    color: transparent;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media::before {
+      animation: none;
+    }
   }
 </style>
