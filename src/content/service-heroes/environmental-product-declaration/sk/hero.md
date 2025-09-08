@@ -3,7 +3,7 @@ title: 'EPD'
 flavorText: 'EPD je výsledkom zjednocujúcej metodiky vyhodnocovania a zverejňovania environmentálnych dopadov spojených s výrobou stavebného produktu. Zahŕňa všetky fázy životného cyklu výrobku od ťažby surovín až po likvidáciu.'
 image:
   src: '../../images/environmental-product-declaration_cover.webp'
-  alt: 'Ilustračný obrázok —stromy v lese'
+  alt: 'Ilustračný obrázok — stromy'
   square: true
 ---
 

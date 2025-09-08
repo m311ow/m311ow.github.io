@@ -1,6 +1,6 @@
 ---
 title: 'LEED BD+C'
-flavorText: 'LEED - globálna značka kvality a udržateľnosti'
+flavorText: 'LEED — globálna značka kvality a udržateľnosti'
 image:
   src: '../../images/leed-building-design-construction_cover.webp'
   alt: 'Ilustračný obrázok budovy'
@@ -13,4 +13,4 @@ SALVIS ako akreditovaný konzultant zabezpečuje celý proces certifikácie, vr�
 
 Systém hodnotí osem kľúčových oblastí, ako energia, voda, materiály a kvalita vnútorného prostredia, a udeľuje certifikáty v úrovniach Certified až Platinum.
 
-<a href="/breeam-vs-leed">V porovnaní s BREEAM </a> je LEED viac orientovaný na globálny trh, s rýchlejším procesom a lepšou zákazníckou podporou. LEED tak pomáha budovám dosiahnuť trvalú udržateľnosť, chrániť životné prostredie a zvyšovať ich trhovú hodnotu.
+[V porovnaní s BREEAM](/breeam-vs-leed) je LEED viac orientovaný na globálny trh, s rýchlejším procesom a lepšou zákazníckou podporou. LEED tak pomáha budovám dosiahnuť trvalú udržateľnosť, chrániť životné prostredie a zvyšovať ich trhovú hodnotu.
