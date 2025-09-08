@@ -1,23 +1,26 @@
 ---
-import ServiceHero from '../components/ServiceHero.astro'
-import coverImg from '../images/leed_om_cover.webp'
+import PageHero from '../components/PageHero.astro'
 import SidebarLayout from '../layouts/SidebarLayout.astro'
+import { loadPageHero } from '../lib/content'
+
+const page = 'breeam-vs-leed'
+const locale = 'sk'
+
+const hero = await loadPageHero(page, locale)
 ---
 
 <SidebarLayout>
-  <ServiceHero
-    title='Rozdiely medzi BREEAM a LEED'
-    descriptions={[
-      'Oba systémy majú svoje výhody, sú zrelé, dobre etablované a uznávané. Ak klient nemá preferenciu a požiada nás, aby sme ho viedli, tak ho v prípade administratívnych budov, ktoré nie sú navrhnuté pre konkrétneho klienta, vedieme smerom k LEED. Pri rezidenčných a priemyselných budovách, ako aj pri budovách, ktoré investor stavia pre vopred známeho užívateľa, skôr k BREEAM.',
-      'LEED je výborne prispôsobený práve administratívnym budovám, pri ktorých nie je známy nájomca (Core and Shell). Pre tento segment je lepšou voľbou. Je prispôsobený našim normám. Úroveň LEED Platinum je dosiahnuteľnejšie za zmysluplnejších podmienok ako BREEAM Outstanding. LEED je spojený s menším nárokom na čas investora. Je jednoznačný a priamočiary. Záleží mu na výsledku a nie na procese. Poskytuje lepšiu úroveň zákazníckej podpory.',
-      'BREEAM má výhodu v tom, že svoje požiadavky výborne prispôsobí priemyselným a rezidenčným projektom. Poskytuje viac nástrojov na návrh a výstavby budovy v prípade, že sú potreby a spôsob užívania budovy vopred známe. Venuje sa veciam veľmi detailne. Je dobré s certifikáciou začať skoro, ideálne vo fáze architektonickej štúdie.'
-    ]}
-    flavorText=''
-    image={{
-      src: coverImg,
-      alt: 'Mapa zobrazujúca polohu kancelárie SALVIS v Bratislave'
-    }}
-  />
+  <!-- Hero section -->
+  {
+    hero && (
+      <PageHero
+        title={hero.title}
+        body={hero.body}
+        flavorText={hero.flavorText}
+        image={hero.image}
+      />
+    )
+  }
   <div class='row justify-content-md-between py-3 py-md-5'>
     <h2 class='fw-bold'>BREEAM</h2>
     <div class='col-md-5'>
