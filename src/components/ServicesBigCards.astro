@@ -1,15 +1,28 @@
 ---
+import type { MarkdownInstance } from 'astro'
+import RenderMd from './RenderMd.astro'
+
+type MarkdownContent = MarkdownInstance<Record<string, unknown>>['Content']
+
 interface Service {
   title: string
-  desc: string
+  /** Optional plain text/short description */
+  desc?: string
+  /** Optional compiled MD component (from loader) */
+  content?: MarkdownContent
+  /** Optional explicit link */
   href?: string
+  /** Optional slug to auto-build link when href is missing */
+  slug?: string
 }
+
 interface Props {
   heading?: string
   services: Service[]
   cols?: number
 }
-const { heading = 'Naše služby', services = [], cols = 3 } = Astro.props
+
+const { heading = 'Naše služby', services = [], cols = 3 } = Astro.props as Props
 
 const colsSafe = Math.min(Math.max(cols, 1), 4)
 
@@ -20,6 +33,9 @@ function chunk<T>(arr: T[], n: number): T[][] {
   return out
 }
 const rows = chunk(services, colsSafe)
+
+// build fallback href if not provided
+const linkFor = (s: Service) => s.href ?? (s.slug ? `/services/${s.slug}/` : undefined)
 ---
 
 <section class='my-6'>
@@ -33,23 +49,30 @@ const rows = chunk(services, colsSafe)
     {
       rows.map((group) => (
         <div class='services-row' style={`--cols:${colsSafe};`}>
-          {group.map((s) => (
-            <article class='service-cell'>
-              <h3 class='service-title fw-bold' data-aos='fade-up' data-aos-duration='1500'>
-                {s.href ? (
-                  <a href={s.href} class='text-decoration-none service-link'>
-                    {s.title}
-                  </a>
-                ) : (
-                  s.title
-                )}
-              </h3>
+          {group.map((s) => {
+            const href = linkFor(s)
+            return (
+              <article class='service-cell'>
+                <h3 class='service-title fw-bold' data-aos='fade-up' data-aos-duration='1500'>
+                  {href ? (
+                    <a href={href} class='text-decoration-none service-link'>
+                      {s.title}
+                    </a>
+                  ) : (
+                    s.title
+                  )}
+                </h3>
 
-              <div class='reveal' data-aos='fade-up' data-aos-duration='2000'>
-                <p class='service-desc mb-0'>{s.desc}</p>
-              </div>
-            </article>
-          ))}
+                <div class='reveal' data-aos='fade-up' data-aos-duration='2000'>
+                  {s.content ? (
+                    <RenderMd comp={s.content} warnKey={`services:${s.slug ?? s.title}`} />
+                  ) : s.desc ? (
+                    <p class='service-desc mb-0'>{s.desc}</p>
+                  ) : null}
+                </div>
+              </article>
+            )
+          })}
           {Array.from({ length: Math.max(0, colsSafe - group.length) }).map(() => (
             <div class='service-cell service-cell--empty' aria-hidden='true' />
           ))}

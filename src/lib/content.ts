@@ -191,3 +191,44 @@ export async function loadPageHero(page: string, locale: string): Promise<PageHe
   const heroEntry = all.find((e) => baseName(e.id) === 'hero')
   return heroEntry ? await buildPageHero(heroEntry) : null
 }
+
+/* ===============
+   Services (list)
+   =============== */
+
+type ServiceEntry = CollectionEntry<'services'>
+
+export type ServiceCard = {
+  slug: string
+  title: string
+  content: MdComponent
+}
+export type ServicesList = { items: ServiceCard[] }
+
+async function buildServicesList(
+  all: ServiceEntry[],
+  prefer: 'short' | 'full'
+): Promise<ServicesList> {
+  // order comes from frontmatter
+  const sorted = [...all].sort(byOrder)
+
+  const items: ServiceCard[] = await Promise.all(
+    sorted.map(async (entry) => {
+      const r = await render(entry)
+      const [slug] = entry.id.split('/') // "<service>/<locale>/service"
+      return {
+        slug,
+        title: prefer === 'short' ? entry.data.titleShort : entry.data.titleFull,
+        content: r.Content
+      }
+    })
+  )
+
+  return { items }
+}
+
+export async function loadServicesList(prefer: 'short' | 'full' = 'short'): Promise<ServicesList> {
+  // only pick "service.md(x)"
+  const all = await getCollection('services', (e: ServiceEntry) => baseName(e.id) === 'service')
+  return buildServicesList(all, prefer)
+}

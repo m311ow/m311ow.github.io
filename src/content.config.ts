@@ -134,6 +134,17 @@ const pageHeroes = defineCollection({
     })
 })
 
+/** ---------------- Services ------------------ */
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/services' }),
+  schema: ({ image }) =>
+    z.object({
+      titleFull: z.string(),
+      titleShort: z.string(),
+      order: z.number().default(0)
+    })
+})
+
 export const collections = {
   projects,
   epds,
@@ -142,7 +153,8 @@ export const collections = {
   benefits,
   testimonials,
   serviceHeroes,
-  pageHeroes
+  pageHeroes,
+  services
 }
 
 /* Helper used above */

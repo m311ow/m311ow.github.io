@@ -4,6 +4,7 @@ import HomeHero from '../components/HomeHero.astro'
 import ProjectGrid from '../components/ProjectGrid.astro'
 import ServicesBigCards from '../components/ServicesBigCards.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { loadServicesList } from '../lib/content'
 
 const allProjects = await getCollection('projects')
 
@@ -36,53 +37,55 @@ const accreditations = [
   'Autorizovaný stavebný inžinier — stavebná fyzika'
 ]
 
-const services = [
-  {
-    title: 'BREEAM NC',
-    desc: 'BREEAM je najstarší a najrozšírenejší certifikačný systém na svete, ktorý poskytuje prístup k pokročilému know-how v oblasti udržateľnosti budov.',
-    href: '/services/breeam-new-construction'
-  },
-  {
-    title: 'BREEAM pre logistické haly',
-    desc: 'SALVIS sa špecializuje na certifikáciu BREEAM pre logistické haly, s bohatými skúsenosťami z projektov s klientmi ako VGP, Panattoni a Contera.',
-    href: '/services/breeam-for-logistics-buildings'
-  },
-  {
-    title: 'BREEAM In-Use',
-    desc: 'PBREEAM In-Use poskytuje ucelený rámec na hodnotenie a zlepšenie prevádzkovej udržateľnosti komerčných nehnuteľností.',
-    href: '/breeam-in-use'
-  },
-  {
-    title: 'LEED BD+C',
-    desc: 'Medzinárodne oceňovaný certifikát udržateľnosti. Zvyšuje hodnotu nehnuteľností pri predaji a uľahčuje komunikáciu s investormi.',
-    href: '/services/leed-building-design-construction'
-  },
-  {
-    title: 'LEED O+M',
-    desc: 'Cieľom LEED O+M je systematicky zlepšovať environmentálny, energetický a prevádzkový výkon budov a zároveň znižovať ich prevádzkové náklady a uhlíkovú stopu.',
-    href: '/services/leed-operations-maintenance'
-  },
-  {
-    title: 'Taxonómia EÚ',
-    desc: 'Taxonómia EÚ zavádza jednotný rámec pre určenie toho, čo je skutočne „udržateľná“ ekonomická aktivita.',
-    href: '/services/eu-taxonomy'
-  },
-  {
-    title: 'Dekarbonizácia eixstujúcich budov',
-    desc: 'Pomôžeme vám nastaviť jasnú a overiteľnú cestu k dekarbonizácii v súlade s Taxonómiou EÚ, ESG požiadavkami, SBTi a najlepšími svetovými štandardmi.',
-    href: '/services/decarbonization-of-existing-buildings'
-  },
-  {
-    title: 'Simulácie budov',
-    desc: 'Simulácie budov umožňujú robiť kvalifikované rozhodnutia ešte pred realizáciou, čím šetria náklady, znižujú riziká a zvyšujú hodnotu investície.',
-    href: '/services/building-performance-simulation'
-  },
-  {
-    title: 'EPD Deklarácie',
-    desc: 'EPD (Environmental Product Declaration) je vyhlásenie, ktoré predstavuje jednotnú metodiku na hodnotenie a zverejňovanie environmentálnych dopadov stavebných produktov',
-    href: '/services/environmental-product-declaration'
-  }
-]
+// const services = [
+//   {
+//     title: 'BREEAM NC',
+//     desc: 'BREEAM je najstarší a najrozšírenejší certifikačný systém na svete, ktorý poskytuje prístup k pokročilému know-how v oblasti udržateľnosti budov.',
+//     href: '/services/breeam-new-construction'
+//   },
+//   {
+//     title: 'BREEAM pre logistické haly',
+//     desc: 'SALVIS sa špecializuje na certifikáciu BREEAM pre logistické haly, s bohatými skúsenosťami z projektov s klientmi ako VGP, Panattoni a Contera.',
+//     href: '/services/breeam-for-logistics-buildings'
+//   },
+//   {
+//     title: 'BREEAM In-Use',
+//     desc: 'PBREEAM In-Use poskytuje ucelený rámec na hodnotenie a zlepšenie prevádzkovej udržateľnosti komerčných nehnuteľností.',
+//     href: '/breeam-in-use'
+//   },
+//   {
+//     title: 'LEED BD+C',
+//     desc: 'Medzinárodne oceňovaný certifikát udržateľnosti. Zvyšuje hodnotu nehnuteľností pri predaji a uľahčuje komunikáciu s investormi.',
+//     href: '/services/leed-building-design-construction'
+//   },
+//   {
+//     title: 'LEED O+M',
+//     desc: 'Cieľom LEED O+M je systematicky zlepšovať environmentálny, energetický a prevádzkový výkon budov a zároveň znižovať ich prevádzkové náklady a uhlíkovú stopu.',
+//     href: '/services/leed-operations-maintenance'
+//   },
+//   {
+//     title: 'Taxonómia EÚ',
+//     desc: 'Taxonómia EÚ zavádza jednotný rámec pre určenie toho, čo je skutočne „udržateľná“ ekonomická aktivita.',
+//     href: '/services/eu-taxonomy'
+//   },
+//   {
+//     title: 'Dekarbonizácia eixstujúcich budov',
+//     desc: 'Pomôžeme vám nastaviť jasnú a overiteľnú cestu k dekarbonizácii v súlade s Taxonómiou EÚ, ESG požiadavkami, SBTi a najlepšími svetovými štandardmi.',
+//     href: '/services/decarbonization-of-existing-buildings'
+//   },
+//   {
+//     title: 'Simulácie budov',
+//     desc: 'Simulácie budov umožňujú robiť kvalifikované rozhodnutia ešte pred realizáciou, čím šetria náklady, znižujú riziká a zvyšujú hodnotu investície.',
+//     href: '/services/building-performance-simulation'
+//   },
+//   {
+//     title: 'EPD Deklarácie',
+//     desc: 'EPD (Environmental Product Declaration) je vyhlásenie, ktoré predstavuje jednotnú metodiku na hodnotenie a zverejňovanie environmentálnych dopadov stavebných produktov',
+//     href: '/services/environmental-product-declaration'
+//   }
+// ]
+
+const { items: services } = await loadServicesList('short')
 ---
 
 <BaseLayout>
@@ -93,9 +96,6 @@ const services = [
     accreditationsTitle={accreditationsTitle}
     accreditations={accreditations}
   />
-  <ServicesBigCards heading='Služby' services={services} cols={3} />
-  <!-- <BentoGrid /> -->
-  <!-- <Services /> -->
-  <!-- <Projects title='Projekty' /> -->
+  <ServicesBigCards heading='Naše služby' cols={3} services={services} />
   <ProjectGrid projects={allProjects} variant='all' title='Projekty' />
 </BaseLayout>
