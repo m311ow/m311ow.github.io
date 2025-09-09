@@ -7,11 +7,13 @@ import PageHero from '../../components/PageHero.astro'
 import ProjectGrid from '../../components/ProjectGrid.astro'
 import SidebarLayout from '../../layouts/SidebarLayout.astro'
 
+import Testimonials from '../../components/Testimonials.astro'
 import {
   loadBenefitsList,
   loadFaqAccordion,
   loadOfferAccordion,
-  loadServiceHero
+  loadServiceHero,
+  loadTestimonials
 } from '../../lib/content'
 
 const allProjects = await getCollection('projects')
@@ -27,6 +29,7 @@ const locale = 'sk'
 const hero = await loadServiceHero(service, locale)
 const { intro: benefitsIntro, items: benefitsItems } = await loadBenefitsList(service, locale)
 const { intro: offerIntro, items: offerItems } = await loadOfferAccordion(service, locale)
+const { intro: testimonialIntro, items: testimonialItems } = await loadTestimonials(service, locale)
 const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, locale)
 ---
 
@@ -68,6 +71,18 @@ const { intro: faqIntro, items: faqItems } = await loadFaqAccordion(service, loc
   }
 
   <ProjectGrid projects={highlightProjects} variant='highlights' />
+
+  <!-- Testimonials section -->
+  {
+    (!!testimonialIntro || testimonialItems.length > 0) && (
+      <Testimonials
+        title='Referencie'
+        titleClass='fw-bold'
+        intro={testimonialIntro}
+        items={testimonialItems}
+      />
+    )
+  }
 
   <!-- FAQ section -->
   {
