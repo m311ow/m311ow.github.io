@@ -1,0 +1,333 @@
+---
+import { getCollection, render } from 'astro:content';
+import { localePath } from 'virtual:i18n';
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import authors from '../../data/insights/authors.json';
+
+export async function getStaticPaths() {
+	const articles = await getCollection('insights');
+
+	return articles.map((article) => ({
+		params: { slug: article.id.replace(/\.mdx?$/, '') },
+		props: { article },
+	}));
+}
+
+const { article } = Astro.props;
+const locale = Astro.locals.locale;
+const { Content } = await render(article);
+const author = authors.find((item) => item.name === article.data.author);
+const slug = article.id.replace(/\.mdx?$/, '');
+const coverBySlug: Record<string, string> = {
+	'the-epd-advantage-winning-more-business': '/insights/covers/epd-advantage.webp',
+	'how-epds-help-you-achieve-leed-and-breeam-certification-goals':
+		'/insights/covers/leed-breeam.webp',
+	'how-to-evaluate-the-quality-and-standards-of-an-epd': '/insights/covers/epd-quality.webp',
+	'key-eu-regulations-on-construction-and-environmental-product-declarations':
+		'/insights/covers/eu-regulations.webp',
+	'rising-demand-for-environmental-declarations': '/insights/covers/rising-demand.webp',
+	'lca-is-gaining-traction-in-construction-sector': '/insights/covers/lca-construction.webp',
+	'choosing-the-right-programme-operator-for-you': '/insights/covers/programme-operator.webp',
+};
+const cover = coverBySlug[slug] ?? '/insights/epd-mockup.webp';
+const formatDate = new Intl.DateTimeFormat('en', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+});
+---
+
+<Layout
+	title={`${article.data.title} | EPD Clarity`}
+	description={article.data.description ?? `${article.data.title} by EPD Clarity.`}
+>
+	<SiteHeader />
+
+	<main>
+		<article class="article">
+			<a class="back-link reveal" href={localePath(locale, '/insights')}>Back to insights</a>
+			<header class="article-header">
+				<p class="eyebrow reveal">EPD insight</p>
+				<h1 class="reveal" style="--reveal-delay: 90ms">{article.data.title}</h1>
+				<div class="article-meta reveal" style="--reveal-delay: 180ms">
+					<span>{formatDate.format(article.data.date)}</span>
+					<span>{author?.name ?? article.data.author}</span>
+				</div>
+				<img
+					class="article-cover reveal"
+					src={cover}
+					alt=""
+					loading="eager"
+					style="--reveal-delay: 270ms"
+				/>
+			</header>
+
+			<div class="content reveal">
+				<Content />
+			</div>
+
+			{
+				author && (
+					<section class="author-card reveal" aria-label="Article author">
+						<div>
+							<p class="eyebrow">Author</p>
+							<h2>{author.name}</h2>
+							<p>{author.title}</p>
+						</div>
+						<p>{author.description}</p>
+					</section>
+				)
+			}
+		</article>
+	</main>
+</Layout>
+
+<style>
+	:global(body) {
+		--radius: 8px;
+		--shadow-card: 0 18px 48px rgba(41, 45, 54, 0.07);
+		--shadow-accent: 0 10px 24px rgba(221, 101, 49, 0.16);
+		background:
+			linear-gradient(180deg, rgba(221, 101, 49, 0.1), rgba(255, 250, 247, 0) 520px),
+			var(--color-surface);
+	}
+
+	.article-meta {
+		display: flex;
+		align-items: center;
+	}
+
+	.back-link {
+		text-decoration: none;
+	}
+
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 2.95rem;
+		border-radius: 999px;
+		font-size: var(--text-control);
+		font-weight: 800;
+		letter-spacing: 0.01em;
+	}
+
+	.article {
+		width: min(820px, calc(100% - 2rem));
+		margin-inline: auto;
+		padding: clamp(3rem, 7vw, 5rem) 0 clamp(4rem, 8vw, 6rem);
+	}
+
+	.back-link {
+		margin-bottom: 2rem;
+		padding: 0.72rem 1.15rem;
+		border: 1px solid rgba(221, 101, 49, 0.32);
+		background: rgba(255, 255, 255, 0.68);
+		color: var(--color-primary);
+	}
+
+	.back-link::before {
+		content: "\2190";
+	}
+
+	.article-header {
+		margin-bottom: clamp(2rem, 5vw, 3.5rem);
+	}
+
+	.eyebrow,
+	.article-meta {
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.7rem;
+	}
+
+	h1,
+	h2 {
+		margin: 0;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	h1 {
+		font-size: var(--text-article-title);
+	}
+
+	h2 {
+		font-size: var(--text-card-title);
+	}
+
+	.article-meta {
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: 1.3rem;
+	}
+
+	.article-meta span + span::before {
+		content: "/";
+		margin-right: 0.65rem;
+		color: rgba(221, 101, 49, 0.38);
+	}
+
+	.article-cover {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		max-height: 22rem;
+		margin-top: clamp(1.5rem, 3vw, 2.25rem);
+		border-radius: var(--radius);
+		background: #fff1e9;
+		box-shadow: var(--shadow-card);
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.content {
+		color: var(--color-secondary);
+		font-size: var(--text-body);
+		line-height: 1.8;
+	}
+
+	.content :global(h2),
+	.content :global(h3),
+	.content :global(h4),
+	.content :global(h5),
+	.content :global(h6) {
+		margin: 0;
+		color: var(--color-secondary);
+		line-height: 1.16;
+	}
+
+	.content :global(h2) {
+		margin-top: clamp(2.7rem, 5vw, 3.5rem);
+		margin-bottom: 0.85rem;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-article-h2);
+		font-weight: 700;
+	}
+
+	.content :global(h3) {
+		margin-top: 1.8rem;
+		margin-bottom: 0.6rem;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-article-h3);
+		font-weight: 700;
+	}
+
+	.content :global(h4) {
+		margin-top: 1.45rem;
+		margin-bottom: 0.45rem;
+		font-size: var(--text-article-h4);
+		font-weight: 800;
+	}
+
+	.content :global(h5) {
+		margin-top: 1.2rem;
+		margin-bottom: 0.35rem;
+		font-size: var(--text-body);
+		font-weight: 800;
+	}
+
+	.content :global(h6) {
+		margin-top: 1rem;
+		margin-bottom: 0.3rem;
+		color: var(--color-grey-text);
+		font-size: var(--text-small);
+		font-weight: 800;
+		line-height: 1.35;
+	}
+
+	.content :global(h2:first-child),
+	.content :global(h3:first-child) {
+		margin-top: 0;
+	}
+
+	.content :global(p),
+	.content :global(ul),
+	.content :global(ol) {
+		margin: 0 0 1.15rem;
+	}
+
+	.content :global(li + li) {
+		margin-top: 0.4rem;
+	}
+
+	.content :global(strong) {
+		color: var(--color-secondary);
+	}
+
+	.content :global(img) {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--radius);
+	}
+
+	.content :global(table) {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		border-collapse: collapse;
+	}
+
+	.content :global(th),
+	.content :global(td) {
+		padding: 0.65rem;
+		border-bottom: 1px solid var(--color-border);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.author-card {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: 2rem;
+		margin-top: clamp(3rem, 6vw, 4.5rem);
+		padding: clamp(1.4rem, 3vw, 2rem);
+		border: 1px solid rgba(221, 101, 49, 0.18);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.1), rgba(255, 255, 255, 0) 45%),
+			#fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.author-card p {
+		margin: 0;
+		color: var(--color-grey-text);
+		line-height: 1.65;
+	}
+
+	.author-card h2 + p {
+		margin-top: 0.45rem;
+		color: var(--color-secondary);
+		font-weight: 700;
+	}
+
+	@media (max-width: 860px) {
+		.article {
+			width: min(100% - 1.8rem, 820px);
+		}
+
+		.author-card {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		h1 {
+			font-size: var(--text-display-mobile);
+			line-height: 1.02;
+		}
+	}
+</style>

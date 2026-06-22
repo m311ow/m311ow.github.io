@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import LegalDocument from '../../components/LegalDocument.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { defaultLocale, locales, routeTranslations } from '../../i18n/config.mjs';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const legalDocuments = ['privacy-policy', 'terms-of-service'];
+
+	return locales
+		.filter((locale) => locale !== defaultLocale)
+		.flatMap((locale) =>
+			legalDocuments.flatMap((document) => {
+				const translated = routeTranslations[locale]?.[`/${document}`]?.replace(/^\//, '');
+				const slugs = new Set([document]);
+				if (translated) slugs.add(translated);
+
+				return [...slugs].map((legal) => ({
+					params: { locale, legal },
+					props: { document },
+				}));
+			}),
+		);
+}
+
+const { locale } = Astro.params;
+const { document: documentSlug } = Astro.props;
+const documents = await getCollection('legal');
+const document =
+	documents.find((entry) => entry.id === `${locale}/${documentSlug}`) ??
+	documents.find((entry) => entry.id === `en/${documentSlug}`);
+
+if (!document) {
+	throw new Error(`Missing legal document: ${documentSlug}`);
+}
+
+const { Content } = await render(document);
+---
+
+<Layout
+	title={document.data.metaTitle}
+	description={document.data.metaDescription}
+>
+	<SiteHeader />
+
+	<LegalDocument
+		eyebrow={document.data.eyebrow}
+		title={document.data.title}
+		copy={document.data.description}
+	>
+		<Content />
+	</LegalDocument>
+
+	<SiteFooter />
+</Layout>

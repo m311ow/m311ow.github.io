@@ -1,0 +1,365 @@
+{
+	"brand": {
+		"name": "EPD Clarity"
+	},
+	"meta": {
+		"home": {
+			"title": "EPD Clarity | Servicii pentru declarații de mediu ale produselor",
+			"description": "Experți în dezvoltarea, verificarea, înregistrarea și publicarea declarațiilor de mediu ale produselor pentru materiale de construcții."
+		},
+		"contact": {
+			"title": "Contact | EPD Clarity",
+			"description": "Contactați EPD Clarity pentru a discuta producția, verificarea și publicarea declarațiilor de mediu ale produselor."
+		},
+		"contactSuccess": {
+			"title": "Mesaj trimis | EPD Clarity",
+			"description": "Mesajul dumneavoastră a fost trimis către EPD Clarity."
+		},
+		"contactFail": {
+			"title": "Mesaj netrimis | EPD Clarity",
+			"description": "A apărut o problemă la trimiterea mesajului către EPD Clarity."
+		},
+		"references": {
+			"title": "Referințe | EPD Clarity",
+			"description": "Explorați declarațiile de mediu ale produselor realizate de EPD Clarity pentru producători din Europa și din afara ei."
+		},
+		"insights": {
+			"title": "Ghiduri EPD | EPD Clarity",
+			"description": "Articole educaționale și recomandări practice despre declarații de mediu ale produselor, cerințe EPD și certificări pentru clădiri verzi."
+		},
+		"serviceEpd": {
+			"title": "Producție, verificare și publicare EPD | EPD Clarity",
+			"description": "EPD Clarity dezvoltă declarații de mediu ale produselor, sprijină verificarea terță parte și gestionează publicarea pentru producători."
+		},
+		"serviceVerification": {
+			"title": "Servicii de verificare EPD | EPD Clarity",
+			"description": "Verificare EPD independentă terță parte pentru consultanși LCA, producători și organizații care pregătesc EPD-uri pentru publicare."
+		}
+	},
+	"nav": {
+		"services": "Servicii",
+		"epdProduction": "Producție EPD",
+		"epdVerification": "Verificare EPD",
+		"references": "Referințe",
+		"insights": "Ghiduri",
+		"contact": "Contact",
+		"getInTouch": "Contactați-ne",
+		"privacyPolicy": "Politica de confidențialitate",
+		"termsOfService": "Termeni de utilizare"
+	},
+	"home": {
+		"hero": {
+			"eyebrow": "Servicii pentru declarații de mediu ale produselor",
+			"title": "Experți în dezvoltarea și publicarea EPD-urilor",
+			"copy": "Ajutăm producătorii să dezvolte, să verifice și să publice declarații de mediu ale produselor, iar studiourile LCA le sprijinim cu verificare EPD independentă.",
+			"primaryCta": "Discutați proiectul EPD",
+			"secondaryCta": "Vedeți proiectele EPD"
+		},
+		"report": {
+			"ariaLabel": "Previzualizare raport declarație de mediu a produsului",
+			"label": "EPD verificat",
+			"title": "Produs de construcții"
+		},
+		"proof": [
+			"Cu sediul în Europa, colaborare complet remote",
+			"Conform EN 15804:2012+A2:2019 și EN ISO 14025",
+			"Verificare terță parte și publicare incluse",
+			"Experiență cu o gamă largă de produse de construcții"
+		],
+		"trusted": {
+			"kicker": "De încredere pentru echipe din toată Europa"
+		},
+		"services": {
+			"kicker": "Servicii",
+			"title": "Două servicii EPD concentrate pentru echipe de proiect diferite",
+			"cta": "Explorați serviciul",
+			"cards": {
+				"production": {
+					"kicker": "Pentru producători",
+					"title": "Producție, verificare și publicare EPD",
+					"text": "Suport complet pentru declarații de mediu ale produselor, de la colectarea datelor și modelare până la verificare și publicare.",
+					"items": [
+						"Colectarea datelor despre produs",
+						"Model LCA și redactare EPD",
+						"Verificare și publicare"
+					]
+				},
+				"verification": {
+					"kicker": "Pentru studiouri LCA",
+					"title": "Verificare EPD",
+					"text": "Verificare EPD independentă pentru studiouri LCA care au nevoie de un proces de analiză fiabil și riguros din punct de vedere tehnic pentru proiectele clienților.",
+					"items": [
+						"Analiză tehnică independentă",
+						"Feedback clar de la verificator",
+						"Control final aliniat standardelor"
+					]
+				}
+			}
+		},
+		"benefits": {
+			"kicker": "De ce contează EPD-urile",
+			"title": "Transformați cerințele EPD într-un avantaj comercial",
+			"cards": {
+				"requirements": {
+					"title": "Îndepliniți cerințele licitațiilor și clădirilor verzi",
+					"text": "EPD-urile vă ajută produsele să se califice pentru proiecte în care documentația de mediu este cerută de specificatori, contractori sau sisteme de certificare precum LEED și BREEAM."
+				},
+				"trust": {
+					"title": "Faceți datele produsului mai ușor de crezut",
+					"text": "Un EPD verificat oferă clienților date de mediu transparente și standardizate, utile în achiziții, specificații și evaluări ale clădirilor."
+				},
+				"market": {
+					"title": "Fiți pregătiți pentru o piață în schimbare",
+					"text": "Pe măsură ce cererea pentru date de mediu la nivel de produs crește, EPD-urile publicate vă ajută să răspundeți mai rapid și să evitați pierderea oportunităților în fața competitorilor mai bine documentați."
+				}
+			}
+		},
+		"testimonials": {
+			"kicker": "Testimoniale clienți",
+			"title": "Satisfacția dumneavoastră este succesul nostru",
+			"controlsLabel": "Comenzi carusel testimoniale",
+			"prevLabel": "Testimoniale anterioare",
+			"nextLabel": "Testimoniale următoare"
+		},
+		"team": {
+			"kicker": "Experți principali",
+			"title": "Cunoașteți echipa EPD",
+			"roles": {
+				"silvia": "Cofondatoare și coordonatoare echipă LCA",
+				"samuel": "Cofondator și vânzări",
+				"ludmila": "Consultant LCA",
+				"sarah": "Consultant LCA și vânzări"
+			}
+		},
+		"contactBand": {
+			"kicker": "Cum vă putem ajuta?",
+			"title": "Să discutăm despre următorul proiect EPD."
+		},
+		"insights": {
+			"title": "Ghiduri și informații despre EPD"
+		}
+	},
+	"contact": {
+		"hero": {
+			"eyebrow": "Contact",
+			"title": "Cum vă putem ajuta?",
+			"copy": "Spuneți-ne despre produs, etapa proiectului și nevoile EPD. Vă vom răspunde cu următorii pași practici."
+		},
+		"form": {
+			"nameLabel": "Nume",
+			"namePlaceholder": "Numele dumneavoastră",
+			"emailLabel": "E-mail",
+			"companyLabel": "Companie",
+			"companyPlaceholder": "Numele companiei",
+			"productTypeLabel": "Tip produs",
+			"productTypePlaceholder": "Tip de produs de construcții",
+			"interested": "Sunt interesat de:",
+			"epdProduction": "Producție, verificare și publicare EPD",
+			"epdVerification": "Verificare EPD",
+			"disclaimer": "Vom folosi datele dumneavoastră doar pentru a răspunde solicitării.",
+			"submit": "Trimite mesajul"
+		},
+		"direct": {
+			"eyebrow": "E-mail direct",
+			"title": "Preferași să ne scrieși directă",
+			"copy": "Ne puteși contacta și prin e-mail. Trimiteși o scurtă descriere a produsului, etapa proiectului și dacă aveși nevoie de producție EPD sau verificare EPD."
+		}
+	},
+	"contactSuccess": {
+		"eyebrow": "Mesaj trimis",
+		"title": "Vă mulțumim că ne-ași contactat",
+		"copy": "Am primit mesajul dumneavoastră și vă vom răspunde cu următorii pași practici."
+	},
+	"contactFail": {
+		"eyebrow": "Mesaj netrimis",
+		"title": "Ceva nu a funcșionat",
+		"copy": "încercași să trimiteși formularul din nou sau contactași-ne direct la info@epdclarity.com."
+	},
+	"references": {
+		"hero": {
+			"eyebrow": "Referințe",
+			"title": "EPD-uri pe care le-am realizat",
+			"copy": "O selecșie de declarații de mediu ale produselor dezvoltate, verificate și publicate pentru producători din mai multe categorii de produse de construcții."
+		},
+		"stats": {
+			"published": "Referințe EPD publicate",
+			"companies": "Companii reprezentate",
+			"countries": "Țări acoperite",
+			"latestYear": "Cel mai recent an de înregistrare"
+		},
+		"list": {
+			"ariaLabel": "Lista referințelor EPD",
+			"eyebrow": "Lista proiectelor",
+			"title": "Proiecte EPD înregistrate",
+			"copy": "Sortate după cel mai nou an de înregistrare."
+		},
+		"card": {
+			"company": "Companie",
+			"productType": "Tip produs",
+			"database": "Bază de date",
+			"viewProject": "Vezi proiectul",
+			"notLinked": "Nu este disponibil public"
+		}
+	},
+	"insights": {
+		"hero": {
+			"title": "Ghiduri și informașii despre EPD",
+			"copy": "Articole practice pentru producători, echipe LCA și specialiști de produs care navighează declarațiile de mediu ale produselor și cerințele pentru clădiri verzi."
+		}
+	},
+	"serviceEpd": {
+		"hero": {
+			"eyebrow": "Serviciu EPD",
+			"title": "Declarații de mediu ale produselor, verificate și publicate",
+			"copy": "Date de mediu verificate de o terță parte pentru producători care au nevoie de documentașie credibilă și aliniată standardelor pentru licitașii, clienși și cerințe de clădiri verzi."
+		},
+		"intro": {
+			"eyebrow": "Date de mediu verificate terță parte",
+			"title": "Cum diferă un EPD de LCA?",
+			"copy": "O declarație de mediu a produsului (EPD) este un document standardizat care prezintă rezultatele studiului LCA al unui produs, dar include cerințe suplimentare pentru verificare terță parte. LCA este o metodă standardizată și transparentă pentru evaluarea și raportarea impacturilor de mediu asociate producției unui produs. Include etapele relevante obligatorii și/sau opționale ale ciclului de viață, de la extracția materiilor prime până la eliminare."
+		},
+		"report": {
+			"ariaLabel": "Previzualizare raport EPD",
+			"label": "EPD verificat",
+			"title": "Produs de construcții"
+		},
+		"highlightsKicker": "Ce primiși",
+		"highlightsTitle": "Suport EPD de la colectarea datelor până la publicare",
+		"highlights": [
+			{
+				"title": "Respectarea standardelor internașionale",
+				"text": "EPD Clarity dezvoltă EPD-uri conforme cu standardele internașionale EN 15804:2012+A2:2019 și EN ISO 14025."
+			},
+			{
+				"title": "Verificare terță parte și publicare",
+				"text": "Oferim suport prin verificare și publicarea EPD. Vom procura verificatorul terță parte relevant în funcșie de expertiza acestuia și cerințele proiectului."
+			},
+			{
+				"title": "îndeplinirea cerințelor pentru clădiri verzi",
+				"text": "EPD-urile de tip III îndeplinesc cerințele sistemelor de certificare pentru clădiri verzi, precum LEED v4, BREEAM International NC 2016, BREEAM v6 și altele."
+			}
+		],
+		"processKicker": "Proces complet remote",
+		"processTitle": "Un flux EPD clar în cinci pași",
+		"process": [
+			{
+				"title": "Colectarea datelor LCA",
+				"text": "Veși identifica și cuantifica intrările, precum materii prime, energie și apă, precum și ieșirile asociate fiecărei etape a ciclului de viață al produsului. Cu șablonul nostru propriu, colectarea datelor devine simplă și intuitivă."
+			},
+			{
+				"title": "Modelare LCA",
+				"text": "După finalizarea colectării datelor, realizăm modelarea LCA. Aceasta implică aplicarea metodelor de evaluare a impactului pe baza standardelor internașionale ISO 14040 și ISO 14044."
+			},
+			{
+				"title": "Interpretare LCA",
+				"text": "Interpretarea implică identificarea punctelor critice, compararea scenariilor alternative și explorarea oportunităților de îmbunătățire."
+			},
+			{
+				"title": "Verificare terță parte",
+				"text": "Pe parcursul verificării, oferim suport și asistență. Procurăm verificatorul terță parte relevant în funcșie de expertiza acestuia și cerințele proiectului."
+			},
+			{
+				"title": "Publicarea EPD",
+				"text": "Ne ocupăm de înregistrarea și publicarea EPD. Însoțim clientul până la finalul proiectului și până când EPD-ul este înregistrat."
+			}
+		],
+		"benefitsKicker": "Beneficii",
+		"benefitsTitle": "Folosiși EPD-urile ca documentașie practică de business",
+		"benefits": [
+			{
+				"title": "Acces pe piață și conformitate",
+				"text": "EPD-urile pot ajuta companiile să respecte cerințele de reglementare și să demonstreze alinierea la standardele de mediu relevante, facilitînd accesul pe piață și reducînd riscurile de reglementare."
+			},
+			{
+				"title": "Comunicare cu stakeholderii și raportare",
+				"text": "Rezultatele EPD pot fi integrate în rapoarte de sustenabilitate și alte comunicări cu stakeholderii, inclusiv investitori, clienți, angajați și autorități."
+			},
+			{
+				"title": "Reducerea impactului asupra mediului",
+				"text": "Folosiși rezultatele EPD pentru a crește conștientizarea impactului de mediu al diferitelor produse sau decizii de achizișie și pentru a ajuta consumatorii să ia decizii informate."
+			}
+		],
+		"faqKicker": "FAQ",
+		"faqTitle": "Întrebări frecvente despre proiectele EPD",
+		"faqs": [
+			{
+				"question": "Cum se realizează colectarea datelor?",
+				"answer": "Colectarea datelor este realizată de dumneavoastră, prin șablonul nostru propriu, conceput să fie simplu și ușor de utilizat."
+			},
+			{
+				"question": "Cum sunt protejate datele sensibile?",
+				"answer": "Înțelegem natura sensibilă și confidențială a datelor de producție și suntem pregătiți să semnăm acorduri de confidențialitate furnizate de clienți."
+			},
+			{
+				"question": "Care este timpul estimat de livrare?",
+				"answer": "Fiecare proiect EPD este unic și are termene diferite. Totuși, am observat de obicei un interval de 8-12 săptămâni de la dezvoltarea EPD până la verificarea terță parte și înregistrare."
+			},
+			{
+				"question": "Trebuie să găsesc un verificator și să gestionez înregistrarea?",
+				"answer": "Consultanții noștri vă vor ghida în alegerea verificatorului potrivit pe baza specificațiilor proiectului și vă vor sprijini pe parcursul înregistrării."
+			},
+			{
+				"question": "Ce înseamnă verificarea EPD?",
+				"answer": "Un EPD este valid doar după ce a fost analizat și verificat independent de o terță parte aprobată. Verificarea confirmă că LCA a fost realizată corect, datele sunt consecvente și trasabile, metodologia urmează standardele și PCR-urile relevante, iar rezultatele sunt potrivite pentru publicare."
+			},
+			{
+				"question": "Pentru cine sunt serviciile de verificare EPD?",
+				"answer": "Serviciile noastre de verificare sunt disponibile pentru consultanși LCA, producători care au finalizat un LCA și organizații care pregătesc EPD-uri pentru International EPD System sau EPD Norge."
+			}
+		],
+		"cta": {
+			"eyebrow": "Economisiși timp și efort",
+			"title": "Aveși nevoie de un EPD pentru produsă"
+		}
+	},
+	"serviceVerification": {
+		"hero": {
+			"eyebrow": "Servicii de verificare EPD",
+			"title": "Verificare independentă pentru publicare EPD de încredere",
+			"copy": "Un proces de verificare riguros, clar și eficient pentru studiouri LCA și producători care pregătesc declarații de mediu ale produselor pentru publicare."
+		},
+		"scope": {
+			"kicker": "Domeniul verificării",
+			"title": "Ce include verificarea",
+			"copy1": "La EPD Clarity, nu doar dezvoltăm EPD-uri. Oferim și verificare independentă terță parte pentru declarații de mediu ale produselor în cadrul International EPD System și EPD Norge (EPD-Global).",
+			"copy2": "Verificarea este realizată de verificatorul aprobat Prof. Ing. Vilcekova, în deplină conformitate cu cerințele ISO 14025, EN 15804 și regulile specifice ale operatorului de program.",
+			"items": [
+				"Analiza modelului LCA, a ipotezelor și a surselor de date",
+				"Evaluarea conformității cu ISO 14040/44, EN 15804 și PCR-urile aplicabile",
+				"Analiza detaliată a selecșiei datelor de fundal și a deciziilor de modelare",
+				"Verificarea calculelor și rezultatelor",
+				"Analiza documentului EPD pentru completitudine și acuratețe",
+				"Feedback constructiv pentru o aprobare lină și eficientă",
+				"Declarație finală de verificare care permite publicarea oficială"
+			]
+		},
+		"audience": {
+			"eyebrow": "Pentru cine este acest serviciu",
+			"title": "Verificare pentru producători și echipe LCA",
+			"items": [
+				"Consultanși LCA care caută un verificator aprobat pentru clienșii lor",
+				"Producători care au finalizat un LCA și au nevoie de verificare pentru publicare",
+				"Organizații care pregătesc EPD-uri pentru International EPD System sau EPD Norge",
+				"Echipe care au nevoie de feedback clar înainte de depunerea finală la operatorul de program"
+			]
+		},
+		"clarity": {
+			"kicker": "Claritate în verificare",
+			"title": "Ce înseamnă verificarea",
+			"cards": {
+				"meaning": {
+					"title": "Ce înseamnă verificarea EPD?",
+					"text": "Un EPD este valid doar după ce a fost analizat și verificat independent de o terță parte aprobată. Verificarea confirmă că LCA a fost realizată corect, datele sunt consecvente și trasabile, metodologia respectă standardele și PCR-urile relevante, iar rezultatele sunt potrivite pentru publicare."
+				},
+				"support": {
+					"title": "Cum sprijinim procesul",
+					"text": "Rolul nostru ca verificatori nu este doar să verificăm documente, ci să asigurăm robustețea și integritatea întregului flux de la date la declarație. Lucrăm îndeaproape cu practicienii LCA și producătorii pentru ca procesul să fie riguros, clar și eficient."
+				}
+			}
+		},
+		"cta": {
+			"eyebrow": "Aveși nevoie de un verificator aprobată",
+			"title": "Lăsați-ne să analizăm proiectul EPD."
+		}
+	}
+}

@@ -1,0 +1,99 @@
+---
+import { localePath, t } from 'virtual:i18n';
+
+interface Props {
+	home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const locale = Astro.locals.locale;
+const servicesHref = home ? '#services' : localePath(locale, '/#services');
+const contactHref = localePath(locale, '/contact');
+---
+
+<footer>
+	<div class="footer-legal">
+		<p>&copy; 2026 EPD Clarity</p>
+		<span class="footer-separator" aria-hidden="true">|</span>
+		<nav class="legal-nav" aria-label="Legal navigation">
+			<a href={localePath(locale, '/privacy-policy')}>{t(locale, 'nav.privacyPolicy')}</a>
+			<a href={localePath(locale, '/terms-of-service')}>{t(locale, 'nav.termsOfService')}</a>
+		</nav>
+	</div>
+	<nav aria-label="Footer navigation">
+		<a href={servicesHref}>{t(locale, 'nav.services')}</a>
+		<a href={localePath(locale, '/references')}>{t(locale, 'nav.references')}</a>
+		<a href={localePath(locale, '/insights')}>{t(locale, 'nav.insights')}</a>
+		<a href={contactHref}>{t(locale, 'nav.contact')}</a>
+	</nav>
+</footer>
+
+<style>
+	footer,
+	footer nav,
+	.footer-legal {
+		display: flex;
+		align-items: center;
+	}
+
+	footer {
+		width: min(1160px, calc(100% - 2rem));
+		justify-content: space-between;
+		gap: 1rem;
+		margin-inline: auto;
+		padding: 4rem 0 2rem;
+		color: var(--color-grey-text);
+	}
+
+	footer p {
+		margin: 0;
+		color: var(--color-grey-text);
+	}
+
+	footer nav {
+		gap: 1rem;
+	}
+
+	.footer-legal {
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.legal-nav {
+		gap: 1rem;
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.footer-separator {
+		color: var(--color-grey-text);
+	}
+
+	footer a {
+		color: var(--color-grey-text);
+		text-decoration: none;
+	}
+
+	@media (max-width: 560px) {
+		footer {
+			width: min(100% - 1.8rem, 1160px);
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.footer-legal {
+			align-items: center;
+			flex-direction: row;
+			gap: 0.75rem;
+		}
+
+		footer nav {
+			flex-wrap: wrap;
+		}
+
+		.legal-nav {
+			padding-left: 0;
+			border-left: 0;
+		}
+	}
+</style>

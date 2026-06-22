@@ -1,0 +1,341 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { localePath, t } from 'virtual:i18n';
+
+const site = '/';
+const locale = Astro.locals.locale;
+---
+
+<Layout
+	title={t(locale, 'meta.contact.title')}
+	description={t(locale, 'meta.contact.description')}
+>
+	<SiteHeader />
+
+	<main>
+		<PageHero
+			eyebrow={t(locale, 'contact.hero.eyebrow')}
+			title={t(locale, 'contact.hero.title')}
+			copy={t(locale, 'contact.hero.copy')}
+			className="contact-hero"
+		/>
+
+		<section class="contact-layout">
+			<div class="contact-panel reveal">
+				<form
+					action="https://submit-form.com/ySMjBf7T5"
+					class="contact-form"
+					id="contact-form"
+					data-botpoison-public-key="pk_fb043f84-c7ef-41d7-83a3-9a9ca0216548"
+				>
+					<input type="hidden" name="_redirect" value={localePath(locale, `${site}contact-success`)} />
+					<input type="hidden" name="_error" value={localePath(locale, `${site}contact-fail`)} />
+					<input type="hidden" name="_append" value="false" />
+					<input type="hidden" name="_feedback.whitelabel" value="true" />
+
+					<div class="field-grid">
+						<label>
+							<span>{t(locale, 'contact.form.nameLabel')}</span>
+							<input type="text" name="name" placeholder={t(locale, 'contact.form.namePlaceholder')} required />
+						</label>
+						<label>
+							<span>{t(locale, 'contact.form.emailLabel')}</span>
+							<input type="email" name="email" placeholder="you@company.com" required />
+						</label>
+						<label>
+							<span>{t(locale, 'contact.form.companyLabel')}</span>
+							<input type="text" name="company" placeholder={t(locale, 'contact.form.companyPlaceholder')} required />
+						</label>
+						<label>
+							<span>{t(locale, 'contact.form.productTypeLabel')}</span>
+							<input type="text" name="product_type" placeholder={t(locale, 'contact.form.productTypePlaceholder')} required />
+						</label>
+					</div>
+
+					<fieldset>
+						<legend>{t(locale, 'contact.form.interested')}</legend>
+						<div class="services-options">
+							<label>
+								<input type="checkbox" name="epd-interest" id="epd-checkbox" />
+								<span>{t(locale, 'contact.form.epdProduction')}</span>
+							</label>
+							<label>
+								<input type="checkbox" name="epd-verification-interest" id="epd-verification-checkbox" />
+								<span>{t(locale, 'contact.form.epdVerification')}</span>
+							</label>
+							<input
+								type="checkbox"
+								name="call-interest"
+								id="call-checkbox"
+								tabindex="-1"
+								autocomplete="off"
+								aria-hidden="true"
+							/>
+						</div>
+					</fieldset>
+
+					<div class="form-footer">
+						<p>
+							{t(locale, 'contact.form.disclaimer')}
+						</p>
+						<button type="submit">{t(locale, 'contact.form.submit')}</button>
+					</div>
+					<div class="form-results" aria-live="polite"></div>
+				</form>
+			</div>
+
+			<aside class="contact-details reveal" data-reveal="right">
+				<div>
+					<p class="eyebrow">{t(locale, 'contact.direct.eyebrow')}</p>
+					<h2>{t(locale, 'contact.direct.title')}</h2>
+					<p>
+						{t(locale, 'contact.direct.copy')}
+					</p>
+					<a href="mailto:info@epdclarity.com">info@epdclarity.com</a>
+				</div>
+			</aside>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>
+
+<style>
+	:global(body) {
+		--radius: 8px;
+		--shadow-card: 0 18px 48px rgba(41, 45, 54, 0.07);
+		--shadow-section: 0 24px 70px rgba(41, 45, 54, 0.08);
+		--shadow-accent: 0 10px 24px rgba(221, 101, 49, 0.16);
+		background:
+			linear-gradient(180deg, rgba(221, 101, 49, 0.1), rgba(255, 250, 247, 0) 520px),
+			var(--color-surface);
+	}
+
+	main {
+		overflow: hidden;
+	}
+
+	main *,
+	main *::before,
+	main *::after {
+		box-sizing: border-box;
+	}
+
+	.contact-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+		gap: clamp(1.5rem, 5vw, 4rem);
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+		padding-bottom: clamp(4rem, 8vw, 6rem);
+	}
+
+	.contact-panel {
+		padding: clamp(1.75rem, 4vw, 3rem);
+		border: 1px solid rgba(221, 101, 49, 0.18);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.1), rgba(255, 255, 255, 0) 45%),
+			#fff;
+		box-shadow: var(--shadow-section);
+	}
+
+	.contact-form {
+		display: grid;
+		gap: clamp(1.6rem, 3vw, 2.25rem);
+		width: 100%;
+	}
+
+	.field-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: clamp(1.4rem, 3vw, 2rem);
+		row-gap: 1.45rem;
+		width: 100%;
+	}
+
+	label,
+	fieldset {
+		margin: 0;
+	}
+
+	label {
+		display: grid;
+		gap: 0.45rem;
+		min-width: 0;
+	}
+
+	label span,
+	legend {
+		color: var(--color-secondary);
+		font-size: var(--text-small);
+		font-weight: 700;
+	}
+
+	input[type="text"],
+	input[type="email"] {
+		display: block;
+		width: 100%;
+		min-height: 3.35rem;
+		padding: 0.9rem 1rem;
+		border: 1px solid rgba(41, 45, 54, 0.12);
+		border-radius: var(--radius);
+		background: #fff;
+		color: var(--color-secondary);
+		font-size: var(--text-body);
+		font-weight: 500;
+		line-height: 1.3;
+		outline: none;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	input[type="text"]::placeholder,
+	input[type="email"]::placeholder {
+		color: rgba(128, 130, 145, 0.72);
+		font-weight: 500;
+	}
+
+	input[type="text"]:focus,
+	input[type="email"]:focus {
+		border-color: rgba(221, 101, 49, 0.55);
+		background: #fff;
+		box-shadow:
+			0 0 0 4px rgba(221, 101, 49, 0.1),
+			0 10px 24px rgba(41, 45, 54, 0.06);
+	}
+
+	fieldset {
+		padding: 0;
+		border: 0;
+	}
+
+	legend {
+		margin-bottom: 0.8rem;
+	}
+
+	.services-options {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.services-options label {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.65rem;
+	}
+
+	input[type="checkbox"] {
+		width: 1.1rem;
+		height: 1.1rem;
+		margin-top: 0.12rem;
+		accent-color: var(--color-primary);
+	}
+
+	#call-checkbox {
+		position: absolute;
+		left: -9999px;
+	}
+
+	.form-footer {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 1.5rem;
+		align-items: center;
+	}
+
+	.form-footer p {
+		margin: 0;
+		color: var(--color-grey-text);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	button[type="submit"] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 2.95rem;
+		padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+		border: 1px solid var(--color-primary);
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--color-primary), #f0a47f);
+		color: #fff;
+		box-shadow: var(--shadow-accent);
+		font-size: var(--text-control);
+		font-weight: 800;
+		cursor: pointer;
+	}
+
+	button[type="submit"]::after {
+		content: "\2192";
+	}
+
+	.form-results {
+		min-height: 1px;
+	}
+
+	.contact-details {
+		display: grid;
+		align-content: start;
+	}
+
+	.contact-details > div {
+		padding-top: 0.25rem;
+	}
+
+	.contact-details h2 {
+		margin: 0 0 0.9rem;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-card-title);
+		line-height: 1.08;
+	}
+
+	.contact-details p:not(.eyebrow) {
+		margin: 0 0 1.25rem;
+		color: var(--color-grey-text);
+		font-size: var(--text-body);
+		line-height: 1.65;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.55rem;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.contact-details a {
+		color: var(--color-primary);
+		font-size: var(--text-body);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	@media (max-width: 860px) {
+		.contact-layout {
+			width: min(100% - 1.8rem, 1160px);
+		}
+
+		.contact-layout,
+		.field-grid,
+		.form-footer {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		button[type="submit"] {
+			width: 100%;
+		}
+	}
+</style>

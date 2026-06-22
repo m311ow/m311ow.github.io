@@ -1,0 +1,177 @@
+---
+interface ReferenceItem {
+	year: number;
+	company: string;
+	product: string;
+	productType: string;
+	database: string;
+	country: string;
+	link: string;
+}
+
+interface Props {
+	reference: ReferenceItem;
+	index: number;
+	labels?: {
+		company: string;
+		productType: string;
+		database: string;
+		viewProject: string;
+		notLinked: string;
+	};
+}
+
+const {
+	reference,
+	index,
+	labels = {
+		company: 'Company',
+		productType: 'Product type',
+		database: 'Database',
+		viewProject: 'View project',
+		notLinked: 'Not publicly linked',
+	},
+} = Astro.props;
+---
+
+<article class="reference-card reveal" style={`--reveal-delay: ${(index % 3) * 70}ms`}>
+	<div class="reference-topline">
+		<span>{reference.year}</span>
+		<span>{reference.country}</span>
+	</div>
+	<h3>{reference.product}</h3>
+	<dl>
+		<div>
+			<dt>{labels.company}</dt>
+			<dd>{reference.company}</dd>
+		</div>
+		<div>
+			<dt>{labels.productType}</dt>
+			<dd>{reference.productType}</dd>
+		</div>
+		<div>
+			<dt>{labels.database}</dt>
+			<dd>{reference.database}</dd>
+		</div>
+	</dl>
+	{
+		reference.link ? (
+			<a class="reference-link" href={reference.link} target="_blank" rel="noreferrer">
+				{labels.viewProject}
+			</a>
+		) : (
+			<span class="reference-link disabled">{labels.notLinked}</span>
+		)
+	}
+</article>
+
+<style>
+	.reference-card {
+		display: flex;
+		min-height: 360px;
+		flex-direction: column;
+		padding: clamp(1.3rem, 2vw, 1.6rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.08), rgba(255, 255, 255, 0) 46%),
+			#fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.reference-topline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0 0 1.2rem;
+		font-size: var(--text-body);
+		line-height: 1.18;
+	}
+
+	dl {
+		display: grid;
+		gap: 0.85rem;
+		margin: 0 0 1.5rem;
+	}
+
+	dt {
+		margin-bottom: 0.2rem;
+		color: var(--color-secondary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--color-grey-text);
+		line-height: 1.5;
+	}
+
+	.reference-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 2.95rem;
+		align-self: flex-start;
+		margin-top: auto;
+		padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+		border: 1px solid rgba(221, 101, 49, 0.32);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.68);
+		color: var(--color-primary);
+		font-size: var(--text-control);
+		font-weight: 800;
+		letter-spacing: 0.01em;
+		text-decoration: none;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.reference-link::after {
+		content: "\2197";
+		line-height: 1;
+	}
+
+	.reference-link:hover {
+		border-color: var(--color-primary);
+		background: #fff;
+		transform: translateY(-1px);
+	}
+
+	.reference-link.disabled {
+		pointer-events: none;
+		border-color: rgba(41, 45, 54, 0.12);
+		color: var(--color-grey-text);
+	}
+
+	.reference-link.disabled::after {
+		content: "";
+	}
+
+	@media (max-width: 560px) {
+		.reference-card {
+			min-height: 0;
+		}
+
+		.reference-link {
+			width: 100%;
+			align-self: stretch;
+		}
+	}
+</style>

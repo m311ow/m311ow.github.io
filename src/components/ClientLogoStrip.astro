@@ -1,0 +1,93 @@
+---
+interface Client {
+	name: string;
+	logo: string;
+	className?: string;
+}
+
+interface Props {
+	clients: Client[];
+	kicker?: string;
+	className?: string;
+}
+
+const {
+	clients,
+	kicker = 'Trusted by teams across Europe',
+	className = '',
+} = Astro.props;
+---
+
+<section class:list={['trusted', className]} id="references">
+	<p class="section-kicker">{kicker}</p>
+	<div class="logo-row" aria-label="Selected clients">
+		{clients.map((client) => (
+			<span>
+				<img src={client.logo} alt={`${client.name} logo`} loading="lazy" class={client.className} />
+			</span>
+		))}
+	</div>
+</section>
+
+<style>
+	.trusted {
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+		padding: clamp(1.25rem, 3vw, 2rem) 0 0;
+	}
+
+	.section-kicker {
+		margin: 0;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.logo-row {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: clamp(1.2rem, 3vw, 2.5rem);
+		align-items: center;
+		margin-top: 1.5rem;
+	}
+
+	.logo-row span {
+		display: grid;
+		min-height: 3.75rem;
+		place-items: center;
+		padding: 0;
+		text-align: center;
+	}
+
+	.logo-row img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: 3rem;
+		object-fit: contain;
+		filter: grayscale(1);
+		opacity: 0.62;
+	}
+
+	.logo-row img.logo-lift {
+		transform: translateY(-0.12rem);
+	}
+
+	@media (max-width: 860px) {
+		.logo-row {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 560px) {
+		.trusted {
+			width: min(100% - 1.8rem, 1160px);
+		}
+
+		.logo-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

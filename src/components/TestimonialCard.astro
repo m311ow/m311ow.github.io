@@ -1,0 +1,171 @@
+---
+interface Props {
+	quote: string;
+	name: string;
+	company: string;
+	companyUrl?: string;
+}
+
+const { quote, name, company, companyUrl } = Astro.props;
+const [authorName, ...authorTitleParts] = name.split(',');
+const authorTitle = authorTitleParts.join(',').trim();
+---
+
+<figure>
+	<blockquote>{quote}</blockquote>
+	<figcaption>
+		<strong>{authorName}</strong>
+		{authorTitle && <span class="author-title">{authorTitle}</span>}
+		{
+			companyUrl ? (
+				<a href={companyUrl} target="_blank" rel="noreferrer">{company}</a>
+			) : (
+				<span>{company}</span>
+			)
+		}
+	</figcaption>
+</figure>
+
+<style>
+	figure {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		display: flex;
+		width: 100%;
+		min-height: 430px;
+		flex-direction: column;
+		margin: 0;
+		padding: clamp(4.1rem, 6vw, 4.8rem) clamp(1.4rem, 2.5vw, 2rem)
+			clamp(1.4rem, 2.5vw, 2rem);
+		border: 0;
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.26), transparent 34%),
+			linear-gradient(145deg, var(--color-primary) 0%, #e77d4f 48%, #bf4f24 100%);
+		background-clip: padding-box;
+		box-shadow: none;
+		transform: translateZ(0);
+	}
+
+	figure::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+		border-radius: inherit;
+		box-shadow:
+			inset 0 0 0 1px rgba(128, 42, 10, 0.22),
+			inset 0 0 0 2px rgba(255, 255, 255, 0.1),
+			inset 0 1px 0 rgba(255, 255, 255, 0.18);
+	}
+
+	figure::before {
+		content: "\201c";
+		position: absolute;
+		top: 1.15rem;
+		right: 2rem;
+		color: transparent;
+		background: linear-gradient(
+			135deg,
+			rgba(255, 255, 255, 0.72),
+			rgba(255, 255, 255, 0.36) 52%,
+			rgba(255, 255, 255, 0.12)
+		);
+		background-clip: text;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-quote);
+		font-weight: 900;
+		line-height: 1;
+	}
+
+	blockquote {
+		position: relative;
+		z-index: 1;
+		margin: 0 0 1.8rem;
+		color: #fff;
+		font-size: var(--text-body);
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	figcaption {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		min-height: 4.35rem;
+		gap: 0.08rem;
+		margin-top: auto;
+		padding-top: 0.85rem;
+	}
+
+	figcaption::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 1px;
+		border-radius: 999px;
+		background: linear-gradient(
+			180deg,
+			rgba(128, 42, 10, 0.22),
+			rgba(255, 255, 255, 0.34)
+		);
+		box-shadow:
+			0 -1px 0 rgba(128, 42, 10, 0.22),
+			0 1px 0 rgba(255, 255, 255, 0.18);
+	}
+
+	figcaption strong,
+	figcaption span,
+	figcaption a {
+		font-size: var(--text-small);
+	}
+
+	figcaption strong {
+		color: #fff;
+		font-size: var(--text-body);
+		line-height: 1.2;
+	}
+
+	figcaption span,
+	figcaption a {
+		color: rgba(255, 255, 255, 0.78);
+		line-height: 1.35;
+	}
+
+	.author-title {
+		margin-bottom: 0.42rem;
+		color: rgba(255, 255, 255, 0.62);
+		font-size: var(--text-caption);
+		font-weight: 600;
+	}
+
+	figcaption a {
+		position: relative;
+		z-index: 3;
+		text-decoration: none;
+	}
+
+	figcaption a::after {
+		content: "\2197";
+		display: inline-block;
+		margin-left: 0.35rem;
+		font-size: 0.82em;
+		line-height: 1;
+		transform: translateY(-0.04rem);
+	}
+
+	@media (max-width: 560px) {
+		figure {
+			min-height: 380px;
+			padding: 3.6rem 1.1rem 1.2rem;
+		}
+
+		figure::before {
+			top: 0.8rem;
+			right: 1.2rem;
+			font-size: clamp(5.5rem, 28vw, 6.4rem);
+		}
+	}
+</style>

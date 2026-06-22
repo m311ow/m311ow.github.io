@@ -1,0 +1,394 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { t } from 'virtual:i18n';
+
+const locale = Astro.locals.locale;
+const verificationItems = [
+	t(locale, 'serviceVerification.scope.items.0'),
+	t(locale, 'serviceVerification.scope.items.1'),
+	t(locale, 'serviceVerification.scope.items.2'),
+	t(locale, 'serviceVerification.scope.items.3'),
+	t(locale, 'serviceVerification.scope.items.4'),
+	t(locale, 'serviceVerification.scope.items.5'),
+	t(locale, 'serviceVerification.scope.items.6'),
+];
+
+const verificationAudience = [
+	t(locale, 'serviceVerification.audience.items.0'),
+	t(locale, 'serviceVerification.audience.items.1'),
+	t(locale, 'serviceVerification.audience.items.2'),
+	t(locale, 'serviceVerification.audience.items.3'),
+];
+---
+
+<Layout
+	title={t(locale, 'meta.serviceVerification.title')}
+	description={t(locale, 'meta.serviceVerification.description')}
+>
+	<SiteHeader />
+
+	<main>
+		<PageHero
+			eyebrow={t(locale, 'serviceVerification.hero.eyebrow')}
+			title={t(locale, 'serviceVerification.hero.title')}
+			copy={t(locale, 'serviceVerification.hero.copy')}
+			className="verification-hero"
+		/>
+
+		<section class="verification-block">
+			<SectionHeading kicker={t(locale, 'serviceVerification.scope.kicker')} title={t(locale, 'serviceVerification.scope.title')} />
+			<div class="verification-section">
+				<div class="verification-copy reveal" data-reveal="left">
+					<p>
+						{t(locale, 'serviceVerification.scope.copy1')}
+					</p>
+					<p>
+						{t(locale, 'serviceVerification.scope.copy2')}
+					</p>
+				</div>
+				<div class="verification-panel reveal" data-reveal="right">
+					<ul>
+						{verificationItems.map((item) => <li>{item}</li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="audience-section reveal">
+			<div>
+				<p class="eyebrow">{t(locale, 'serviceVerification.audience.eyebrow')}</p>
+				<h2>{t(locale, 'serviceVerification.audience.title')}</h2>
+			</div>
+			<ul>
+				{verificationAudience.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section class="faq-section">
+			<SectionHeading kicker={t(locale, 'serviceVerification.clarity.kicker')} title={t(locale, 'serviceVerification.clarity.title')} />
+			<div class="info-grid">
+				<article class="info-card reveal">
+					<h3>{t(locale, 'serviceVerification.clarity.cards.meaning.title')}</h3>
+					<p>
+						{t(locale, 'serviceVerification.clarity.cards.meaning.text')}
+					</p>
+				</article>
+				<article class="info-card reveal">
+					<h3>{t(locale, 'serviceVerification.clarity.cards.support.title')}</h3>
+					<p>
+						{t(locale, 'serviceVerification.clarity.cards.support.text')}
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="service-cta-band reveal">
+			<div>
+				<p class="eyebrow">{t(locale, 'serviceVerification.cta.eyebrow')}</p>
+				<h2>{t(locale, 'serviceVerification.cta.title')}</h2>
+			</div>
+			<a href="mailto:info@epdclarity.com">{t(locale, 'nav.getInTouch')}</a>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>
+
+<style>
+	:global(body) {
+		--radius: 8px;
+		--shadow-card: 0 18px 48px rgba(41, 45, 54, 0.07);
+		--shadow-section: 0 24px 70px rgba(41, 45, 54, 0.08);
+		--shadow-accent: 0 10px 24px rgba(221, 101, 49, 0.16);
+		background:
+			linear-gradient(180deg, rgba(221, 101, 49, 0.1), rgba(255, 250, 247, 0) 520px),
+			var(--color-surface);
+	}
+
+	main {
+		--service-column-grid: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		--service-column-gap: clamp(2rem, 6vw, 5rem);
+		--service-panel-padding: clamp(1.5rem, 4vw, 2.25rem);
+		overflow: hidden;
+	}
+
+	main *,
+	main *::before,
+	main *::after {
+		box-sizing: border-box;
+	}
+
+	.verification-block,
+	.audience-section,
+	.faq-section,
+	.service-cta-band {
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+	}
+
+	.audience-section,
+	.faq-section {
+		padding: clamp(4rem, 8vw, 6rem) 0 0;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.7rem;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-section);
+		font-weight: 700;
+		line-height: 1.02;
+	}
+
+	h3 {
+		margin-bottom: 0.65rem;
+		font-size: var(--text-body);
+	}
+
+	p,
+	li {
+		color: var(--color-grey-text);
+		font-size: var(--text-body);
+		line-height: 1.65;
+	}
+
+	.verification-section {
+		display: grid;
+		grid-template-columns: var(--service-column-grid);
+		gap: var(--service-column-gap);
+		align-items: start;
+		margin-top: 1.5rem;
+		padding: var(--service-panel-padding);
+		border: 1px solid rgba(221, 101, 49, 0.2);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.1), rgba(255, 255, 255, 0) 45%),
+			#fff;
+		box-shadow: var(--shadow-section);
+	}
+
+	.audience-section {
+		display: grid;
+		grid-template-columns: var(--service-column-grid);
+		gap: var(--service-column-gap);
+		align-items: start;
+	}
+
+	.audience-section {
+		margin-top: clamp(4rem, 8vw, 6rem);
+	}
+
+	.audience-section {
+		padding: var(--service-panel-padding);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.08), transparent 32%),
+			linear-gradient(135deg, #292d36 0%, #363b46 48%, #20232a 100%);
+		box-shadow: var(--shadow-section);
+	}
+
+	.audience-section h2 {
+		color: #fff;
+	}
+
+	.verification-panel,
+	.audience-section > ul {
+		padding-left: clamp(1.4rem, 3vw, 2rem);
+		border-left: 1px solid rgba(41, 45, 54, 0.09);
+	}
+
+	.audience-section > ul {
+		border-left-color: rgba(255, 255, 255, 0.14);
+	}
+
+	.verification-panel ul,
+	.audience-section ul {
+		display: grid;
+		gap: 0.55rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.verification-panel > ul,
+	.audience-section > ul {
+		padding-left: clamp(1.4rem, 3vw, 2rem);
+	}
+
+	.audience-section li {
+		position: relative;
+		padding-left: 1.35rem;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.verification-panel li {
+		position: relative;
+		padding-left: 1.35rem;
+		color: var(--color-grey-text);
+	}
+
+	.verification-panel li::before,
+	.audience-section li::before {
+		content: "";
+		position: absolute;
+		top: 0.62em;
+		left: 0;
+		width: 0.42rem;
+		aspect-ratio: 1;
+		border-radius: 999px;
+		background: var(--color-primary);
+	}
+
+	.audience-section .eyebrow {
+		display: block;
+		color: var(--color-primary);
+	}
+
+	.info-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1.5rem, 4vw, 3rem);
+	}
+
+	.info-card {
+		padding: 1.3rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.08), rgba(255, 255, 255, 0) 46%),
+			#fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.info-card p {
+		margin-bottom: 0;
+	}
+
+	.service-cta-band {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-top: clamp(4rem, 8vw, 6rem);
+		padding: clamp(2rem, 5vw, 3.2rem);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 85% 20%, rgba(221, 101, 49, 0.38), transparent 34%),
+			linear-gradient(135deg, #292d36 0%, #333844 48%, #1f2229 100%);
+		box-shadow: var(--shadow-section);
+	}
+
+	.service-cta-band h2 {
+		color: #fff;
+	}
+
+	.service-cta-band .eyebrow {
+		color: var(--color-primary);
+	}
+
+	.service-cta-band a {
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		max-width: 100%;
+		min-width: 0;
+		min-height: 2.95rem;
+		padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+		border: 1px solid var(--color-primary);
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--color-primary), #f0a47f);
+		color: #fff;
+		box-shadow: var(--shadow-accent);
+		font-size: var(--text-control);
+		font-weight: 800;
+		text-decoration: none;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.service-cta-band a::after {
+		content: "\2192";
+		display: inline-block;
+		font-size: var(--text-icon);
+		line-height: 1;
+		transition: transform 160ms ease;
+	}
+
+	.service-cta-band a:hover {
+		background: linear-gradient(135deg, #c95728, var(--color-primary));
+		transform: translateY(-1px);
+	}
+
+	.service-cta-band a:hover::after {
+		transform: translateX(0.18rem);
+	}
+
+	@media (max-width: 860px) {
+		.verification-section,
+		.audience-section,
+		.info-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.verification-panel {
+			padding-top: 1.4rem;
+			padding-left: 0;
+			border-top: 1px solid rgba(41, 45, 54, 0.09);
+			border-left: 0;
+		}
+
+		.verification-panel > ul {
+			padding-left: 0;
+		}
+
+		.audience-section > ul {
+			padding-top: 1.4rem;
+			padding-left: 0;
+			border-top: 1px solid rgba(255, 255, 255, 0.14);
+			border-left: 0;
+		}
+
+		.service-cta-band {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.verification-block,
+		.audience-section,
+		.faq-section,
+		.service-cta-band {
+			width: min(100% - 1.8rem, 1160px);
+		}
+
+		.service-cta-band a {
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+		}
+	}
+</style>

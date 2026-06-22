@@ -1,0 +1,192 @@
+---
+interface Props {
+	kicker: string;
+	title: string;
+	text: string;
+	items: string[];
+	index: number;
+	href?: string;
+	ctaLabel?: string;
+}
+
+const { kicker, title, text, items, index, href = '#contact', ctaLabel = 'Explore service' } = Astro.props;
+---
+
+<article class="service-card">
+	<div class="service-topline">
+		<p>{kicker}</p>
+		<span aria-hidden="true">0{index + 1}</span>
+	</div>
+	<h3>{title}</h3>
+	<p class="service-text">{text}</p>
+	<ul>
+		{items.map((item) => <li>{item}</li>)}
+	</ul>
+	<a class="service-cta" href={href}>{ctaLabel}</a>
+</article>
+
+<style>
+	.service-card {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		min-height: 400px;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: clamp(1.45rem, 3vw, 2.15rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.08), rgba(255, 255, 255, 0) 46%),
+			#fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.service-card,
+	.service-card *,
+	.service-card *::before,
+	.service-card *::after {
+		box-sizing: border-box;
+	}
+
+	.service-card::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 0.28rem;
+		background: var(--color-primary);
+	}
+
+	.service-topline {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.service-topline p {
+		margin: 0;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.service-topline span {
+		color: rgba(221, 101, 49, 0.16);
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-number);
+		font-weight: 900;
+		line-height: 0.8;
+	}
+
+	h3 {
+		min-height: 4.8rem;
+		margin: 0 0 0.85rem;
+		font-size: var(--text-card-title);
+		line-height: 1.08;
+	}
+
+	.service-text {
+		min-height: 4.1rem;
+		margin: 0 0 2rem;
+		color: var(--color-secondary);
+		font-size: var(--text-body);
+		font-weight: 600;
+		line-height: 1.6;
+	}
+
+	ul {
+		display: grid;
+		gap: 0.55rem;
+		margin: 0 0 1.65rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		padding-left: 1.35rem;
+		color: var(--color-secondary);
+		font-size: var(--text-body);
+		font-weight: 600;
+		line-height: 1.6;
+	}
+
+	li::before {
+		content: "";
+		position: absolute;
+		top: 0.55em;
+		left: 0;
+		width: 0.42rem;
+		aspect-ratio: 1;
+		border-radius: 999px;
+		background: var(--color-primary);
+	}
+
+	.service-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		max-width: 100%;
+		min-height: 2.95rem;
+		margin-top: auto;
+		padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+		border: 1px solid rgba(221, 101, 49, 0.32);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.68);
+		color: var(--color-primary);
+		font-size: var(--text-control);
+		font-weight: 800;
+		letter-spacing: 0.01em;
+		line-height: 1.2;
+		text-align: center;
+		text-decoration: none;
+		white-space: normal;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.service-cta::after {
+		content: "\2192";
+		display: inline-block;
+		font-size: var(--text-icon);
+		line-height: 1;
+		transition: transform 160ms ease;
+	}
+
+	.service-cta:hover {
+		border-color: var(--color-primary);
+		background: #fff;
+		transform: translateY(-1px);
+	}
+
+	.service-cta:hover::after {
+		transform: translateX(0.18rem);
+	}
+
+	@media (max-width: 860px) {
+		.service-card {
+			min-height: 0;
+			padding: 1.25rem;
+		}
+
+		h3,
+		.service-text {
+			min-height: 0;
+		}
+
+		.service-cta {
+			width: 100%;
+			min-width: 0;
+			padding-inline: 1rem;
+		}
+	}
+</style>

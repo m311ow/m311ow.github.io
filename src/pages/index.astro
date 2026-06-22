@@ -1,11 +1,1141 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getCollection } from 'astro:content';
+import { localePath, t } from 'virtual:i18n';
 import Layout from '../layouts/Layout.astro';
+import ClientLogoStrip from '../components/ClientLogoStrip.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import TeamMemberCard from '../components/TeamMemberCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import { clients } from '../data/clients';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const locale = Astro.locals.locale;
+const services = [
+	{
+		kicker: t(locale, 'home.services.cards.production.kicker'),
+		title: t(locale, 'home.services.cards.production.title'),
+		text: t(locale, 'home.services.cards.production.text'),
+		items: [
+			t(locale, 'home.services.cards.production.items.0'),
+			t(locale, 'home.services.cards.production.items.1'),
+			t(locale, 'home.services.cards.production.items.2'),
+		],
+		href: localePath(locale, '/services/epd'),
+	},
+	{
+		kicker: t(locale, 'home.services.cards.verification.kicker'),
+		title: t(locale, 'home.services.cards.verification.title'),
+		text: t(locale, 'home.services.cards.verification.text'),
+		items: [
+			t(locale, 'home.services.cards.verification.items.0'),
+			t(locale, 'home.services.cards.verification.items.1'),
+			t(locale, 'home.services.cards.verification.items.2'),
+		],
+		href: localePath(locale, '/services/epd-verification'),
+	},
+];
+
+const proofPoints = [
+	t(locale, 'home.proof.0'),
+	t(locale, 'home.proof.1'),
+	t(locale, 'home.proof.2'),
+	t(locale, 'home.proof.3'),
+];
+
+const testimonials = [
+	{
+		quote:
+			'I was very satisfied with the professional approach, communication and speed of processing by EPD Clarity. Based on my own experience with EPDs, I have recommended EPD Clarity to other Saint-Gobain divisions.',
+		name: 'Ing. Vladimir Balent, Project manager',
+		company: 'Saint-Gobain Construction Products',
+		companyUrl: 'https://www.saint-gobain.com/en/construction-products',
+	},
+	{
+		quote: 'Cooperation with EPD Clarity was very good and smooth in every respect.',
+		name: 'Ing. Gabriel Szollosi, Product manager',
+		company: 'Wienerberger',
+		companyUrl: 'https://www.wienerberger.com/en.html',
+	},
+	{
+		quote:
+			'I highly appreciate the professional cooperation with Professor Vilcekova. We recommend EPD Clarity as a reliable partner in solving EPD challenges.',
+		name: 'Jan Kovacik, Project manager',
+		company: 'GreenCon International',
+		companyUrl: 'https://greencon.sk/en/home/',
+	},
+	{
+		quote:
+			'Thank you EPD Clarity for bearing with our many questions, and taking the time to go through how best to account for difficult to recycle plastics as a feedstock. Very happy to reach publication!',
+		name: 'Benjamin Gibbons, CEO',
+		company: 'Circular11',
+		companyUrl: 'https://circular11.com/',
+	},
+	{
+		quote:
+			'It was a pleasure to work with EPD Clarity. True experts, EPD Clarity brings a highly professional approach, and their knowledge is exceptional. For sure, I look forward to working with EPD Clarity on future projects.',
+		name: 'Nicoleta Mate, Specialist Import & Export',
+		company: 'TERWA',
+		companyUrl: 'https://www.terwa.com/index.html',
+	},
+	{
+		quote:
+			'We worked with EPD Clarity, and the team provided extensive analysis of results and continuous support throughout the verification process. Despite a very tight deadline, they managed to deliver everything on time. We appreciated their professionalism, efficiency, and dedication.',
+		name: 'Piotr Szmigiera, Product Sustainability manager',
+		company: 'Soprema Poland',
+		companyUrl: 'https://www.soprema.pl/',
+	},
+	{
+		quote:
+			'The team supported us throughout the EPD process with clear guidance, fast turnaround, and strong expertise. They managed tight deadlines while ensuring smooth verification and publication.',
+		name: 'Eric Goncalves, Manager',
+		company: 'Gaia Stein',
+		companyUrl: 'https://gaiastein.no/',
+	},
+	{
+		quote:
+			'Throughout the EPD process, the team provided excellent support marked by timely responses, technical expertise, and clear guidance. Their detailed analysis and transparent explanation of results and impact sources added significant value.',
+		name: 'Susanne Mark, Process Technician',
+		company: 'Fritz Landolt AG',
+		companyUrl: 'https://www.landolt.com/en/',
+	},
+];
+const testimonialCloneCount = 3;
+const testimonialCarouselItems = [
+	...testimonials.slice(-testimonialCloneCount).map((item) => ({ ...item, clone: true })),
+	...testimonials.map((item) => ({ ...item, clone: false })),
+	...testimonials.slice(0, testimonialCloneCount).map((item) => ({ ...item, clone: true })),
+];
+
+const experts = [
+	{
+		name: 'Silvia Vilcekova',
+		role: t(locale, 'home.team.roles.silvia'),
+		image: '/team/silvia-vilcekova.webp',
+	},
+	{
+		name: 'Samuel Sura',
+		role: t(locale, 'home.team.roles.samuel'),
+		image: '/team/samuel-sura.webp',
+	},
+	{
+		name: 'Ludmila Vaculova Meciarova',
+		role: t(locale, 'home.team.roles.ludmila'),
+		image: '/team/ludmila-vaculova-meciarova.webp',
+	},
+	{
+		name: 'Sarah Curpen',
+		role: t(locale, 'home.team.roles.sarah'),
+		image: '/team/sarah-curpen.webp',
+	},
+];
+
+const dateLocale = locale === 'en' ? 'en' : locale;
+const formatDate = new Intl.DateTimeFormat(dateLocale, {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+});
+
+const latestInsights = (await getCollection('insights'))
+	.map((article) => ({
+		title: article.data.title,
+		date: article.data.date,
+		href: localePath(locale, `/insights/${article.id.replace(/\.mdx?$/, '')}`),
+	}))
+	.sort((a, b) => b.date.valueOf() - a.date.valueOf())
+	.slice(0, 3);
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title={t(locale, 'meta.home.title')}
+	description={t(locale, 'meta.home.description')}
+>
+	<SiteHeader home />
+
+	<main>
+		<section class="hero">
+			<div class="hero-content">
+				<p class="eyebrow">{t(locale, 'home.hero.eyebrow')}</p>
+				<h1>{t(locale, 'home.hero.title')}</h1>
+				<p class="hero-copy">
+					{t(locale, 'home.hero.copy')}
+				</p>
+				<div class="hero-actions">
+					<a class="button primary" href="#contact">{t(locale, 'home.hero.primaryCta')}</a>
+					<a class="service-cta" href={localePath(locale, '/references')}>{t(locale, 'home.hero.secondaryCta')}</a>
+				</div>
+			</div>
+
+			<div class="report-visual" aria-label={t(locale, 'home.report.ariaLabel')}>
+				<div class="report-card">
+					<div class="report-topline"></div>
+					<div>
+						<p class="report-label">{t(locale, 'home.report.label')}</p>
+						<h2>{t(locale, 'home.report.title')}</h2>
+					</div>
+					<div class="metric-row">
+						<span>GWP total</span>
+						<strong>12.4 kg CO2e</strong>
+					</div>
+					<div class="bars" aria-hidden="true">
+						<span style="--w: 82%"></span>
+						<span style="--w: 58%"></span>
+						<span style="--w: 36%"></span>
+					</div>
+					<div class="standards">
+						<span>EN 15804+A2</span>
+						<span>ISO 14025</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<ProofStrip points={proofPoints} />
+
+		<ClientLogoStrip clients={clients} kicker={t(locale, 'home.trusted.kicker')} />
+
+		<section class="section" id="services">
+			<SectionHeading kicker={t(locale, 'home.services.kicker')} title={t(locale, 'home.services.title')} />
+			<div class="service-grid">
+				{services.map((service, index) => (
+					<ServiceCard {...service} index={index} ctaLabel={t(locale, 'home.services.cta')} />
+				))}
+			</div>
+		</section>
+
+		<section class="benefits">
+			<div>
+				<p class="section-kicker">{t(locale, 'home.benefits.kicker')}</p>
+				<h2>{t(locale, 'home.benefits.title')}</h2>
+			</div>
+			<div class="benefit-grid">
+				<article>
+					<h3>{t(locale, 'home.benefits.cards.requirements.title')}</h3>
+					<p>
+						{t(locale, 'home.benefits.cards.requirements.text')}
+					</p>
+				</article>
+				<article>
+					<h3>{t(locale, 'home.benefits.cards.trust.title')}</h3>
+					<p>
+						{t(locale, 'home.benefits.cards.trust.text')}
+					</p>
+				</article>
+				<article>
+					<h3>{t(locale, 'home.benefits.cards.market.title')}</h3>
+					<p>
+						{t(locale, 'home.benefits.cards.market.text')}
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section testimonials">
+			<div class="testimonial-header">
+				<SectionHeading kicker={t(locale, 'home.testimonials.kicker')} title={t(locale, 'home.testimonials.title')} />
+				<div class="testimonial-controls" aria-label={t(locale, 'home.testimonials.controlsLabel')}>
+					<button type="button" class="testimonial-control" data-testimonial-prev aria-label={t(locale, 'home.testimonials.prevLabel')}>
+						<span aria-hidden="true">&#8592;</span>
+					</button>
+					<button type="button" class="testimonial-control" data-testimonial-next aria-label={t(locale, 'home.testimonials.nextLabel')}>
+						<span aria-hidden="true">&#8594;</span>
+					</button>
+				</div>
+			</div>
+			<div
+				class="testimonial-viewport"
+				data-testimonial-carousel
+				data-real-count={testimonials.length}
+				data-clone-count={testimonialCloneCount}
+			>
+				<div class="testimonial-track">
+					{testimonialCarouselItems.map((item) => (
+						<div class="testimonial-slide" aria-hidden={item.clone ? 'true' : undefined}>
+							<TestimonialCard
+								quote={item.quote}
+								name={item.name}
+								company={item.company}
+								companyUrl={item.companyUrl}
+							/>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="section people" id="people">
+			<SectionHeading kicker={t(locale, 'home.team.kicker')} title={t(locale, 'home.team.title')} />
+			<div class="people-grid">
+				{experts.map((person) => (
+					<TeamMemberCard {...person} />
+				))}
+			</div>
+		</section>
+
+		<section class="contact-band" id="contact">
+			<div>
+				<p class="section-kicker">{t(locale, 'home.contactBand.kicker')}</p>
+				<h2>{t(locale, 'home.contactBand.title')}</h2>
+			</div>
+			<a class="button primary" href="mailto:info@epdclarity.com">{t(locale, 'nav.getInTouch')}</a>
+		</section>
+
+		<section class="section news">
+			<SectionHeading kicker={t(locale, 'nav.insights')} title={t(locale, 'home.insights.title')} />
+			<div class="news-list">
+				{latestInsights.map((article) => (
+					<a href={article.href}>
+						<span>{formatDate.format(article.date)}</span>
+						<strong>{article.title}</strong>
+					</a>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter home />
 </Layout>
+
+<style>
+	:global(body) {
+		--radius: 8px;
+		--shadow-card: 0 18px 48px rgba(41, 45, 54, 0.07);
+		--shadow-section: 0 24px 70px rgba(41, 45, 54, 0.08);
+		--shadow-hero: 0 26px 70px rgba(41, 45, 54, 0.16);
+		--shadow-accent: 0 10px 24px rgba(221, 101, 49, 0.16);
+		--warm-gradient: linear-gradient(
+			135deg,
+			rgba(221, 101, 49, 0.1),
+			rgba(255, 255, 255, 0) 45%
+		);
+		background:
+			linear-gradient(180deg, rgba(221, 101, 49, 0.1), rgba(255, 250, 247, 0) 560px),
+			var(--color-surface);
+	}
+
+	.hero-actions,
+	.standards,
+	footer,
+	footer nav {
+		display: flex;
+		align-items: center;
+	}
+
+	footer a,
+	.service-cta {
+		text-decoration: none;
+	}
+
+	.button,
+	.service-cta {
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		max-width: 100%;
+		min-width: 0;
+		min-height: 2.95rem;
+		border-radius: 999px;
+		font-size: var(--text-control);
+		font-weight: 800;
+		letter-spacing: 0.01em;
+		text-decoration: none;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.button:hover,
+	.service-cta:hover {
+		transform: translateY(-1px);
+	}
+
+	main {
+		overflow: hidden;
+	}
+
+	.hero,
+	.proof,
+	.trusted,
+	.benefits,
+	.section,
+	.contact-band,
+	footer {
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+	}
+
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.78fr);
+		gap: clamp(2.5rem, 6vw, 5rem);
+		align-items: center;
+		padding: clamp(2.3rem, 5vw, 4rem) 0 1.5rem;
+	}
+
+	.eyebrow,
+	.section-kicker,
+	.report-label {
+		margin: 0;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h1,
+	h2,
+	h3,
+	p,
+	figure {
+		margin-top: 0;
+	}
+
+	h1,
+	h2 {
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-weight: 700;
+	}
+
+	h1 {
+		max-width: 760px;
+		margin-bottom: 1.25rem;
+		font-size: var(--text-display);
+		line-height: 1;
+		letter-spacing: 0;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-size: var(--text-section);
+		line-height: 1.02;
+		letter-spacing: 0;
+	}
+
+	h3 {
+		margin-bottom: 0.65rem;
+		font-size: var(--text-body);
+	}
+
+	.hero-copy {
+		max-width: 620px;
+		color: var(--color-grey-text);
+		font-size: var(--text-subtitle);
+		line-height: 1.7;
+	}
+
+	.hero-actions {
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+	}
+
+	.button,
+	.service-cta {
+		padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+	}
+
+	.hero-actions .service-cta {
+		border: 1px solid rgba(221, 101, 49, 0.32);
+		background: rgba(255, 255, 255, 0.68);
+		color: var(--color-primary);
+	}
+
+	.hero-actions .service-cta:hover {
+		border-color: var(--color-primary);
+		background: #fff;
+	}
+
+	.button::after,
+	.service-cta::after {
+		content: "\2192";
+		display: inline-block;
+		font-size: var(--text-icon);
+		line-height: 1;
+		transition: transform 160ms ease;
+	}
+
+	.button:hover::after,
+	.service-cta:hover::after {
+		transform: translateX(0.18rem);
+	}
+
+	.primary {
+		border: 1px solid var(--color-primary);
+		background: linear-gradient(135deg, var(--color-primary), #f0a47f);
+		color: #fff;
+		box-shadow: var(--shadow-accent);
+	}
+
+	.primary:hover {
+		background: linear-gradient(135deg, #c95728, var(--color-primary));
+	}
+
+	.report-visual {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		min-height: 420px;
+		place-items: center;
+	}
+
+	.report-card {
+		position: relative;
+		width: min(78%, 380px);
+		padding: 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: #fff;
+		box-shadow: var(--shadow-hero);
+	}
+
+	.report-card::before,
+	.report-card::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border: 1px solid rgba(41, 45, 54, 0.08);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+
+	.report-card::before {
+		transform: translate(0.8rem, 0.8rem) rotate(2deg);
+	}
+
+	.report-card::after {
+		transform: translate(-0.65rem, 1.15rem) rotate(-2.2deg);
+	}
+
+	.report-topline {
+		width: 100%;
+		height: 0.75rem;
+		margin-bottom: 2rem;
+		border-radius: 999px;
+		background: linear-gradient(90deg, var(--color-primary), #f0a47f 66%, #f8d5c4);
+	}
+
+	.report-card h2 {
+		margin: 0.25rem 0 2.6rem;
+		font-size: var(--text-card-title);
+	}
+
+	.metric-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem 0;
+		border-block: 1px solid var(--color-border);
+		color: var(--color-grey-text);
+	}
+
+	.metric-row strong {
+		color: var(--color-secondary);
+		white-space: nowrap;
+	}
+
+	.bars {
+		display: grid;
+		gap: 0.65rem;
+		margin: 1.5rem 0;
+	}
+
+	.bars span {
+		display: block;
+		width: var(--w);
+		height: 0.75rem;
+		border-radius: 999px;
+		background: #f3d5c7;
+	}
+
+	.standards {
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.standards span {
+		padding: 0.45rem 0.65rem;
+		border-radius: 999px;
+		background: #fff1e9;
+		color: var(--color-primary);
+		font-size: var(--text-caption);
+		font-weight: 750;
+	}
+
+	.trusted,
+	.benefits,
+	.section,
+	.contact-band {
+		padding: clamp(4rem, 8vw, 6rem) 0 0;
+	}
+
+	.trusted {
+		padding-top: clamp(1.25rem, 3vw, 2rem);
+	}
+
+	.logo-row {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: clamp(1.2rem, 3vw, 2.5rem);
+		align-items: center;
+		margin-top: 1.5rem;
+	}
+
+	.logo-row span {
+		display: grid;
+		min-height: 3.75rem;
+		place-items: center;
+		padding: 0;
+		text-align: center;
+	}
+
+	.logo-row img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: 3rem;
+		object-fit: contain;
+		filter: grayscale(1);
+		opacity: 0.62;
+	}
+
+	.logo-row img.logo-lift {
+		transform: translateY(-0.12rem);
+	}
+
+	.benefits {
+		display: grid;
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.benefit-grid,
+	.service-grid,
+	.people-grid {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.benefit-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.news-list a {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+
+	.benefit-grid article {
+		position: relative;
+		overflow: hidden;
+		padding: 1.3rem;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.08), transparent 32%),
+			linear-gradient(135deg, #292d36 0%, #363b46 48%, #20232a 100%);
+		color: #fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.benefit-grid article::before {
+		content: "";
+		display: block;
+		width: 1.4rem;
+		height: 0.18rem;
+		margin-bottom: 0.85rem;
+		border-radius: 999px;
+		background: var(--color-primary);
+	}
+
+	.benefit-grid h3 {
+		color: #fff;
+	}
+
+	.news-list span {
+		color: var(--color-grey-text);
+		line-height: 1.6;
+	}
+
+	.benefit-grid p {
+		color: rgba(255, 255, 255, 0.72);
+		line-height: 1.6;
+	}
+
+	.service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1.75rem, 4vw, 3rem);
+	}
+
+	.service-text {
+		color: var(--color-secondary);
+	}
+
+	.testimonials {
+		position: relative;
+		overflow: hidden;
+		width: min(1240px, calc(100% - 2rem));
+		margin-top: clamp(4rem, 8vw, 6rem);
+		padding: clamp(2rem, 5vw, 3rem);
+		border: 1px solid rgba(221, 101, 49, 0.18);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 90% 8%, rgba(221, 101, 49, 0.18), transparent 34%),
+			linear-gradient(135deg, rgba(221, 101, 49, 0.13), rgba(255, 255, 255, 0) 48%),
+			#fff4ee;
+		box-shadow: var(--shadow-section);
+	}
+
+	.testimonials::before {
+		content: "";
+		position: absolute;
+		inset: auto -8% -42% 18%;
+		height: 16rem;
+		border-radius: 999px;
+		background: rgba(221, 101, 49, 0.08);
+		filter: blur(38px);
+		pointer-events: none;
+	}
+
+	.testimonials > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	.testimonial-header {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.testimonial-header :global(.section-heading) {
+		margin-bottom: 0;
+	}
+
+	.testimonial-controls {
+		display: flex;
+		gap: 0.55rem;
+	}
+
+	.testimonial-control {
+		display: grid;
+		width: 2.85rem;
+		aspect-ratio: 1;
+		place-items: center;
+		border: 1px solid rgba(221, 101, 49, 0.32);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.72);
+		color: var(--color-primary);
+		box-shadow: var(--shadow-card);
+		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.testimonial-control span {
+		font-size: var(--text-icon);
+		line-height: 1;
+	}
+
+	.testimonial-control:hover {
+		border-color: var(--color-primary);
+		background: #fff;
+		transform: translateY(-1px);
+	}
+
+	.testimonial-control:disabled {
+		cursor: default;
+		opacity: 0.46;
+		transform: none;
+	}
+
+	.testimonial-viewport {
+		border-radius: var(--radius);
+		background: transparent;
+		overflow-x: auto;
+		overflow-y: visible;
+		scroll-padding-inline: 1px;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.testimonial-viewport::-webkit-scrollbar {
+		display: none;
+	}
+
+	.testimonial-track {
+		display: grid;
+		grid-auto-columns: calc((100% - 2rem) / 3);
+		grid-auto-flow: column;
+		gap: 1rem;
+		align-items: stretch;
+		background: transparent;
+	}
+
+	.testimonial-slide {
+		display: flex;
+		align-items: stretch;
+		min-width: 0;
+		height: auto;
+		background: transparent;
+		scroll-snap-align: start;
+	}
+
+	.testimonial-slide :global(figure) {
+		flex: 1 1 auto;
+		width: 100%;
+	}
+
+	.people-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.contact-band {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-top: clamp(4rem, 8vw, 6rem);
+		padding: clamp(2rem, 5vw, 3.2rem);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 85% 20%, rgba(221, 101, 49, 0.38), transparent 34%),
+			linear-gradient(135deg, #292d36 0%, #333844 48%, #1f2229 100%);
+		color: #fff;
+		box-shadow: var(--shadow-section);
+	}
+
+	.contact-band > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	.contact-band .section-kicker {
+		color: var(--color-primary);
+	}
+
+	.contact-band h2 {
+		max-width: 780px;
+	}
+
+	.news-list {
+		display: grid;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.news-list a {
+		display: grid;
+		grid-template-columns: 12rem 1fr;
+		gap: 1rem;
+		padding: 1.1rem 0;
+		border: 0;
+		border-bottom: 1px solid var(--color-border);
+		background: transparent;
+		color: var(--color-secondary);
+		text-decoration: none;
+	}
+
+	.news-list a span {
+		color: var(--color-grey-text);
+	}
+
+	footer {
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 4rem 0 2rem;
+		color: var(--color-grey-text);
+	}
+
+	footer p {
+		margin: 0;
+	}
+
+	footer nav {
+		gap: 1rem;
+	}
+
+	.reveal {
+		opacity: 0;
+		transform: translate3d(0, 1.75rem, 0);
+		transition:
+			opacity 700ms ease,
+			transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: var(--reveal-delay, 0ms);
+		will-change: opacity, transform;
+	}
+
+	.reveal[data-reveal="right"] {
+		transform: translate3d(2rem, 0, 0);
+	}
+
+	.reveal[data-reveal="left"] {
+		transform: translate3d(-2rem, 0, 0);
+	}
+
+	.reveal.is-visible {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reveal,
+		.benefit-grid article,
+		.button,
+		.service-cta,
+		.testimonial-control {
+			animation: none !important;
+			transition: none !important;
+			transform: none !important;
+		}
+
+		.reveal {
+			opacity: 1;
+		}
+	}
+
+	@media (max-width: 860px) {
+		.hero,
+		.benefits {
+			grid-template-columns: 1fr;
+		}
+
+		.hero {
+			padding-top: 2.25rem;
+		}
+
+		.report-visual {
+			min-height: 350px;
+		}
+
+		.people-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.service-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.testimonial-track {
+			grid-auto-columns: calc((100% - 1rem) / 2);
+		}
+
+		.logo-row {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.testimonials {
+			width: min(100% - 1.8rem, 1240px);
+			padding: 1.5rem;
+		}
+
+		.contact-band {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 1.4rem;
+			padding: 1.75rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.hero,
+		.trusted,
+		.benefits,
+		.section,
+		.contact-band,
+		footer {
+			width: min(100% - 1.8rem, 1160px);
+		}
+
+		h1 {
+			font-size: var(--text-display-mobile);
+		}
+
+		.hero-actions,
+		.hero-actions > a,
+		.button {
+			width: 100%;
+		}
+
+		.report-visual {
+			min-height: 280px;
+		}
+
+		.service-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.testimonial-header {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.testimonial-track {
+			grid-auto-columns: 100%;
+		}
+
+		.people-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.logo-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.testimonials {
+			width: min(100% - 1.8rem, 1160px);
+			padding: 1rem;
+			border-radius: 0;
+		}
+
+		.contact-band {
+			gap: 1.25rem;
+			padding: 1.35rem;
+			border-radius: 0;
+		}
+
+		.contact-band h2 {
+			font-size: clamp(1.8rem, 10vw, 2.35rem);
+			line-height: 1.04;
+		}
+
+		.contact-band .button {
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			padding-inline: 1rem;
+			text-align: center;
+			white-space: normal;
+		}
+
+		.report-card {
+			width: calc(100% - 2rem);
+		}
+
+		.news-list a {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+
+		footer {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.people-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script is:inline>
+	const revealGroups = [
+		{ selector: '.hero-content > .eyebrow, .hero-content > h1, .hero-copy, .hero-actions' },
+		{ selector: '.report-visual', type: 'right' },
+		{ selector: '.proof' },
+		{ selector: '.trusted .section-kicker, .logo-row span' },
+		{ selector: '#services .section-heading, .service-card' },
+		{ selector: '.benefits > div:first-child', type: 'left' },
+		{ selector: '.benefit-grid', type: 'right' },
+		{ selector: '.testimonial-header, .testimonial-viewport' },
+		{ selector: '.people .section-heading, .people-grid article' },
+		{ selector: '.contact-band' },
+		{ selector: '.news .section-heading, .news-list' },
+	];
+
+	const elements = revealGroups.flatMap(({ selector, type }) =>
+		Array.from(document.querySelectorAll(selector)).map((element, index) => {
+			element.classList.add('reveal');
+			element.style.setProperty('--reveal-delay', `${Math.min(index * 90, 360)}ms`);
+			if (type) element.dataset.reveal = type;
+			return element;
+		}),
+	);
+
+	if (!('IntersectionObserver' in window)) {
+		elements.forEach((element) => element.classList.add('is-visible'));
+	} else {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+					entry.target.classList.add('is-visible');
+					observer.unobserve(entry.target);
+				});
+			},
+			{ rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+		);
+
+		elements.forEach((element) => observer.observe(element));
+	}
+
+	const testimonialViewport = document.querySelector('[data-testimonial-carousel]');
+	const testimonialPrev = document.querySelector('[data-testimonial-prev]');
+	const testimonialNext = document.querySelector('[data-testimonial-next]');
+
+	if (testimonialViewport && testimonialPrev && testimonialNext) {
+		const realCount = Number(testimonialViewport.dataset.realCount);
+		const cloneCount = Number(testimonialViewport.dataset.cloneCount);
+		const slides = Array.from(testimonialViewport.querySelectorAll('.testimonial-slide'));
+		let currentIndex = cloneCount;
+		let resetTimer;
+
+		const slideLeft = (index) => slides[index]?.offsetLeft ?? 0;
+		const scrollToIndex = (index, behavior = 'smooth') => {
+			testimonialViewport.scrollTo({
+				left: slideLeft(index),
+				behavior,
+			});
+		};
+		const resetIfNeeded = () => {
+			if (currentIndex >= cloneCount + realCount) {
+				currentIndex = cloneCount;
+				scrollToIndex(currentIndex, 'auto');
+			}
+
+			if (currentIndex < cloneCount) {
+				currentIndex = cloneCount + realCount - 1;
+				scrollToIndex(currentIndex, 'auto');
+			}
+		};
+		const scrollTestimonials = (direction) => {
+			window.clearTimeout(resetTimer);
+			currentIndex += direction;
+			scrollToIndex(currentIndex);
+			resetTimer = window.setTimeout(resetIfNeeded, 420);
+		};
+		const syncToNearestSlide = () => {
+			const nearestIndex = slides.reduce((nearest, slide, index) => {
+				const nearestDistance = Math.abs(slideLeft(nearest) - testimonialViewport.scrollLeft);
+				const distance = Math.abs(slideLeft(index) - testimonialViewport.scrollLeft);
+				return distance < nearestDistance ? index : nearest;
+			}, currentIndex);
+
+			currentIndex = nearestIndex;
+			resetIfNeeded();
+		};
+
+		scrollToIndex(currentIndex, 'auto');
+		testimonialPrev.addEventListener('click', () => scrollTestimonials(-1));
+		testimonialNext.addEventListener('click', () => scrollTestimonials(1));
+		testimonialViewport.addEventListener('scrollend', syncToNearestSlide);
+		window.addEventListener('resize', () => scrollToIndex(currentIndex, 'auto'));
+	}
+</script>

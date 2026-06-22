@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sarah-curpen",
+    "name": "Sarah Curpen",
+    "photo": "../../images/team/Business_portrait_Sarah_square.jpg",
+    "title": "LCA Engineer",
+    "description": "A Civil and Environmental Engineer. Her expertise lies in leveraging advanced data analysis techniques to conduct hot spot analysis and market research."
+  },
+  {
+    "id": "silvia-vilcekova",
+    "name": "Silvia Vilcekova",
+    "photo": "../../images/team/Business_portrait_Silvia_square.jpg",
+    "title": "Co-founder and LCA team lead",
+    "description": "Silvia has contributed to the field of Life Cycle Assessment (LCA) for over two decades, establishing herself as a renowned expert. She also holds the position of Director at the Institute of Sustainable and Circular Construction at the Technical University of Kosice. Additionally, she serves as the chairman of the Technical Committee TK112 for Sustainable Construction."
+  }
+]

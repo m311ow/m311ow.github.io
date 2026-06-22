@@ -8,6 +8,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:artifacts": "node scripts/i18n-audit-artifacts.mjs",
+    "i18n:audit": "node scripts/i18n-audit-hardcoded.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

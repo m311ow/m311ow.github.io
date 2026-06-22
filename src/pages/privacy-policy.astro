@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import LegalDocument from '../components/LegalDocument.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Layout from '../layouts/Layout.astro';
+
+const locale = Astro.locals.locale;
+const documents = await getCollection('legal');
+const document =
+	documents.find((entry) => entry.id === `${locale}/privacy-policy`) ??
+	documents.find((entry) => entry.id === 'en/privacy-policy');
+
+if (!document) {
+	throw new Error('Missing legal document: privacy-policy');
+}
+
+const { Content } = await render(document);
+---
+
+<Layout
+	title={document.data.metaTitle}
+	description={document.data.metaDescription}
+>
+	<SiteHeader />
+
+	<LegalDocument
+		eyebrow={document.data.eyebrow}
+		title={document.data.title}
+		copy={document.data.description}
+	>
+		<Content />
+	</LegalDocument>
+
+	<SiteFooter />
+</Layout>

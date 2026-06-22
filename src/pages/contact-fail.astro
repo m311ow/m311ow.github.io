@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { t } from 'virtual:i18n';
+
+const locale = Astro.locals.locale;
+---
+
+<Layout title={t(locale, 'meta.contactFail.title')} description={t(locale, 'meta.contactFail.description')}>
+	<SiteHeader />
+	<main>
+		<PageHero
+			eyebrow={t(locale, 'contactFail.eyebrow')}
+			title={t(locale, 'contactFail.title')}
+			copy={t(locale, 'contactFail.copy')}
+		/>
+	</main>
+	<SiteFooter />
+</Layout>

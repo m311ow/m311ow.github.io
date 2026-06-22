@@ -1,0 +1,365 @@
+{
+	"brand": {
+		"name": "EPD Clarity"
+	},
+	"meta": {
+		"home": {
+			"title": "EPD Clarity | Tjänster för miljövarudeklarationer",
+			"description": "Experter på att utveckla, verifiera, registrera och publicera miljövarudeklarationer för byggprodukter."
+		},
+		"contact": {
+			"title": "Kontakt | EPD Clarity",
+			"description": "Kontakta EPD Clarity för att diskutera produktion, verifiering och publicering av miljövarudeklarationer."
+		},
+		"contactSuccess": {
+			"title": "Meddelande skickat | EPD Clarity",
+			"description": "Ditt meddelande har skickats till EPD Clarity."
+		},
+		"contactFail": {
+			"title": "Meddelande inte skickat | EPD Clarity",
+			"description": "Det uppstod ett problem när ditt meddelande skulle skickas till EPD Clarity."
+		},
+		"references": {
+			"title": "Referenser | EPD Clarity",
+			"description": "Utforska miljövarudeklarationer som EPD Clarity har producerat för tillverkare i Europa och på andra marknader."
+		},
+		"insights": {
+			"title": "EPD-guider | EPD Clarity",
+			"description": "Utbildande artiklar och praktisk vägledning om miljövarudeklarationer, EPD-krav och certifieringar för gröna byggnader."
+		},
+		"serviceEpd": {
+			"title": "EPD-produktion, verifiering och publicering | EPD Clarity",
+			"description": "EPD Clarity utvecklar miljövarudeklarationer, stödjer tredjepartsverifiering och hanterar publicering för tillverkare."
+		},
+		"serviceVerification": {
+			"title": "EPD-verifieringstjänster | EPD Clarity",
+			"description": "Oberoende tredjepartsverifiering av EPD:er för LCA-konsulter, tillverkare och organisationer som förbereder EPD:er för publicering."
+		}
+	},
+	"nav": {
+		"services": "Tjänster",
+		"epdProduction": "EPD-produktion",
+		"epdVerification": "EPD-verifiering",
+		"references": "Referenser",
+		"insights": "Guider",
+		"contact": "Kontakt",
+		"getInTouch": "Kontakta oss",
+		"privacyPolicy": "Integritetspolicy",
+		"termsOfService": "Användarvillkor"
+	},
+	"home": {
+		"hero": {
+			"eyebrow": "Tjänster för miljövarudeklarationer",
+			"title": "Experter på att utveckla och publicera EPD:er",
+			"copy": "Vi hjälper tillverkare att utveckla, verifiera och publicera miljövarudeklarationer, och vi stöder LCA-studior med oberoende EPD-verifiering.",
+			"primaryCta": "Diskutera ert EPD-projekt",
+			"secondaryCta": "Visa EPD-projekt"
+		},
+		"report": {
+			"ariaLabel": "Förhandsvisning av rapport för miljövarudeklaration",
+			"label": "Verifierad EPD",
+			"title": "Byggprodukt"
+		},
+		"proof": [
+			"Baserade i Europa, helt remote samarbete",
+			"Följer EN 15804:2012+A2:2019 och EN ISO 14025",
+			"Tredjepartsverifiering och publicering ingår",
+			"Erfarenhet av många olika byggprodukter"
+		],
+		"trusted": {
+			"kicker": "Betrodda av team över hela Europa"
+		},
+		"services": {
+			"kicker": "Tjänster",
+			"title": "Två fokuserade EPD-tjänster för olika projektteam",
+			"cta": "Utforska tjänsten",
+			"cards": {
+				"production": {
+					"kicker": "För tillverkare",
+					"title": "EPD-produktion, verifiering och publicering",
+					"text": "Helhetsstöd för miljövarudeklarationer för tillverkare, från datainsamling och modellering till verifiering och publicering.",
+					"items": [
+						"Insamling av produktdata",
+						"LCA-modell och EPD-utkast",
+						"Verifiering och publicering"
+					]
+				},
+				"verification": {
+					"kicker": "För LCA-studior",
+					"title": "EPD-verifiering",
+					"text": "Oberoende EPD-verifiering för LCA-studior som behöver en tillförlitlig och tekniskt noggrann granskningsprocess för sina kundprojekt.",
+					"items": [
+						"Oberoende teknisk granskning",
+						"Tydlig verifierarfeedback",
+						"Slutkontroll enligt standarder"
+					]
+				}
+			}
+		},
+		"benefits": {
+			"kicker": "Varför EPD:er är viktiga",
+			"title": "Gör EPD-krav till en försäljningsfördel",
+			"cards": {
+				"requirements": {
+					"title": "Möt krav i upphandlingar och gröna byggnader",
+					"text": "EPD:er hjälper era produkter att kvalificera sig för projekt där miljödokumentation krävs av föreskrivare, entreprenörer eller certifieringssystem som LEED och BREEAM."
+				},
+				"trust": {
+					"title": "Gör produktdata enklare att lita på",
+					"text": "En verifierad EPD ger kunder transparenta och standardiserade miljödata som kan användas i inköp, specifikationer och byggnadsbedömningar."
+				},
+				"market": {
+					"title": "Var redo för en föränderlig marknad",
+					"text": "När efterfrågan på miljödata på produktnivå växer hjälper publicerade EPD:er er att svara snabbare och undvika att förlora affärer till bättre dokumenterade konkurrenter."
+				}
+			}
+		},
+		"testimonials": {
+			"kicker": "Kundomdömen",
+			"title": "Er nöjdhet är vår framgång",
+			"controlsLabel": "Reglage för omdömeskarusell",
+			"prevLabel": "Föregående omdömen",
+			"nextLabel": "Nästa omdömen"
+		},
+		"team": {
+			"kicker": "Ledande experter",
+			"title": "Möt ert EPD-team",
+			"roles": {
+				"silvia": "Medgrundare och LCA-teamledare",
+				"samuel": "Medgrundare och försäljning",
+				"ludmila": "LCA-konsult",
+				"sarah": "LCA-konsult och försäljning"
+			}
+		},
+		"contactBand": {
+			"kicker": "Hur kan vi hjälpa er?",
+			"title": "Låt oss diskutera ert nästa EPD-projekt."
+		},
+		"insights": {
+			"title": "EPD-insikter och vägledning"
+		}
+	},
+	"contact": {
+		"hero": {
+			"eyebrow": "Kontakt",
+			"title": "Hur kan vi hjälpa er?",
+			"copy": "Berätta om er produkt, projektfas och era EPD-behov. Vi återkommer med nästa praktiska steg."
+		},
+		"form": {
+			"nameLabel": "Namn",
+			"namePlaceholder": "Ditt namn",
+			"emailLabel": "E-post",
+			"companyLabel": "Företag",
+			"companyPlaceholder": "Företagsnamn",
+			"productTypeLabel": "Produkttyp",
+			"productTypePlaceholder": "Typ av byggprodukt",
+			"interested": "Jag är intresserad av:",
+			"epdProduction": "EPD-produktion, verifiering och publicering",
+			"epdVerification": "EPD-verifiering",
+			"disclaimer": "Vi använder dina uppgifter endast för att svara på din förfrågan.",
+			"submit": "Skicka meddelande"
+		},
+		"direct": {
+			"eyebrow": "Direkt e-post",
+			"title": "Föredrar du att skriva direkt?",
+			"copy": "Du kan också kontakta oss via e-post. Skicka en kort beskrivning av produkten, projektfasen och om du behöver EPD-produktion eller EPD-verifiering."
+		}
+	},
+	"contactSuccess": {
+		"eyebrow": "Meddelande skickat",
+		"title": "Tack för att du kontaktade oss",
+		"copy": "Vi har tagit emot ditt meddelande och återkommer med nästa praktiska steg."
+	},
+	"contactFail": {
+		"eyebrow": "Meddelande inte skickat",
+		"title": "Något gick fel",
+		"copy": "Försök skicka formuläret igen eller kontakta oss direkt på info@epdclarity.com."
+	},
+	"references": {
+		"hero": {
+			"eyebrow": "Referenser",
+			"title": "EPD:er vi har producerat",
+			"copy": "Ett urval av miljövarudeklarationer som utvecklats, verifierats och publicerats för tillverkare inom flera kategorier av byggprodukter."
+		},
+		"stats": {
+			"published": "Publicerade EPD-referenser",
+			"companies": "Representerade företag",
+			"countries": "Länder som omfattas",
+			"latestYear": "Senaste registreringsär"
+		},
+		"list": {
+			"ariaLabel": "Lista över EPD-referenser",
+			"eyebrow": "Projektlista",
+			"title": "Registrerade EPD-projekt",
+			"copy": "Sorterade efter senaste registreringsär."
+		},
+		"card": {
+			"company": "Företag",
+			"productType": "Produkttyp",
+			"database": "Databas",
+			"viewProject": "Visa projekt",
+			"notLinked": "Inte offentligt länkat"
+		}
+	},
+	"insights": {
+		"hero": {
+			"title": "EPD-insikter och vägledning",
+			"copy": "Praktiska artiklar för tillverkare, LCA-team och produktspecialister som arbetar med miljövarudeklarationer och krav för gröna byggnader."
+		}
+	},
+	"serviceEpd": {
+		"hero": {
+			"eyebrow": "EPD-tjänst",
+			"title": "Miljövarudeklarationer, verifierade och publicerade",
+			"copy": "Tredjepartsverifierade miljödata för tillverkare som behöver trovärdig och standardanpassad dokumentation för upphandlingar, kunder och krav för gröna byggnader."
+		},
+		"intro": {
+			"eyebrow": "Tredjepartsverifierade miljödata",
+			"title": "Hur skiljer sig en EPD från en LCA?",
+			"copy": "En miljövarudeklaration (EPD) är ett standardiserat dokument som visar resultaten från en LCA-studie av en produkt, men med ytterligare krav på tredjepartsverifiering. En LCA är en standardiserad och transparent metod för att bedöma och rapportera miljöpöverkan kopplad till produktionen av en produkt. Den omfattar relevanta obligatoriska och/eller valfria livscykelsteg, från råvaruutvinning till avfallshantering."
+		},
+		"report": {
+			"ariaLabel": "Förhandsvisning av EPD-rapport",
+			"label": "Verifierad EPD",
+			"title": "Byggprodukt"
+		},
+		"highlightsKicker": "Vad ni för",
+		"highlightsTitle": "EPD-stöd från datainsamling till publicering",
+		"highlights": [
+			{
+				"title": "Följ internationella standarder",
+				"text": "EPD Clarity utvecklar EPD:er som följer de internationella standarderna EN 15804:2012+A2:2019 och EN ISO 14025."
+			},
+			{
+				"title": "Tredjepartsverifiering och publicering",
+				"text": "Vi ger stöd genom verifiering och EPD-publicering. Vi ordnar relevant tredjepartsverifierare utifrån expertis och projektets krav."
+			},
+			{
+				"title": "Möt krav för gröna byggnader",
+				"text": "Typ III-EPD:er uppfyller kraven i certifieringssystem för gröna byggnader som LEED v4, BREEAM International NC 2016, BREEAM v6 och andra."
+			}
+		],
+		"processKicker": "Helt remote process",
+		"processTitle": "Ett tydligt EPD-flöde i fem steg",
+		"process": [
+			{
+				"title": "LCA-datainsamling",
+				"text": "Ni identifierar och kvantifierar indata, såsom råvaror, energi och vatten, samt utdata kopplade till varje steg i produktens livscykel. Med vär egen mall blir datainsamlingen enkel och intuitiv."
+			},
+			{
+				"title": "LCA-modellering",
+				"text": "När datainsamlingen är klar genomför vi LCA-modellering. Det innebär tillämpning av metoder för miljöpöverkansbedömning baserade på ISO 14040 och ISO 14044."
+			},
+			{
+				"title": "LCA-tolkning",
+				"text": "Tolkningen innebär att identifiera hotspots, jämföra alternativa scenarier och utforska möjligheter till förbättring."
+			},
+			{
+				"title": "Tredjepartsverifiering",
+				"text": "Under verifieringen ger vi stöd och assistans. Vi ordnar relevant tredjepartsverifierare utifrån expertis och projektets krav."
+			},
+			{
+				"title": "EPD-publicering",
+				"text": "Vi tar hand om EPD-registrering och publicering. Vi följer kunden till projektets slut och tills EPD:n är registrerad."
+			}
+		],
+		"benefitsKicker": "Fördelar",
+		"benefitsTitle": "Använd EPD:er som praktisk afförsdokumentation",
+		"benefits": [
+			{
+				"title": "Marknadstillträde och efterlevnad",
+				"text": "EPD:er kan hjälpa företag att uppfylla regulatoriska krav och visa efterlevnad av relevanta miljöstandarder, vilket underlättar marknadstillträde och minskar regulatoriska risker."
+			},
+			{
+				"title": "Kommunikation med intressenter och rapportering",
+				"text": "EPD-resultat kan integreras i hållbarhetsrapporter och annan kommunikation med intressenter, inklusive investerare, kunder, anställda och myndigheter."
+			},
+			{
+				"title": "Minska er miljöpöverkan",
+				"text": "Använd EPD-resultat för att öka medvetenheten om miljökonsekvenserna av olika produkter eller inköpsbeslut och hjälpa kunder att gära informerade val."
+			}
+		],
+		"faqKicker": "FAQ",
+		"faqTitle": "Vanliga frågor om EPD-projekt",
+		"faqs": [
+			{
+				"question": "Hur genomförs datainsamlingen?",
+				"answer": "Datainsamlingen gärs av er via vär egen mall, som är utformad för att vara enkel och användarvänlig."
+			},
+			{
+				"question": "Hur skyddas känsliga data?",
+				"answer": "Vi förstär den känsliga och konfidentiella naturen hos produktionsdata och är redo att underteckna sekretessavtal som tillhandahålls av vära kunder."
+			},
+			{
+				"question": "Vilken leveranstid kan förväntas?",
+				"answer": "Varje EPD-projekt är unikt och har olika tidslinjer. Vanligtvis ser vi dock ett spann på 8-12 veckor från EPD-utveckling till tredjepartsverifiering och registrering."
+			},
+			{
+				"question": "Behöver jag hitta en verifierare och hantera registrering?",
+				"answer": "Vära konsulter guidar er till rätt verifierare utifrån projektets specifikationer och stödjer er genom registreringen."
+			},
+			{
+				"question": "Vad betyder EPD-verifiering?",
+				"answer": "En EPD är giltig först när den har granskats och verifierats oberoende av en godkänd tredje part. Verifieringen säkerställer att LCA:n har genomförts korrekt, att data är konsekventa och spärbara, att metodiken följer relevanta standarder och PCR:er och att resultaten är lämpliga för publicering."
+			},
+			{
+				"question": "Vem är EPD-verifieringstjänster för?",
+				"answer": "Vära verifieringstjänster är tillgängliga för LCA-konsulter, tillverkare som har slutfört en LCA och organisationer som förbereder EPD:er för International EPD System eller EPD Norge."
+			}
+		],
+		"cta": {
+			"eyebrow": "Spara tid och arbete",
+			"title": "Behöver ni en EPD för er produkt?"
+		}
+	},
+	"serviceVerification": {
+		"hero": {
+			"eyebrow": "EPD-verifieringstjänster",
+			"title": "Oberoende verifiering för betrodd EPD-publicering",
+			"copy": "En noggrann, tydlig och effektiv verifieringsprocess för LCA-studior och tillverkare som förbereder miljövarudeklarationer för publicering."
+		},
+		"scope": {
+			"kicker": "Verifieringens omfattning",
+			"title": "Vad verifieringen omfattar",
+			"copy1": "På EPD Clarity utvecklar vi inte bara EPD:er. Vi erbjuder även oberoende tredjepartsverifiering av miljövarudeklarationer inom International EPD System och EPD Norge (EPD-Global).",
+			"copy2": "Verifieringen utförs av godkänd verifierare Prof. Ing. Vilcekova, helt i enlighet med kraven i ISO 14025, EN 15804 och de specifika reglerna från programoperatären.",
+			"items": [
+				"Granskning av LCA-modell, antaganden och datakällor",
+				"Bedömning av efterlevnad av ISO 14040/44, EN 15804 och tillämpliga PCR:er",
+				"Detaljerad granskning av bakgrundsdata och modelleringsval",
+				"Verifiering av beräkningar och resultat",
+				"Granskning av EPD-dokumentets fullständighet och korrekthet",
+				"Konstruktiv feedback för smidigt och effektivt godkännande",
+				"Slutligt verifieringsutlåtande som möjliggör officiell publicering"
+			]
+		},
+		"audience": {
+			"eyebrow": "Vem är tjänsten för",
+			"title": "Verifiering för tillverkare och LCA-team",
+			"items": [
+				"LCA-konsulter som söker en godkänd verifierare för sina kunder",
+				"Tillverkare som har slutfört en LCA och behöver verifiering för publicering",
+				"Organisationer som förbereder EPD:er för International EPD System eller EPD Norge",
+				"Team som behöver tydlig verifierarfeedback före slutlig inlämning till programoperatären"
+			]
+		},
+		"clarity": {
+			"kicker": "Tydlighet i verifieringen",
+			"title": "Vad verifiering betyder",
+			"cards": {
+				"meaning": {
+					"title": "Vad betyder EPD-verifiering?",
+					"text": "En EPD är giltig först när den har granskats och verifierats oberoende av en godkänd tredje part. Verifieringen säkerställer att LCA:n har genomförts korrekt, att data är konsekventa och spärbara, att metodiken följer relevanta standarder och PCR:er och att resultaten är lämpliga för publicering."
+				},
+				"support": {
+					"title": "Hur vi stödjer processen",
+					"text": "Vär roll som verifierare är inte bara att kontrollera dokument, utan att säkerställa robustheten och integriteten i hela flödet från data till deklaration. Vi arbetar nära LCA-praktiker och tillverkare för att gära processen noggrann, tydlig och effektiv."
+				}
+			}
+		},
+		"cta": {
+			"eyebrow": "Behöver ni en godkänd verifierare?",
+			"title": "Låt oss granska ert EPD-projekt."
+		}
+	}
+}

@@ -1,0 +1,365 @@
+{
+	"brand": {
+		"name": "EPD Clarity"
+	},
+	"meta": {
+		"home": {
+			"title": "EPD Clarity | Servicios de declaraciones ambientales de producto",
+			"description": "Expertos en desarrollar, verificar, registrar y publicar declaraciones ambientales de producto para productos de construcción."
+		},
+		"contact": {
+			"title": "Contacto | EPD Clarity",
+			"description": "Contacte con EPD Clarity para hablar sobre producción, verificación y publicación de declaraciones ambientales de producto."
+		},
+		"contactSuccess": {
+			"title": "Mensaje enviado | EPD Clarity",
+			"description": "Su mensaje fue enviado a EPD Clarity."
+		},
+		"contactFail": {
+			"title": "Mensaje no enviado | EPD Clarity",
+			"description": "Hubo un problema al enviar su mensaje a EPD Clarity."
+		},
+		"references": {
+			"title": "Referencias | EPD Clarity",
+			"description": "Explore declaraciones ambientales de producto producidas por EPD Clarity para fabricantes de Europa y otros mercados."
+		},
+		"insights": {
+			"title": "Guías EPD | EPD Clarity",
+			"description": "Artículos educativos y orientación práctica sobre declaraciones ambientales de producto, requisitos EPD y certificaciones de edificios sostenibles."
+		},
+		"serviceEpd": {
+			"title": "Producción, verificación y publicación de EPD | EPD Clarity",
+			"description": "EPD Clarity desarrolla declaraciones ambientales de producto, apoya la verificación por tercera parte y gestiona la publicación para fabricantes."
+		},
+		"serviceVerification": {
+			"title": "Servicios de verificación EPD | EPD Clarity",
+			"description": "Verificación EPD independiente por tercera parte para consultores LCA, fabricantes y organizaciones que preparan EPD para publicación."
+		}
+	},
+	"nav": {
+		"services": "Servicios",
+		"epdProduction": "Producción de EPD",
+		"epdVerification": "Verificación de EPD",
+		"references": "Referencias",
+		"insights": "Guías",
+		"contact": "Contacto",
+		"getInTouch": "Contactar",
+		"privacyPolicy": "Política de privacidad",
+		"termsOfService": "Términos de uso"
+	},
+	"home": {
+		"hero": {
+			"eyebrow": "Servicios de declaraciones ambientales de producto",
+			"title": "Expertos en desarrollar y publicar EPD",
+			"copy": "Ayudamos a fabricantes a desarrollar, verificar y publicar declaraciones ambientales de producto, y apoyamos a estudios LCA con verificación EPD independiente.",
+			"primaryCta": "Comentar su proyecto EPD",
+			"secondaryCta": "Ver proyectos EPD"
+		},
+		"report": {
+			"ariaLabel": "Vista previa de un informe de declaración ambiental de producto",
+			"label": "EPD verificada",
+			"title": "Producto de construcción"
+		},
+		"proof": [
+			"Con sede en Europa, trabajo completamente remoto",
+			"Conforme con EN 15804:2012+A2:2019 y EN ISO 14025",
+			"Verificación por tercera parte y publicación incluidas",
+			"Experiencia con una amplia gama de productos de construcción"
+		],
+		"trusted": {
+			"kicker": "Equipos de toda Europa confían en nosotros"
+		},
+		"services": {
+			"kicker": "Servicios",
+			"title": "Dos servicios EPD enfocados para distintos equipos de proyecto",
+			"cta": "Explorar servicio",
+			"cards": {
+				"production": {
+					"kicker": "Para fabricantes",
+					"title": "Producción, verificación y publicación de EPD",
+					"text": "Soporte integral para declaraciones ambientales de producto, desde la recopilación de datos y el modelado hasta la verificación y publicación.",
+					"items": [
+						"Recopilación de datos del producto",
+						"Modelo LCA y redacción de EPD",
+						"Verificación y publicación"
+					]
+				},
+				"verification": {
+					"kicker": "Para estudios LCA",
+					"title": "Verificación de EPD",
+					"text": "Verificación EPD independiente para estudios LCA que necesitan un proceso de revisión fiable y técnicamente riguroso para los proyectos de sus clientes.",
+					"items": [
+						"Revisión técnica independiente",
+						"Comentarios claros del verificador",
+						"Control final alineado con normas"
+					]
+				}
+			}
+		},
+		"benefits": {
+			"kicker": "Por qué importan las EPD",
+			"title": "Convierta los requisitos EPD en una ventaja comercial",
+			"cards": {
+				"requirements": {
+					"title": "Cumpla requisitos de licitaciones y edificios sostenibles",
+					"text": "Las EPD ayudan a que sus productos puedan optar a proyectos donde especificadores, contratistas o certificaciones como LEED y BREEAM exigen documentación ambiental."
+				},
+				"trust": {
+					"title": "Haga que los datos del producto sean más confiables",
+					"text": "Una EPD verificada ofrece a los clientes datos ambientales transparentes y estandarizados para compras, especificaciones y evaluaciones de edificios."
+				},
+				"market": {
+					"title": "Prepárese para un mercado cambiante",
+					"text": "A medida que aumenta la demanda de datos ambientales a nivel de producto, las EPD publicadas le ayudan a responder más rápido y a no perder oportunidades frente a competidores mejor documentados."
+				}
+			}
+		},
+		"testimonials": {
+			"kicker": "Testimonios de clientes",
+			"title": "Su satisfacción es nuestro éxito",
+			"controlsLabel": "Controles del carrusel de testimonios",
+			"prevLabel": "Testimonios anteriores",
+			"nextLabel": "Testimonios siguientes"
+		},
+		"team": {
+			"kicker": "Expertos líderes",
+			"title": "Conozca a su equipo EPD",
+			"roles": {
+				"silvia": "Cofundadora y líder del equipo LCA",
+				"samuel": "Cofundador y ventas",
+				"ludmila": "Consultora LCA",
+				"sarah": "Consultora LCA y ventas"
+			}
+		},
+		"contactBand": {
+			"kicker": "¿Cómo podemos ayudarle?",
+			"title": "Hablemos de su próximo proyecto EPD."
+		},
+		"insights": {
+			"title": "Guías e información sobre EPD"
+		}
+	},
+	"contact": {
+		"hero": {
+			"eyebrow": "Contacto",
+			"title": "¿Cómo podemos ayudarle?",
+			"copy": "Cuéntenos sobre su producto, la fase del proyecto y sus necesidades EPD. Le responderemos con los próximos pasos prácticos."
+		},
+		"form": {
+			"nameLabel": "Nombre",
+			"namePlaceholder": "Su nombre",
+			"emailLabel": "Correo electrónico",
+			"companyLabel": "Empresa",
+			"companyPlaceholder": "Nombre de la empresa",
+			"productTypeLabel": "Tipo de producto",
+			"productTypePlaceholder": "Tipo de producto de construcción",
+			"interested": "Estoy interesado en:",
+			"epdProduction": "Producción, verificación y publicación de EPD",
+			"epdVerification": "Verificación de EPD",
+			"disclaimer": "Usaremos sus datos solo para responder a su solicitud.",
+			"submit": "Enviar mensaje"
+		},
+		"direct": {
+			"eyebrow": "Correo directo",
+			"title": "¿Prefiere escribir directamente?",
+			"copy": "También puede contactarnos por correo electrónico. Comparta una breve descripción de su producto, la fase del proyecto y si necesita producción EPD o verificación EPD."
+		}
+	},
+	"contactSuccess": {
+		"eyebrow": "Mensaje enviado",
+		"title": "Gracias por contactarnos",
+		"copy": "Hemos recibido su mensaje y le responderemos con los próximos pasos prácticos."
+	},
+	"contactFail": {
+		"eyebrow": "Mensaje no enviado",
+		"title": "Algo salió mal",
+		"copy": "Intente enviar el formulario de nuevo o contáctenos directamente en info@epdclarity.com."
+	},
+	"references": {
+		"hero": {
+			"eyebrow": "Referencias",
+			"title": "EPD que hemos producido",
+			"copy": "Una selección de declaraciones ambientales de producto desarrolladas, verificadas y publicadas para fabricantes en múltiples categorías de productos de construcción."
+		},
+		"stats": {
+			"published": "Referencias EPD publicadas",
+			"companies": "Empresas representadas",
+			"countries": "Países cubiertos",
+			"latestYear": "Último año de registro"
+		},
+		"list": {
+			"ariaLabel": "Lista de referencias EPD",
+			"eyebrow": "Lista de proyectos",
+			"title": "Proyectos EPD registrados",
+			"copy": "Ordenados por el año de registro más reciente."
+		},
+		"card": {
+			"company": "Empresa",
+			"productType": "Tipo de producto",
+			"database": "Base de datos",
+			"viewProject": "Ver proyecto",
+			"notLinked": "No enlazado públicamente"
+		}
+	},
+	"insights": {
+		"hero": {
+			"title": "Guías e información sobre EPD",
+			"copy": "Artículos prácticos para fabricantes, equipos LCA y especialistas de producto que trabajan con declaraciones ambientales de producto y requisitos de edificios sostenibles."
+		}
+	},
+	"serviceEpd": {
+		"hero": {
+			"eyebrow": "Servicio EPD",
+			"title": "Declaraciones ambientales de producto, verificadas y publicadas",
+			"copy": "Datos ambientales verificados por tercera parte para fabricantes que necesitan documentación creíble y alineada con normas para licitaciones, clientes y requisitos de edificios sostenibles."
+		},
+		"intro": {
+			"eyebrow": "Datos ambientales verificados por tercera parte",
+			"title": "¿En qué se diferencia una EPD de un LCA?",
+			"copy": "Una declaración ambiental de producto (EPD) es un documento estandarizado que muestra los resultados del estudio LCA de un producto, pero con requisitos adicionales de verificación por tercera parte. Un LCA es un método estandarizado y transparente para evaluar y comunicar los impactos ambientales asociados con la producción de un producto. Incluye las etapas obligatorias y/u opcionales relevantes del ciclo de vida, desde la extracción de materias primas hasta la eliminación."
+		},
+		"report": {
+			"ariaLabel": "Vista previa del informe EPD",
+			"label": "EPD verificada",
+			"title": "Producto de construcción"
+		},
+		"highlightsKicker": "Qué obtiene",
+		"highlightsTitle": "Soporte EPD desde la recopilación de datos hasta la publicación",
+		"highlights": [
+			{
+				"title": "Cumplimiento de normas internacionales",
+				"text": "EPD Clarity desarrolla EPD que cumplen las normas internacionales EN 15804:2012+A2:2019 y EN ISO 14025."
+			},
+			{
+				"title": "Verificación por tercera parte y publicación",
+				"text": "Ofrecemos soporte durante la verificación y publicación de la EPD. Procuraremos el verificador de tercera parte adecuado según su experiencia y los requisitos del proyecto."
+			},
+			{
+				"title": "Cumplir requisitos de edificios sostenibles",
+				"text": "Las EPD de tipo III cumplen los requisitos de sistemas de certificación de edificios sostenibles como LEED v4, BREEAM International NC 2016, BREEAM v6 y otros."
+			}
+		],
+		"processKicker": "Proceso completamente remoto",
+		"processTitle": "Un flujo EPD claro en cinco pasos",
+		"process": [
+			{
+				"title": "Recopilación de datos LCA",
+				"text": "Identificará y cuantificará entradas, como materias primas, energía y agua, y salidas asociadas a cada etapa del ciclo de vida del producto. Con nuestra plantilla propia, la recopilación de datos es sencilla e intuitiva."
+			},
+			{
+				"title": "Modelado LCA",
+				"text": "Una vez completada la recopilación de datos, realizamos el modelado LCA. Incluye la aplicación de métodos de evaluación de impacto basados en las normas internacionales ISO 14040 e ISO 14044."
+			},
+			{
+				"title": "Interpretación LCA",
+				"text": "La interpretación consiste en identificar puntos críticos, comparar escenarios alternativos y explorar oportunidades de mejora."
+			},
+			{
+				"title": "Verificación por tercera parte",
+				"text": "Durante la verificación ofrecemos soporte y asistencia. Procuramos el verificador de tercera parte adecuado según su experiencia y los requisitos del proyecto."
+			},
+			{
+				"title": "Publicación de EPD",
+				"text": "Nos encargamos del registro y la publicación de la EPD. Acompañamos al cliente hasta el final del proyecto y hasta que la EPD queda registrada."
+			}
+		],
+		"benefitsKicker": "Beneficios",
+		"benefitsTitle": "Use las EPD como documentación empresarial práctica",
+		"benefits": [
+			{
+				"title": "Acceso al mercado y cumplimiento",
+				"text": "Las EPD pueden ayudar a las empresas a cumplir requisitos regulatorios y demostrar conformidad con normas ambientales relevantes, facilitando el acceso al mercado y reduciendo riesgos regulatorios."
+			},
+			{
+				"title": "Comunicación con stakeholders e informes",
+				"text": "Los resultados de la EPD pueden incorporarse a informes de sostenibilidad y otras comunicaciones con stakeholders, incluidos inversores, clientes, empleados y reguladores."
+			},
+			{
+				"title": "Reducir el impacto ambiental",
+				"text": "Use los resultados de la EPD para aumentar la conciencia sobre las implicaciones ambientales de distintos productos o decisiones de compra y ayudar a los consumidores a tomar decisiones informadas."
+			}
+		],
+		"faqKicker": "FAQ",
+		"faqTitle": "Preguntas frecuentes sobre proyectos EPD",
+		"faqs": [
+			{
+				"question": "¿Cómo se recopilan los datos?",
+				"answer": "La recopilación de datos la realiza usted mediante nuestra plantilla propia, diseñada para ser sencilla y fácil de usar."
+			},
+			{
+				"question": "¿Cómo se protegen los datos sensibles?",
+				"answer": "Entendemos la naturaleza sensible y confidencial de los datos de producción y estamos preparados para firmar acuerdos de confidencialidad proporcionados por nuestros clientes."
+			},
+			{
+				"question": "¿Cuál es el plazo esperado de entrega?",
+				"answer": "Cada proyecto EPD es único y tiene plazos diferentes. Sin embargo, normalmente observamos un rango de 8 a 12 semanas desde el desarrollo de la EPD hasta la verificación por tercera parte y el registro."
+			},
+			{
+				"question": "¿Debo encontrar un verificador y gestionar el registro?",
+				"answer": "Nuestros consultores le guiarán para encontrar el verificador adecuado según las especificaciones del proyecto y le apoyarán durante el registro."
+			},
+			{
+				"question": "¿Qué significa la verificación EPD?",
+				"answer": "Una EPD solo es válida cuando ha sido revisada y verificada de forma independiente por una tercera parte aprobada. La verificación asegura que el LCA se haya realizado correctamente, que los datos sean coherentes y trazables, que la metodología siga las normas y PCR relevantes y que los resultados sean aptos para publicación."
+			},
+			{
+				"question": "¿Para quién son los servicios de verificación EPD?",
+				"answer": "Nuestros servicios de verificación están disponibles para consultores LCA, fabricantes que han completado un LCA y organizaciones que preparan EPD para International EPD System o EPD Norge."
+			}
+		],
+		"cta": {
+			"eyebrow": "Ahorre tiempo y esfuerzo",
+			"title": "¿Necesita una EPD para su producto?"
+		}
+	},
+	"serviceVerification": {
+		"hero": {
+			"eyebrow": "Servicios de verificación EPD",
+			"title": "Verificación independiente para publicar EPD con confianza",
+			"copy": "Un proceso de verificación riguroso, claro y eficiente para estudios LCA y fabricantes que preparan declaraciones ambientales de producto para publicación."
+		},
+		"scope": {
+			"kicker": "Alcance de la verificación",
+			"title": "Qué incluye la verificación",
+			"copy1": "En EPD Clarity no solo desarrollamos EPD. También ofrecemos verificación independiente por tercera parte para declaraciones ambientales de producto bajo International EPD System y EPD Norge (EPD-Global).",
+			"copy2": "La verificación la realiza la verificadora aprobada Prof. Ing. Vilcekova, en pleno cumplimiento de los requisitos de ISO 14025, EN 15804 y las reglas específicas del operador de programa.",
+			"items": [
+				"Revisión del modelo LCA, supuestos y fuentes de datos",
+				"Evaluación del cumplimiento con ISO 14040/44, EN 15804 y PCR aplicables",
+				"Revisión detallada de la selección de datos de fondo y decisiones de modelado",
+				"Verificación de cálculos y resultados",
+				"Revisión del documento EPD para comprobar completitud y precisión",
+				"Comentarios constructivos para una aprobación fluida y eficiente",
+				"Declaración final de verificación que permite la publicación oficial"
+			]
+		},
+		"audience": {
+			"eyebrow": "Para quién es este servicio",
+			"title": "Verificación para fabricantes y equipos LCA",
+			"items": [
+				"Consultores LCA que buscan un verificador aprobado para sus clientes",
+				"Fabricantes que han completado un LCA y requieren verificación para publicar",
+				"Organizaciones que preparan EPD para International EPD System o EPD Norge",
+				"Equipos que necesitan comentarios claros antes del envío final al operador de programa"
+			]
+		},
+		"clarity": {
+			"kicker": "Claridad en la verificación",
+			"title": "Qué significa la verificación",
+			"cards": {
+				"meaning": {
+					"title": "¿Qué significa la verificación EPD?",
+					"text": "Una EPD solo es válida cuando ha sido revisada y verificada de forma independiente por una tercera parte aprobada. La verificación asegura que el LCA se haya realizado correctamente, que los datos sean coherentes y trazables, que la metodología siga las normas y PCR relevantes y que los resultados sean aptos para publicación."
+				},
+				"support": {
+					"title": "Cómo apoyamos el proceso",
+					"text": "Nuestro papel como verificadores no es solo revisar documentos, sino asegurar la solidez e integridad de todo el flujo desde los datos hasta la declaración. Trabajamos estrechamente con profesionales LCA y fabricantes para que el proceso sea riguroso, claro y eficiente."
+				}
+			}
+		},
+		"cta": {
+			"eyebrow": "¿Necesita un verificador aprobado?",
+			"title": "Permítanos revisar su proyecto EPD."
+		}
+	}
+}

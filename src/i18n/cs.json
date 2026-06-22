@@ -1,0 +1,365 @@
+{
+	"brand": {
+		"name": "EPD Clarity"
+	},
+	"meta": {
+		"home": {
+			"title": "EPD Clarity | Služby environmentálních prohlášení o produktech",
+			"description": "Odborníci na tvorbu, ověřování, registraci a publikování environmentálních prohlášení o produktech pro stavební výrobky."
+		},
+		"contact": {
+			"title": "Kontakt | EPD Clarity",
+			"description": "Kontaktujte EPD Clarity a proberte tvorbu, ověření a publikování environmentálního prohlášení o produktu."
+		},
+		"contactSuccess": {
+			"title": "Zpráva odeslána | EPD Clarity",
+			"description": "Vaše zpráva byla odeslána EPD Clarity."
+		},
+		"contactFail": {
+			"title": "Zpráva nebyla odeslána | EPD Clarity",
+			"description": "Při odesílání zprávy do EPD Clarity nastal problém."
+		},
+		"references": {
+			"title": "Reference | EPD Clarity",
+			"description": "Prohlédněte si environmentální prohlášení o produktech vytvořená EPD Clarity pro výrobce v Evropě i mimo ni."
+		},
+		"insights": {
+			"title": "EPD články | EPD Clarity",
+			"description": "Vzdělávací články a praktická doporučení o environmentálních prohlášeních o produktech, požadavcích EPD a certifikacích zelených budov."
+		},
+		"serviceEpd": {
+			"title": "Tvorba, ověření a publikování EPD | EPD Clarity",
+			"description": "EPD Clarity vypracovává environmentální prohlášení o produktech, podporuje ověření třetí stranou a zajišťuje publikování pro výrobce."
+		},
+		"serviceVerification": {
+			"title": "Služby ověření EPD | EPD Clarity",
+			"description": "Nezávislé ověření EPD třetí stranou pro LCA konzultanty, výrobce a organizace připravující EPD k publikování."
+		}
+	},
+	"nav": {
+		"services": "Služby",
+		"epdProduction": "Tvorba EPD",
+		"epdVerification": "Ověření EPD",
+		"references": "Reference",
+		"insights": "Články",
+		"contact": "Kontakt",
+		"getInTouch": "Kontaktujte nás",
+		"privacyPolicy": "Zásady ochrany osobních údajů",
+		"termsOfService": "Podmínky používání"
+	},
+	"home": {
+		"hero": {
+			"eyebrow": "Služby environmentálních prohlášení o produktech",
+			"title": "Specialisté na tvorbu a publikování EPD",
+			"copy": "Pomáháme výrobcům vypracovat, ověřit a publikovat environmentální prohlášení o produktech a LCA studiiím poskytujeme nezávislé ověření EPD.",
+			"primaryCta": "Probrat EPD projekt",
+			"secondaryCta": "Zobrazit EPD projekty"
+		},
+		"report": {
+			"ariaLabel": "Náhled zprávy environmentálního prohlášení o produktu",
+			"label": "Ověřené EPD",
+			"title": "Stavební výrobek"
+		},
+		"proof": [
+			"Sídlo v Evropě, plně remote spolupráce",
+			"Soulad s EN 15804:2012+A2:2019 a EN ISO 14025",
+			"Včetně ověření třetí stranou a publikování",
+			"Zkušenosti se širokým spektrem stavebních výrobků"
+		],
+		"trusted": {
+			"kicker": "Důvěřují nám týmy po celé Evropě"
+		},
+		"services": {
+			"kicker": "Služby",
+			"title": "Dvě specializované EPD služby pro různé projektové týmy",
+			"cta": "Prozkoumat službu",
+			"cards": {
+				"production": {
+					"kicker": "Pro výrobce",
+					"title": "Tvorba, ověření a publikování EPD",
+					"text": "Kompletní podpora environmentálního prohlášení o produktu pro výrobce, od sběru dat a modelování až po ověření a publikování.",
+					"items": [
+						"Sběr produktových dat",
+						"LCA model a návrh EPD",
+						"Ověření a publikování"
+					]
+				},
+				"verification": {
+					"kicker": "Pro LCA studia",
+					"title": "Ověření EPD",
+					"text": "Nezávislé ověření EPD pro LCA studia, která potřebují spolehlivý a technicky důsledný kontrolní proces pro projekty svých klientů.",
+					"items": [
+						"Nezávislá technická kontrola",
+						"Jasná zpětná vazba ověřovatele",
+						"Finální kontrola podle norem"
+					]
+				}
+			}
+		},
+		"benefits": {
+			"kicker": "Proč jsou EPD důležitá",
+			"title": "Proměňte požadavky na EPD v obchodní výhodu",
+			"cards": {
+				"requirements": {
+					"title": "Splňte požadavky tendrů a zelených budov",
+					"text": "EPD pomáhají vašim produktům kvalifikovat se do projektů, kde environmentální dokumentaci vyžadují specifikátoři, dodavatelé nebo certifikační systémy jako LEED a BREEAM."
+				},
+				"trust": {
+					"title": "Usnadněte důvěru v produktová data",
+					"text": "Ověřené EPD poskytuje zákazníkům transparentní a standardizovaná environmentální data použitelná při nákupu, specifikaci a hodnocení budov."
+				},
+				"market": {
+					"title": "Buďte připraveni na měnící se trh",
+					"text": "S rostoucí poptávkou po environmentálních datech na úrovni produktů vám publikovaná EPD pomáhají reagovat rychleji a neztrácet příležitosti ve prospěch lépe zdokumentovaných konkurentů."
+				}
+			}
+		},
+		"testimonials": {
+			"kicker": "Reference klientů",
+			"title": "Vaše spokojenost je náš úspěch",
+			"controlsLabel": "Ovládání karuselu referencí",
+			"prevLabel": "Předchozí reference",
+			"nextLabel": "Další reference"
+		},
+		"team": {
+			"kicker": "Přední odborníci",
+			"title": "Poznejte svůj EPD tým",
+			"roles": {
+				"silvia": "Spoluzakladatelka a vedoucí LCA týmu",
+				"samuel": "Spoluzakladatel a obchod",
+				"ludmila": "LCA konzultantka",
+				"sarah": "LCA konzultantka a obchod"
+			}
+		},
+		"contactBand": {
+			"kicker": "Jak vám můžeme pomoci?",
+			"title": "Promluvme si o vašem dalším EPD projektu."
+		},
+		"insights": {
+			"title": "EPD články a doporučení"
+		}
+	},
+	"contact": {
+		"hero": {
+			"eyebrow": "Kontakt",
+			"title": "Jak vám můžeme pomoci?",
+			"copy": "Napište nám o svém produktu, fázi projektu a potřebách v oblasti EPD. Ozveme se vám s praktickými dalšími kroky."
+		},
+		"form": {
+			"nameLabel": "Jméno",
+			"namePlaceholder": "Vaše jméno",
+			"emailLabel": "E-mail",
+			"companyLabel": "Společnost",
+			"companyPlaceholder": "Název společnosti",
+			"productTypeLabel": "Typ produktu",
+			"productTypePlaceholder": "Typ stavebního výrobku",
+			"interested": "Mám zájem o:",
+			"epdProduction": "Tvorba, ověření a publikování EPD",
+			"epdVerification": "Ověření EPD",
+			"disclaimer": "Vaše údaje použijeme pouze k odpovědi na vaši žádost.",
+			"submit": "Odeslat zprávu"
+		},
+		"direct": {
+			"eyebrow": "Přímý e-mail",
+			"title": "Preferujete napsat přímo?",
+			"copy": "Můžete nás kontaktovat také e-mailem. Pošlete krátký popis produktu, fázi projektu a informaci, zda potřebujete tvorbu EPD nebo ověření EPD."
+		}
+	},
+	"contactSuccess": {
+		"eyebrow": "Zpráva odeslána",
+		"title": "Děkujeme, že jste nás kontaktovali",
+		"copy": "Vaši zprávu jsme přijali a ozveme se vám s dalšími praktickémi kroky."
+	},
+	"contactFail": {
+		"eyebrow": "Zpráva nebyla odeslána",
+		"title": "Něco se pokazilo",
+		"copy": "Zkuste formulář odeslat znovu nebo nás kontaktujte přímo na info@epdclarity.com."
+	},
+	"references": {
+		"hero": {
+			"eyebrow": "Reference",
+			"title": "EPD, které jsme vytvořili",
+			"copy": "Výběr environmentálních prohlášení o produktech vypracovaných, ověřených a publikovaných pro výrobce v různých kategoriích stavebních výrobků."
+		},
+		"stats": {
+			"published": "Publikované EPD reference",
+			"companies": "Zastoupené společnosti",
+			"countries": "Pokryté země",
+			"latestYear": "Nejnovější rok registrace"
+		},
+		"list": {
+			"ariaLabel": "Seznam EPD referencí",
+			"eyebrow": "Seznam projektů",
+			"title": "Registrované EPD projekty",
+			"copy": "Seřazeno podle nejnovějšího roku registrace."
+		},
+		"card": {
+			"company": "Společnost",
+			"productType": "Typ produktu",
+			"database": "Databáze",
+			"viewProject": "Zobrazit projekt",
+			"notLinked": "Není veřejně dostupné"
+		}
+	},
+	"insights": {
+		"hero": {
+			"title": "EPD články a doporučen?",
+			"copy": "Praktické články pro výrobce, LCA týmy a produktové specialisty, kteří řeší environmentální prohlášení o produktech a požadavky zelených budov."
+		}
+	},
+	"serviceEpd": {
+		"hero": {
+			"eyebrow": "EPD služba",
+			"title": "Environmentální prohlášení o produktech, ověřená a publikovaná",
+			"copy": "Environmentální data ověřená třetí stranou pro výrobce, kteří potřebují důvěryhodnou dokumentaci v souladu s normami pro tendry, zákazníky a požadavky zelených budov."
+		},
+		"intro": {
+			"eyebrow": "Environmentální data ověřená třetí stranou",
+			"title": "Jak se EPD liší od LCA?",
+			"copy": "Environmentální prohlášení o produktu (EPD) je standardizovaný dokument, který prezentuje výsledky LCA studie produktu, ale obsahuje také dodatečné požadavky na ověření třetí stranou. LCA je standardizovaná a transparentní metoda hodnocení a reportování environmentálních dopadů spojených s výrobou produktu. Zahrnuje všechny relevantní povinné a/nebo volitelné fáze životního cyklu produktu, od těžby surovin až po likvidaci."
+		},
+		"report": {
+			"ariaLabel": "Náhled EPD zprávy",
+			"label": "Ověření EPD",
+			"title": "Stavební výrobek"
+		},
+		"highlightsKicker": "Co získáte",
+		"highlightsTitle": "EPD podpora od sběru dat až po publikován?",
+		"highlights": [
+			{
+				"title": "Soulad s mezinárodnámi normami",
+				"text": "EPD Clarity vypracovává EPD v souladu s mezinárodními normami EN 15804:2012+A2:2019 a EN ISO 14025."
+			},
+			{
+				"title": "Ověření třetí stranou a publikování",
+				"text": "Poskytujeme podporu během ověření i publikování EPD. Zajistíme vhodného ověřovatele třetí strany podle jeho odbornosti a požadavků projektu."
+			},
+			{
+				"title": "Splnění požadavků zelených budov",
+				"text": "EPD typu III splňují požadavky certifikačních systémů zelených budov, jako jsou LEED v4, BREEAM International NC 2016, BREEAM v6 a další."
+			}
+		],
+		"processKicker": "Plně remote proces",
+		"processTitle": "Jasný pětikrokový EPD workflow",
+		"process": [
+			{
+				"title": "Sběr LCA dat",
+				"text": "Identifikujete a kvantifikujete vstupy, jako jsou suroviny, energie a voda, i výstupy spojené s jednotlivými fázemi životního cyklu produktu. Díky naší vlastní šabloně je sběr dat jednoduchý a intuitivní."
+			},
+			{
+				"title": "LCA modelován?",
+				"text": "Po dokončení sběru dat provedeme LCA modelování. Zahrnuje aplikaci metod hodnocení dopadů podle mezinárodních norem ISO 14040 a ISO 14044."
+			},
+			{
+				"title": "Interpretace LCA",
+				"text": "Interpretace zahrnuje identifikaci hotspotů, porovnání alternativních scénářů a hledání možností zlepšení."
+			},
+			{
+				"title": "Ověření třetí stranou",
+				"text": "Během ověření poskytujeme podporu a asistenci. Zajistíme vhodného ověřovatele třetí strany podle jeho odbornosti a požadavků projektu."
+			},
+			{
+				"title": "Publikování EPD",
+				"text": "Postaráme se o registraci a publikování EPD. Klienta provázíme až do konce projektu a do okamžiku registrace EPD."
+			}
+		],
+		"benefitsKicker": "Benefity",
+		"benefitsTitle": "Používejte EPD jako praktickou obchodní dokumentaci",
+		"benefits": [
+			{
+				"title": "Přístup na trh a compliance",
+				"text": "EPD pomáhají firmám splnit regulatorní požadavky a prokázat soulad s relevantnámi environmentálnámi normami, čímž usnadňují přístup na trh a snižují regulatorní rizika."
+			},
+			{
+				"title": "Komunikace se stakeholdery a reporting",
+				"text": "Výsledky EPD lze začlenit do zpráv o udržitelnosti a další komunikace se stakeholdery včetně investorů, zákazníků, zaměstnanců a regulátorů."
+			},
+			{
+				"title": "Snížení environmentálního dopadu",
+				"text": "Výsledky EPD můžete využít ke zvyšování povědomí o environmentálních důsledcích různých produktů nebo nákupních rozhodnutí a pomoci zákazníkům dělat informované volby."
+			}
+		],
+		"faqKicker": "FAQ",
+		"faqTitle": "Časté otázky o EPD projektech",
+		"faqs": [
+			{
+				"question": "Jak probíhá sběr dat?",
+				"answer": "Sběr dat provádíte vy prostřednictvím naší vlastní šablony, která je navržena jednoduše a uživatelsky přívětivě."
+			},
+			{
+				"question": "Jak jsou chráněna citlivá dataž",
+				"answer": "Rozumíme citlivé a důvěrné povaze výrobních dat a jsme připraveni podepsat dohody o mlčenlivosti poskytnuté našimi klienty."
+			},
+			{
+				"question": "Jaká je očekávaná doba dodání?",
+				"answer": "Každý EPD projekt je jedinečný a má odlišný harmonogram. Obvykle však pozorujeme rozmezí 8 až 12 týdnů od vývoje EPD po ověření třetí stranou a registraci."
+			},
+			{
+				"question": "Musím si najít ověřovatele a řešit registraci?",
+				"answer": "Naži konzultanti vás provedou výběrem vhodného ověřovatele podle specifikace projektu a podpoří vás při registraci."
+			},
+			{
+				"question": "Co znamená ověření EPD?",
+				"answer": "EPD je platné až po nezávislé kontrole a ověření schválenou třetí stranou. Ověření potvrzuje, že LCA byla provedena správně, data jsou konzistentní a dohledatelná, metodika odpovídá relevantním normám a PCR a výsledky jsou vhodné k publikování."
+			},
+			{
+				"question": "Pro koho jsou služby ověření EPD určeny?",
+				"answer": "Naše ověřovací služby jsou dostupné pro LCA konzultanty, výrobce s dokončenou LCA a organizace připravující EPD pro International EPD System nebo EPD Norge."
+			}
+		],
+		"cta": {
+			"eyebrow": "Užetžete si čas a úsilí",
+			"title": "Potžebujete EPD pro svůj produktů"
+		}
+	},
+	"serviceVerification": {
+		"hero": {
+			"eyebrow": "Služby ověření EPD",
+			"title": "Nezávislé ověření pro důvěryhodné publikování EPD",
+			"copy": "Důsledný, jasný a efektivní proces ověření pro LCA studia a výrobce připravující environmentální prohlášení o produktech k publikování."
+		},
+		"scope": {
+			"kicker": "Rozsah ověřen?",
+			"title": "Co ověření zahrnuje",
+			"copy1": "V EPD Clarity EPD nejen vyvíjíme. Poskytujeme také nezávislé ověření environmentálních prohlášení o produktech třetí stranou v rámci International EPD System a EPD Norge (EPD-Global).",
+			"copy2": "Ověření provádí schválená ověřovatelka Prof. Ing. Vilčeková v plném souladu s požadavky ISO 14025, EN 15804 a pravidly konkrétního programového operátora.",
+			"items": [
+				"Kontrola LCA modelu, předpokladů a zdrojů dat",
+				"Posouzení souladu s ISO 14040/44, EN 15804 a příslušnými PCR",
+				"Detailní kontrola výběru podkladových dat a modelovacích rozhodnutí",
+				"Ověření výpočtů a výsledků",
+				"Kontrola úplnosti a pžesnosti EPD dokumentu",
+				"Konstruktivní zpětná vazba pro hladké a efektivní schválení",
+				"Finální prohlášení o ověření umožňující oficiální publikování"
+			]
+		},
+		"audience": {
+			"eyebrow": "Pro koho je tato služba uržena",
+			"title": "Ověření pro výrobce a LCA týmy",
+			"items": [
+				"LCA konzultanti hledající schváleného ověřovatele pro své klienty",
+				"Výrobci, kteří dokončili LCA a potřebují ověření k publikování",
+				"Organizace připravující EPD pro International EPD System nebo EPD Norge",
+				"Týmy, které potřebují jasnou zpětnou vazbu ověřovatele před finálním podáním programovému operátorovi"
+			]
+		},
+		"clarity": {
+			"kicker": "Jasnost ověřen?",
+			"title": "Co ověření znamená",
+			"cards": {
+				"meaning": {
+					"title": "Co znamená ověření EPD?",
+					"text": "EPD je platné až po nezávislé kontrole a ověření schválenou třetí stranou. Ověření potvrzuje, že LCA byla provedena správně, data jsou konzistentní a dohledatelná, metodika odpovídá relevantním normám a PCR a výsledky jsou vhodné k publikování."
+				},
+				"support": {
+					"title": "Jak podporujeme proces",
+					"text": "Naší rolí ověřovatelů není pouze kontrolovat dokumenty, ale zajistit robustnost a integritu celého toku od dat po prohlášení. Úzce spolupracujeme s LCA odborníky i výrobci, aby byl proces důsledný, jasný a efektivní."
+				}
+			}
+		},
+		"cta": {
+			"eyebrow": "Potřebujete schváleného ověřovatele?",
+			"title": "Nechte nás zkontrolovat váš EPD projekt."
+		}
+	}
+}

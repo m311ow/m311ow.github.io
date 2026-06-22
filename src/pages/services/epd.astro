@@ -1,0 +1,600 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { t } from 'virtual:i18n';
+
+const locale = Astro.locals.locale;
+const highlights = [
+	{
+		title: t(locale, 'serviceEpd.highlights.0.title'),
+		text: t(locale, 'serviceEpd.highlights.0.text'),
+	},
+	{
+		title: t(locale, 'serviceEpd.highlights.1.title'),
+		text: t(locale, 'serviceEpd.highlights.1.text'),
+	},
+	{
+		title: t(locale, 'serviceEpd.highlights.2.title'),
+		text: t(locale, 'serviceEpd.highlights.2.text'),
+	},
+];
+
+const processSteps = [
+	{
+		number: '01',
+		title: t(locale, 'serviceEpd.process.0.title'),
+		text: t(locale, 'serviceEpd.process.0.text'),
+	},
+	{
+		number: '02',
+		title: t(locale, 'serviceEpd.process.1.title'),
+		text: t(locale, 'serviceEpd.process.1.text'),
+	},
+	{
+		number: '03',
+		title: t(locale, 'serviceEpd.process.2.title'),
+		text: t(locale, 'serviceEpd.process.2.text'),
+	},
+	{
+		number: '04',
+		title: t(locale, 'serviceEpd.process.3.title'),
+		text: t(locale, 'serviceEpd.process.3.text'),
+	},
+	{
+		number: '05',
+		title: t(locale, 'serviceEpd.process.4.title'),
+		text: t(locale, 'serviceEpd.process.4.text'),
+	},
+];
+
+const benefits = [
+	{
+		title: t(locale, 'serviceEpd.benefits.0.title'),
+		text: t(locale, 'serviceEpd.benefits.0.text'),
+	},
+	{
+		title: t(locale, 'serviceEpd.benefits.1.title'),
+		text: t(locale, 'serviceEpd.benefits.1.text'),
+	},
+	{
+		title: t(locale, 'serviceEpd.benefits.2.title'),
+		text: t(locale, 'serviceEpd.benefits.2.text'),
+	},
+];
+
+const faqs = [
+	{
+		question: t(locale, 'serviceEpd.faqs.0.question'),
+		answer: t(locale, 'serviceEpd.faqs.0.answer'),
+	},
+	{
+		question: t(locale, 'serviceEpd.faqs.1.question'),
+		answer: t(locale, 'serviceEpd.faqs.1.answer'),
+	},
+	{
+		question: t(locale, 'serviceEpd.faqs.2.question'),
+		answer: t(locale, 'serviceEpd.faqs.2.answer'),
+	},
+	{
+		question: t(locale, 'serviceEpd.faqs.3.question'),
+		answer: t(locale, 'serviceEpd.faqs.3.answer'),
+	},
+	{
+		question: t(locale, 'serviceEpd.faqs.4.question'),
+		answer: t(locale, 'serviceEpd.faqs.4.answer'),
+	},
+	{
+		question: t(locale, 'serviceEpd.faqs.5.question'),
+		answer: t(locale, 'serviceEpd.faqs.5.answer'),
+	},
+];
+---
+
+<Layout
+	title={t(locale, 'meta.serviceEpd.title')}
+	description={t(locale, 'meta.serviceEpd.description')}
+>
+	<SiteHeader />
+
+	<main>
+		<PageHero
+			eyebrow={t(locale, 'serviceEpd.hero.eyebrow')}
+			title={t(locale, 'serviceEpd.hero.title')}
+			copy={t(locale, 'serviceEpd.hero.copy')}
+			className="service-hero"
+		/>
+
+		<section class="intro-section reveal">
+			<div class="intro-card">
+				<p class="eyebrow">{t(locale, 'serviceEpd.intro.eyebrow')}</p>
+				<h2>{t(locale, 'serviceEpd.intro.title')}</h2>
+				<p>
+					{t(locale, 'serviceEpd.intro.copy')}
+				</p>
+			</div>
+			<div class="epd-visual" aria-label={t(locale, 'serviceEpd.report.ariaLabel')}>
+				<div class="report-card">
+					<div class="report-bar"></div>
+					<p>{t(locale, 'serviceEpd.report.label')}</p>
+					<h3>{t(locale, 'serviceEpd.report.title')}</h3>
+					<div class="metric">
+						<span>EN 15804+A2</span>
+						<strong>ISO 14025</strong>
+					</div>
+					<div class="bars" aria-hidden="true">
+						<span style="--w: 84%"></span>
+						<span style="--w: 62%"></span>
+						<span style="--w: 42%"></span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<SectionHeading kicker={t(locale, 'serviceEpd.highlightsKicker')} title={t(locale, 'serviceEpd.highlightsTitle')} />
+			<div class="highlight-grid">
+				{highlights.map((item) => (
+					<article class="highlight-card reveal">
+						<h3>{item.title}</h3>
+						<p>{item.text}</p>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="process-section">
+			<SectionHeading kicker={t(locale, 'serviceEpd.processKicker')} title={t(locale, 'serviceEpd.processTitle')} />
+			<div class="process-list">
+				{processSteps.map((step) => (
+					<article class="process-step reveal">
+						<span>{step.number}</span>
+						<div>
+							<h3>{step.title}</h3>
+							<p>{step.text}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="section">
+			<SectionHeading kicker={t(locale, 'serviceEpd.benefitsKicker')} title={t(locale, 'serviceEpd.benefitsTitle')} />
+			<div class="benefit-grid">
+				{benefits.map((item) => (
+					<article class="benefit-card reveal">
+						<h3>{item.title}</h3>
+						<p>{item.text}</p>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="faq-section">
+			<SectionHeading kicker={t(locale, 'serviceEpd.faqKicker')} title={t(locale, 'serviceEpd.faqTitle')} />
+			<div class="faq-list">
+				{faqs.map((item, index) => (
+					<details class="faq-item reveal" open={index === 0}>
+						<summary>{item.question}</summary>
+						<p>{item.answer}</p>
+					</details>
+				))}
+			</div>
+		</section>
+
+		<section class="service-cta-band reveal">
+			<div>
+				<p class="eyebrow">{t(locale, 'serviceEpd.cta.eyebrow')}</p>
+				<h2>{t(locale, 'serviceEpd.cta.title')}</h2>
+			</div>
+			<a href="mailto:info@epdclarity.com">{t(locale, 'nav.getInTouch')}</a>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>
+
+<style>
+	:global(body) {
+		--radius: 8px;
+		--shadow-card: 0 18px 48px rgba(41, 45, 54, 0.07);
+		--shadow-section: 0 24px 70px rgba(41, 45, 54, 0.08);
+		--shadow-accent: 0 10px 24px rgba(221, 101, 49, 0.16);
+		background:
+			linear-gradient(180deg, rgba(221, 101, 49, 0.1), rgba(255, 250, 247, 0) 520px),
+			var(--color-surface);
+	}
+
+	main {
+		overflow: hidden;
+	}
+
+	.section,
+	.intro-section,
+	.process-section,
+	.faq-section,
+	.service-cta-band {
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+	}
+
+	.section,
+	.process-section,
+	.faq-section {
+		padding: clamp(4rem, 8vw, 6rem) 0 0;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.7rem;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-section);
+		font-weight: 700;
+		line-height: 1.02;
+	}
+
+	h3 {
+		margin-bottom: 0.65rem;
+		font-size: var(--text-body);
+	}
+
+	p,
+	li {
+		color: var(--color-grey-text);
+		font-size: var(--text-body);
+		line-height: 1.65;
+	}
+
+	.intro-section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: center;
+	}
+
+	.intro-card {
+		max-width: 680px;
+	}
+
+	.intro-card p:last-child {
+		margin-bottom: 0;
+	}
+
+	.epd-visual {
+		display: grid;
+		min-height: 360px;
+		place-items: center;
+	}
+
+	.report-card {
+		position: relative;
+		width: min(100%, 380px);
+		padding: 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: #fff;
+		box-shadow: 0 26px 70px rgba(41, 45, 54, 0.16);
+	}
+
+	.report-card::before,
+	.report-card::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border: 1px solid rgba(41, 45, 54, 0.08);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+
+	.report-card::before {
+		transform: translate(0.8rem, 0.8rem) rotate(2deg);
+	}
+
+	.report-card::after {
+		transform: translate(-0.65rem, 1.15rem) rotate(-2.2deg);
+	}
+
+	.report-bar {
+		width: 100%;
+		height: 0.75rem;
+		margin-bottom: 2rem;
+		border-radius: 999px;
+		background: linear-gradient(90deg, var(--color-primary), #f0a47f 66%, #f8d5c4);
+	}
+
+	.report-card p {
+		margin-bottom: 0.25rem;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.report-card h3 {
+		margin-bottom: 2.4rem;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-card-title);
+		line-height: 1.08;
+	}
+
+	.metric {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem 0;
+		border-block: 1px solid var(--color-border);
+		color: var(--color-grey-text);
+	}
+
+	.metric strong {
+		color: var(--color-secondary);
+	}
+
+	.bars {
+		display: grid;
+		gap: 0.65rem;
+		margin-top: 1.5rem;
+	}
+
+	.bars span {
+		display: block;
+		width: var(--w);
+		height: 0.75rem;
+		border-radius: 999px;
+		background: #f3d5c7;
+	}
+
+	.highlight-grid,
+	.benefit-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.highlight-card,
+	.benefit-card {
+		padding: 1.3rem;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.08), transparent 32%),
+			linear-gradient(135deg, #292d36 0%, #363b46 48%, #20232a 100%);
+		box-shadow: var(--shadow-card);
+	}
+
+	.highlight-card h3,
+	.benefit-card h3 {
+		color: #fff;
+	}
+
+	.benefit-card h3 {
+		min-height: 3.3rem;
+	}
+
+	.highlight-card p,
+	.benefit-card p {
+		color: rgba(255, 255, 255, 0.72);
+		margin-bottom: 0;
+	}
+
+	.process-list {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.process-step {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		gap: 1.2rem;
+		padding: 1.2rem;
+		border: 1px solid rgba(221, 101, 49, 0.18);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.08), rgba(255, 255, 255, 0) 46%),
+			#fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.process-step span {
+		color: rgba(221, 101, 49, 0.22);
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-number);
+		font-weight: 900;
+		line-height: 0.8;
+	}
+
+	.process-step p {
+		margin-bottom: 0;
+	}
+
+	.faq-list {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.faq-item {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: #fff;
+		box-shadow: var(--shadow-card);
+	}
+
+	.faq-item summary {
+		cursor: pointer;
+		padding: 1rem 1.15rem;
+		color: var(--color-secondary);
+		font-size: var(--text-body);
+		font-weight: 800;
+		list-style: none;
+	}
+
+	.faq-item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-item summary::after {
+		content: "+";
+		float: right;
+		color: var(--color-primary);
+	}
+
+	.faq-item[open] summary::after {
+		content: "-";
+	}
+
+	.faq-item p {
+		margin: 0;
+		padding: 0 1.15rem 1.1rem;
+	}
+
+	.service-cta-band {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-top: clamp(4rem, 8vw, 6rem);
+		padding: clamp(2rem, 5vw, 3.2rem);
+		border-radius: var(--radius);
+		background:
+			radial-gradient(circle at 85% 20%, rgba(221, 101, 49, 0.38), transparent 34%),
+			linear-gradient(135deg, #292d36 0%, #333844 48%, #1f2229 100%);
+		box-shadow: var(--shadow-section);
+	}
+
+	.service-cta-band > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	.service-cta-band h2 {
+		max-width: 780px;
+		color: #fff;
+	}
+
+	.service-cta-band .eyebrow {
+		color: var(--color-primary);
+	}
+
+	.service-cta-band a {
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		max-width: 100%;
+		min-width: 0;
+		min-height: 2.95rem;
+		padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+		border: 1px solid var(--color-primary);
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--color-primary), #f0a47f);
+		color: #fff;
+		box-shadow: var(--shadow-accent);
+		font-size: var(--text-control);
+		font-weight: 800;
+		text-decoration: none;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.service-cta-band a::after {
+		content: "\2192";
+		display: inline-block;
+		font-size: var(--text-icon);
+		line-height: 1;
+		transition: transform 160ms ease;
+	}
+
+	.service-cta-band a:hover {
+		background: linear-gradient(135deg, #c95728, var(--color-primary));
+		transform: translateY(-1px);
+	}
+
+	.service-cta-band a:hover::after {
+		transform: translateX(0.18rem);
+	}
+
+	@media (max-width: 860px) {
+		.intro-section,
+		.intro-section {
+			grid-template-columns: 1fr;
+		}
+
+		.highlight-grid,
+		.benefit-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.benefit-card h3 {
+			min-height: 0;
+		}
+
+		.service-cta-band {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 1.4rem;
+			padding: 1.75rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.section,
+		.intro-section,
+		.process-section,
+		.faq-section,
+		.service-cta-band {
+			width: min(100% - 1.8rem, 1160px);
+		}
+
+		.epd-visual {
+			min-height: 280px;
+		}
+
+		.process-step {
+			grid-template-columns: 1fr;
+		}
+
+		.service-cta-band a {
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			padding-inline: 1rem;
+			text-align: center;
+			white-space: normal;
+		}
+
+		.service-cta-band {
+			gap: 1.25rem;
+			padding: 1.35rem;
+			border-radius: 0;
+		}
+
+		.service-cta-band h2 {
+			font-size: clamp(1.8rem, 10vw, 2.35rem);
+			line-height: 1.04;
+		}
+	}
+</style>

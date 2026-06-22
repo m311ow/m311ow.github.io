@@ -1,0 +1,129 @@
+---
+import PageHero from './PageHero.astro';
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	copy: string;
+}
+
+const { eyebrow, title, copy } = Astro.props;
+---
+
+<main>
+	<PageHero eyebrow={eyebrow} title={title} copy={copy} className="legal-hero" />
+
+	<section class="legal-wrap reveal">
+		<article class="legal-document">
+			<slot />
+		</article>
+	</section>
+</main>
+
+<style>
+	:global(body) {
+		--radius: 8px;
+		--shadow-card: 0 18px 48px rgba(41, 45, 54, 0.07);
+		--shadow-section: 0 24px 70px rgba(41, 45, 54, 0.08);
+		--shadow-accent: 0 10px 24px rgba(221, 101, 49, 0.16);
+		background:
+			linear-gradient(180deg, rgba(221, 101, 49, 0.1), rgba(255, 250, 247, 0) 520px),
+			var(--color-surface);
+	}
+
+	main {
+		overflow: hidden;
+	}
+
+	.legal-wrap {
+		width: min(920px, calc(100% - 2rem));
+		margin-inline: auto;
+		padding-bottom: clamp(4rem, 8vw, 6rem);
+	}
+
+	.legal-document {
+		padding: clamp(1.75rem, 4vw, 3.5rem);
+		border: 1px solid rgba(221, 101, 49, 0.18);
+		border-radius: var(--radius);
+		background:
+			linear-gradient(135deg, rgba(221, 101, 49, 0.08), rgba(255, 255, 255, 0) 42%),
+			#fff;
+		box-shadow: var(--shadow-section);
+	}
+
+	.legal-document :global(h2),
+	.legal-document :global(h3) {
+		color: var(--color-secondary);
+		line-height: 1.15;
+	}
+
+	.legal-document :global(h2) {
+		margin: 2.25rem 0 0.85rem;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-card-title);
+		font-weight: 700;
+	}
+
+	.legal-document :global(h2:first-child) {
+		margin-top: 0;
+	}
+
+	.legal-document :global(h3) {
+		margin: 1.35rem 0 0.65rem;
+		font-size: var(--text-subtitle);
+		font-weight: 800;
+	}
+
+	.legal-document :global(p),
+	.legal-document :global(li) {
+		color: var(--color-grey-text);
+		font-size: var(--text-body);
+		line-height: 1.75;
+	}
+
+	.legal-document :global(p) {
+		margin: 0 0 1rem;
+	}
+
+	.legal-document :global(ul) {
+		display: grid;
+		gap: 0.4rem;
+		margin: 0 0 1.25rem;
+		padding-left: 1.25rem;
+	}
+
+	.legal-document :global(a) {
+		color: var(--color-primary);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.legal-document :global(.contact-lines) {
+		margin-top: 1rem;
+	}
+
+	.legal-document :global(.contact-lines span) {
+		display: block;
+		color: var(--color-grey-text);
+		font-size: var(--text-body);
+		line-height: 1.75;
+	}
+
+	@media (max-width: 860px) {
+		.legal-wrap {
+			width: min(100% - 1.8rem, 920px);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.legal-wrap {
+			width: 100%;
+		}
+
+		.legal-document {
+			border-right: 0;
+			border-left: 0;
+			border-radius: 0;
+		}
+	}
+</style>

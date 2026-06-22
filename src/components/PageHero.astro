@@ -1,0 +1,16 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	copy: string;
+	className?: string;
+}
+
+const { eyebrow, title, copy, className = '' } = Astro.props;
+---
+
+<section class:list={['page-hero', className]}>
+	<p class="page-eyebrow reveal" data-reveal="fade">{eyebrow}</p>
+	<h1 class="page-title reveal" data-reveal="fade" style="--reveal-delay: 90ms">{title}</h1>
+	<p class="page-copy reveal" data-reveal="fade" style="--reveal-delay: 180ms">{copy}</p>
+</section>

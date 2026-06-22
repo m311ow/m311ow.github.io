@@ -1,0 +1,43 @@
+---
+interface Props {
+	name: string;
+	role: string;
+	image: string;
+}
+
+const { name, role, image } = Astro.props;
+---
+
+<article>
+	<img src={image} alt={`Business portrait of ${name}`} loading="lazy" />
+	<h3>{name}</h3>
+	<p>{role}</p>
+</article>
+
+<style>
+	article {
+		padding: 0;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		margin-bottom: 1.1rem;
+		border-radius: var(--radius);
+		background: #fff1e9;
+		object-fit: cover;
+		object-position: center top;
+	}
+
+	h3 {
+		margin: 0 0 0.35rem;
+		font-size: var(--text-body);
+	}
+
+	p {
+		margin: 0;
+		color: var(--color-grey-text);
+		line-height: 1.6;
+	}
+</style>

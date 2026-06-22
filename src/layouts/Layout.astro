@@ -1,23 +1,263 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { localeHtmlLang } from 'virtual:i18n';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'EPD Clarity | Environmental Product Declaration Services',
+	description = 'EPD Clarity develops, verifies, and publishes Environmental Product Declarations for construction product manufacturers and LCA studios across Europe.',
+} = Astro.props;
+
+const locale = Astro.locals.locale;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang={localeHtmlLang[locale] ?? locale}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Kumbh+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<ClientRouter />
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />
+		<script is:inline data-astro-rerun>
+			(() => {
+				const showAll = (elements) =>
+					elements.forEach((element) => element.classList.add('is-visible'));
+
+				window.clarityInitReveals = () => {
+					const elements = Array.from(document.querySelectorAll('.reveal'));
+					if (!elements.length) return;
+
+					elements.forEach((element) => {
+						element.classList.remove('is-visible');
+					});
+
+					if (!('IntersectionObserver' in window)) {
+						showAll(elements);
+						return;
+					}
+
+					const observer = new IntersectionObserver(
+						(entries) => {
+							entries.forEach((entry) => {
+								if (!entry.isIntersecting) return;
+								entry.target.classList.add('is-visible');
+								observer.unobserve(entry.target);
+							});
+						},
+						{ rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+					);
+
+					elements.forEach((element) => observer.observe(element));
+				};
+
+				if (!window.clarityRevealListenerBound) {
+					document.addEventListener('astro:page-load', () => window.clarityInitReveals());
+					window.clarityRevealListenerBound = true;
+				}
+
+				window.clarityInitReveals();
+			})();
+		</script>
 	</body>
 </html>
 
 <style>
+	:root {
+		--color-primary: #dd6531;
+		--color-secondary: #292d36;
+		--color-grey-text: #808291;
+		--color-surface: #fffaf7;
+		--color-border: rgba(41, 45, 54, 0.1);
+		--text-display: clamp(2.65rem, 5.35vw, 4.85rem);
+		--text-section: clamp(2rem, 4vw, 3.7rem);
+		--text-card-title: clamp(1.6rem, 2.7vw, 2.15rem);
+		--text-subtitle: clamp(1.08rem, 2vw, 1.28rem);
+		--text-body: 1.05rem;
+		--text-small: 0.93rem;
+		--text-caption: 0.8rem;
+		--text-eyebrow: 0.78rem;
+		--text-control: 0.9rem;
+		--text-nav: 0.95rem;
+		--text-icon: 1rem;
+		--text-stat: clamp(2rem, 4vw, 3rem);
+		--text-number: clamp(2.2rem, 4.5vw, 3.6rem);
+		--text-quote: 7.1rem;
+		--text-display-mobile: clamp(2.35rem, 11vw, 3.2rem);
+		--text-article-title: clamp(2.7rem, 6vw, 5.4rem);
+		--text-article-h2: clamp(1.85rem, 3.2vw, 2.55rem);
+		--text-article-h3: clamp(1.35rem, 2.2vw, 1.75rem);
+		--text-article-h4: 1.16rem;
+		color: var(--color-secondary);
+		background: var(--color-surface);
+		font-family: "Kumbh Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+			"Segoe UI", sans-serif;
+		font-variant-ligatures: none;
+		font-feature-settings: "liga" 0, "clig" 0;
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+
 	html,
 	body {
 		margin: 0;
 		width: 100%;
-		height: 100%;
+		min-height: 100%;
+		overflow-x: hidden;
+		overflow-x: clip;
+	}
+
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	button,
+	input,
+	textarea {
+		font: inherit;
+	}
+
+	:global(.page-hero) {
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+		padding: clamp(2.75rem, 5vw, 4rem) 0 clamp(2.5rem, 5vw, 4rem);
+	}
+
+	:global(.page-eyebrow) {
+		margin: 0 0 0.7rem;
+		color: var(--color-primary);
+		font-size: var(--text-eyebrow);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	:global(.page-title) {
+		max-width: 780px;
+		margin: 0;
+		font-family: "Frank Ruhl Libre", Georgia, serif;
+		font-size: var(--text-display);
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	:global(.page-copy) {
+		max-width: 720px;
+		margin: 1.2rem 0 0;
+		color: var(--color-grey-text);
+		font-size: var(--text-subtitle);
+		line-height: 1.7;
+	}
+
+	@media (max-width: 860px) {
+		:global(.page-hero) {
+			width: min(100% - 1.8rem, 1160px);
+		}
+	}
+
+	::view-transition-old(root) {
+		animation: page-out 180ms ease both;
+	}
+
+	::view-transition-new(root) {
+		animation: page-in 260ms ease both;
+	}
+
+	:global(.site-header) {
+		view-transition-name: site-header;
+	}
+
+	::view-transition-group(site-header),
+	::view-transition-old(site-header),
+	::view-transition-new(site-header) {
+		z-index: 1000;
+		animation: none;
+	}
+
+	:global(.reveal) {
+		opacity: 0;
+		transform: translate3d(0, 1.75rem, 0);
+		transition:
+			opacity 700ms ease,
+			transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: var(--reveal-delay, 0ms);
+		will-change: opacity, transform;
+	}
+
+	:global(.reveal[data-reveal="right"]) {
+		transform: translate3d(2rem, 0, 0);
+	}
+
+	:global(.reveal[data-reveal="left"]) {
+		transform: translate3d(-2rem, 0, 0);
+	}
+
+	:global(.reveal[data-reveal="fade"]) {
+		transform: none;
+	}
+
+	:global(.reveal.is-visible) {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	@keyframes page-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes page-out {
+		from {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-old(root),
+		::view-transition-new(root),
+		:global(.reveal) {
+			animation: none !important;
+			transition: none !important;
+			transform: none !important;
+		}
+
+		:global(.reveal) {
+			opacity: 1;
+		}
 	}
 </style>
