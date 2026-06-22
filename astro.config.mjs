@@ -1,25 +1,25 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 import {
-	defaultLocale,
-	locales,
-	routeTranslations,
-} from './src/i18n/config.mjs';
+  defaultLocale,
+  locales,
+  routeTranslations,
+} from "./src/i18n/config.mjs";
 
 function virtualI18nPlugin() {
-	const virtualModuleId = 'virtual:i18n';
-	const resolvedVirtualModuleId = '\0virtual:i18n';
+  const virtualModuleId = "virtual:i18n";
+  const resolvedVirtualModuleId = "\0virtual:i18n";
 
-	return {
-		name: 'virtual-i18n',
-		resolveId(id) {
-			if (id === virtualModuleId) return resolvedVirtualModuleId;
-			return null;
-		},
-		load(id) {
-			if (id !== resolvedVirtualModuleId) return null;
+  return {
+    name: "virtual-i18n",
+    resolveId(id) {
+      if (id === virtualModuleId) return resolvedVirtualModuleId;
+      return null;
+    },
+    load(id) {
+      if (id !== resolvedVirtualModuleId) return null;
 
-			return `
+      return `
 import { defaultLocale, localeHtmlLang, localeLabels, locales, routeTranslations } from '/src/i18n/config.mjs';
 import cs from '/src/i18n/cs.json';
 import en from '/src/i18n/en.json';
@@ -116,67 +116,76 @@ function getCanonicalSlug(_category, localizedSlug) {
 
 export { config, defaultLocale, getCanonicalSlug, getLocaleFromPath, getLocalizedSlug, localeHtmlLang, localeLabels, localePath, locales, localized, switchLocalePath, t };
 `;
-		},
-	};
+    },
+  };
 }
 
 function localizedRoutesIntegration() {
-	const localizedRoutes = [
-		{ pattern: '', entrypoint: 'src/pages/index.astro' },
-		{ pattern: 'contact', entrypoint: 'src/pages/contact.astro' },
-		{ pattern: 'contact-fail', entrypoint: 'src/pages/contact-fail.astro' },
-		{ pattern: 'contact-success', entrypoint: 'src/pages/contact-success.astro' },
-		{ pattern: 'insights', entrypoint: 'src/pages/insights/index.astro' },
-		{ pattern: 'insights/[slug]', entrypoint: 'src/pages/insights/[slug].astro' },
-		{ pattern: 'references', entrypoint: 'src/pages/references.astro' },
-		{ pattern: 'services/epd', entrypoint: 'src/pages/services/epd.astro' },
-		{
-			pattern: 'services/epd-verification',
-			entrypoint: 'src/pages/services/epd-verification.astro',
-		},
-	];
+  const localizedRoutes = [
+    { pattern: "", entrypoint: "src/pages/index.astro" },
+    { pattern: "contact", entrypoint: "src/pages/contact.astro" },
+    { pattern: "contact-fail", entrypoint: "src/pages/contact-fail.astro" },
+    {
+      pattern: "contact-success",
+      entrypoint: "src/pages/contact-success.astro",
+    },
+    { pattern: "insights", entrypoint: "src/pages/insights/index.astro" },
+    {
+      pattern: "insights/[slug]",
+      entrypoint: "src/pages/insights/[slug].astro",
+    },
+    { pattern: "references", entrypoint: "src/pages/references.astro" },
+    { pattern: "services/epd", entrypoint: "src/pages/services/epd.astro" },
+    {
+      pattern: "services/epd-verification",
+      entrypoint: "src/pages/services/epd-verification.astro",
+    },
+  ];
 
-	return {
-		name: 'localized-routes',
-		hooks: {
-			'astro:config:setup'({ injectRoute }) {
-				for (const locale of locales.filter((locale) => locale !== defaultLocale)) {
-					for (const route of localizedRoutes) {
-						const canonicalPattern = route.pattern ? `/${route.pattern}` : '/';
-						const translatedPattern = localizePattern(locale, canonicalPattern);
-						injectRoute({
-							pattern: `/${locale}${translatedPattern === '/' ? '' : translatedPattern}`,
-							entrypoint: route.entrypoint,
-						});
-					}
-				}
-			},
-		},
-	};
+  return {
+    name: "localized-routes",
+    hooks: {
+      "astro:config:setup"({ injectRoute }) {
+        for (const locale of locales.filter(
+          (locale) => locale !== defaultLocale,
+        )) {
+          for (const route of localizedRoutes) {
+            const canonicalPattern = route.pattern ? `/${route.pattern}` : "/";
+            const translatedPattern = localizePattern(locale, canonicalPattern);
+            injectRoute({
+              pattern: `/${locale}${translatedPattern === "/" ? "" : translatedPattern}`,
+              entrypoint: route.entrypoint,
+            });
+          }
+        }
+      },
+    },
+  };
 }
 
 function localizePattern(locale, canonicalPattern) {
-	const map = routeTranslations[locale] || {};
-	const direct = map[canonicalPattern];
-	if (direct) return direct;
-	const nested = Object.entries(map)
-		.filter(([source]) => canonicalPattern.startsWith(`${source}/`))
-		.sort((a, b) => b[0].length - a[0].length)[0];
-	if (!nested) return canonicalPattern;
-	return nested[1] + canonicalPattern.slice(nested[0].length);
+  const map = routeTranslations[locale] || {};
+  const direct = map[canonicalPattern];
+  if (direct) return direct;
+  const nested = Object.entries(map)
+    .filter(([source]) => canonicalPattern.startsWith(`${source}/`))
+    .sort((a, b) => b[0].length - a[0].length)[0];
+  if (!nested) return canonicalPattern;
+  return nested[1] + canonicalPattern.slice(nested[0].length);
 }
 
 export default defineConfig({
-	integrations: [localizedRoutesIntegration()],
-	i18n: {
-		defaultLocale,
-		locales,
-		routing: {
-			prefixDefaultLocale: false,
-			redirectToDefaultLocale: false,
-		},
-	},
-	vite: {
-		plugins: [virtualI18nPlugin()],
-	},
+  site: "https://m311ow.github.io/",
+  integrations: [localizedRoutesIntegration()],
+  i18n: {
+    defaultLocale,
+    locales,
+    routing: {
+      prefixDefaultLocale: false,
+      redirectToDefaultLocale: false,
+    },
+  },
+  vite: {
+    plugins: [virtualI18nPlugin()],
+  },
 });
